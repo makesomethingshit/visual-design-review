@@ -67,7 +67,8 @@ def statuses_in(content: str) -> list[str]:
 
 def check(text: str) -> dict:
     problems: list[str] = []
-    found = tables(text)
+    # Commented-out markup is not part of the brief the reader sees.
+    found = tables(re.sub(r"<!--.*?-->", "", text, flags=re.S))
     header, rows = (found[0][1], found[0][2]) if found else ([], [])
     if tuple(header) != COLUMNS:
         problems.append(f"표의 열이 계약과 다름: 기대 {list(COLUMNS)}, 실제 {header}")
@@ -91,6 +92,8 @@ def check(text: str) -> dict:
         # Unconfirmed parts live in the open list; the status column rates the
         # values that are written, so 미확인 is only for a row with no value.
         present = [st for st in statuses_in(content) if st != "미확인"]
+        if not present and "미확인" in content and status != "미확인":
+            problems.append(f"{name}: 적힌 값 없이 미확인뿐인데 상태 칸이 {status}임")
         if present:
             weakest = min(present, key=RANK.get)
             if status == "미확인":

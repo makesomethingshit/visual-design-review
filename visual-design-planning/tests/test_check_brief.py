@@ -71,6 +71,8 @@ class CheckBriefTest(unittest.TestCase):
         self.assertEqual(self.problems(brief({**MIXED, **empty}, [BUDGET_OPEN, ("판단기준", "성공 기준", "사람에게 질문(의뢰인)", "레벨 2 전")])), [])
         equal = {"제약": ("사용자 확정: A2 / [측정/기록] 594×420mm EV-01", "사용자 확정")}
         self.assertEqual(self.problems(brief({**MIXED, **equal})), [])
+        only_open = {"예산": ("미확인: 인쇄비 포함 여부", "사용자 확정")}
+        self.assertTrue(any("미확인뿐" in p for p in self.problems(brief(only_open))))
         too_weak = {"제약": ("사용자 확정: A2", "[추론]")}
         self.assertTrue(any("다름" in p for p in self.problems(brief({**MIXED, **too_weak}))))
         self.assertTrue(any("상태 값" in p for p in self.problems(brief({"대상": ("x", "확정")}))))
@@ -96,6 +98,14 @@ class CheckBriefTest(unittest.TestCase):
         self.assertTrue(any("미확인 목록 행의 칸 수" in p for p in self.problems(short_row)))
         renamed = brief(MIXED).replace("| 항목 | 무엇 | 확인 방법 | 언제 필요 |", "| 항목 | 내용 | 방법 | 필요 |")
         self.assertTrue(any("미확인 목록의 열" in p for p in self.problems(renamed)))
+
+    def test_commented_out_tables_are_ignored(self) -> None:
+        live = brief(MIXED)
+        head, _, open_part = live.partition("\n## 미확인 목록")
+        hidden = head + "\n<!--\n## 미확인 목록" + open_part + "-->\n"
+        self.assertTrue(any("미확인 목록`이 없거나" in p for p in self.problems(hidden)))
+        with_old = live + "\n<!--\n## 미확인 목록" + open_part + "-->\n"
+        self.assertEqual(self.problems(with_old), [])
 
     def test_row_12_count_matches_the_list(self) -> None:
         self.assertTrue(any("건수" in p or "맞지 않음" in p for p in self.problems(brief(MIXED, open_row="2건"))))
