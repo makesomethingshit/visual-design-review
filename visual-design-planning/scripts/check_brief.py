@@ -1,10 +1,11 @@
 """Mechanical checks for a level 1 design brief (brief-vN.md).
 
 Checks the fixed 12-row table (item names, order, columns), the status values,
-that each row's status is the weakest status written in its content, that every
-row with an unconfirmed part is listed in row 12 by its item name, and that each
-row 12 entry follows `<항목>: <무엇> — <확인 방법>, <필요 여부>`. Row 12 is
-`없음` when nothing is unconfirmed. It does not judge the content.
+and that each row's status is the weakest status written in its content. It then
+checks the open-question list under `## 미확인 목록`: one row per unconfirmed
+part, with the item it belongs to, what is unknown, how to check it and when it
+is needed. Every row with an unconfirmed part must have a list row, and row 12
+gives the count (`N건`) or `없음`. It does not judge the content.
 
 Prints a JSON result. Exit 0 for PASS, 1 for FAIL, 2 when the input cannot be
 read (BLOCKED).
@@ -23,7 +24,10 @@ COLUMNS = ("항목", "내용", "상태", "근거")
 STATUSES = ("미확인", "[추측]", "[추론]", "[측정/기록]", "사용자 확정")
 # Weakest first; a record and a user statement are equally strong.
 RANK = {"미확인": 0, "[추측]": 1, "[추론]": 2, "[측정/기록]": 3, "사용자 확정": 3}
-CHECK_WAYS = ("질문", "조사", "자료", "요청", "레벨 2", "레벨 3")
+OPEN_HEADING = "## 미확인 목록"
+OPEN_COLUMNS = ("항목", "무엇", "확인 방법", "언제 필요")
+CHECK_WAYS = ("사람에게 질문", "기존 자료 조사")
+WHEN = ("지금", "레벨 2 전", "제작 전", "기록만")
 NONE_VALUES = ("없음", "해당 없음")
 
 
@@ -35,19 +39,25 @@ def cells(line: str) -> list[str]:
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line)]
 
 
-def table(text: str) -> tuple[list[str], list[list[str]]]:
-    # Only the first table; a later table (such as a change log) is not the brief.
-    lines: list[str] = []
+def tables(text: str) -> list[tuple[str, list[str], list[list[str]]]]:
+    """Every Markdown table with the last `##` heading above it."""
+    found, heading, lines = [], "", []
+
+    def flush() -> None:
+        if len(lines) >= 2:
+            rows = [cells(l) for l in lines[1:] if not re.fullmatch(r"[\s|:-]+", l)]
+            found.append((heading, cells(lines[0]), rows))
+        lines.clear()
+
     for line in text.splitlines():
         if line.lstrip().startswith("|"):
             lines.append(line)
-        elif lines:
-            break
-    if len(lines) < 2:
-        return [], []
-    header = cells(lines[0])
-    rows = [cells(l) for l in lines[1:] if not re.fullmatch(r"[\s|:-]+", l)]
-    return header, rows
+            continue
+        flush()
+        if line.startswith("## "):
+            heading = line.strip()
+    flush()
+    return found
 
 
 def statuses_in(content: str) -> list[str]:
@@ -56,7 +66,8 @@ def statuses_in(content: str) -> list[str]:
 
 def check(text: str) -> dict:
     problems: list[str] = []
-    header, rows = table(text)
+    found = tables(text)
+    header, rows = (found[0][1], found[0][2]) if found else ([], [])
     if tuple(header) != COLUMNS:
         problems.append(f"표의 열이 계약과 다름: 기대 {list(COLUMNS)}, 실제 {header}")
     for row in rows:
@@ -66,9 +77,8 @@ def check(text: str) -> dict:
     if tuple(names) != ITEMS:
         problems.append(f"항목 행이 계약과 다름: 기대 {list(ITEMS)}, 실제 {names}")
     by_name = {r[0]: r for r in rows if len(r) == len(COLUMNS)}
-    open_row = by_name.get("미확인", ["", "", ""])[1]
-    entries = [e.strip() for e in re.split(r"[①-⑳]|<br>|;", open_row) if e.strip()]
 
+    open_items: list[str] = []
     for name in ITEMS[:-1]:
         row = by_name.get(name)
         if not row:
@@ -83,29 +93,43 @@ def check(text: str) -> dict:
             if RANK[status] > RANK[weakest]:
                 problems.append(f"{name}: 상태 칸 {status}가 내용의 가장 약한 상태 {weakest}보다 강함")
         if status == "미확인" or "미확인" in content:
-            if not re.search(rf"(?<![가-힣]){re.escape(name)}\s*:", open_row):
-                problems.append(f"{name}: 미확인 부분이 12번 미확인 행에 `{name}:`로 올라가 있지 않음")
+            open_items.append(name)
 
-    any_open = any(r[2] == "미확인" or "미확인" in r[1] for n, r in by_name.items() if n != "미확인")
-    if open_row in NONE_VALUES or not open_row:
-        if any_open:
-            problems.append("다른 행에 미확인이 있는데 12번 미확인 행이 비었거나 '없음'임")
-        elif not open_row:
-            problems.append("12번 미확인 행이 비어 있음: 남은 미확인이 없으면 '없음'으로 적는다")
-        entries = []
+    lists = [t for t in found[1:] if t[0] == OPEN_HEADING]
+    entries: list[list[str]] = []
+    if len(lists) > 1:
+        problems.append(f"`{OPEN_HEADING}` 표가 둘 이상임")
+    if lists:
+        _, open_header, entries = lists[0]
+        if tuple(open_header) != OPEN_COLUMNS:
+            problems.append(f"미확인 목록의 열이 계약과 다름: 기대 {list(OPEN_COLUMNS)}, 실제 {open_header}")
     for entry in entries:
-        head, sep, tail = entry.partition("—")
-        item = head.split(":", 1)[0].strip() if ":" in head else ""
-        if item not in ITEMS[:-1]:
-            problems.append(f"미확인 항목이 `<항목>:`으로 시작하지 않음: {entry[:40]}")
-        if not sep:
-            problems.append(f"미확인 항목에 `—` 뒤 확인 방법이 없음: {entry[:40]}")
+        if len(entry) != len(OPEN_COLUMNS):
+            problems.append(f"미확인 목록 행의 칸 수가 {len(OPEN_COLUMNS)}이 아님: {' | '.join(entry)[:40]}")
             continue
-        method, _, need = tail.rpartition(",")
-        if not any(way in method for way in CHECK_WAYS):
-            problems.append(f"미확인 항목의 확인 방법이 질문·조사가 아님: {entry[:40]}")
-        if not re.search(r"필요|불필요", need):
-            problems.append(f"미확인 항목에 다음 판단에 필요한지가 없음: {entry[:40]}")
+        item, what, way, when = entry
+        if item not in ITEMS[:-1]:
+            problems.append(f"미확인 목록의 항목이 브리프 1~11행 이름이 아님: {item}")
+        if not what:
+            problems.append(f"미확인 목록에 무엇이 비었는지가 없음: {item}")
+        if not any(way.startswith(w) for w in CHECK_WAYS):
+            problems.append(f"미확인 목록의 확인 방법이 `사람에게 질문`·`기존 자료 조사`로 시작하지 않음: {item} — {way[:30]}")
+        if when not in WHEN:
+            problems.append(f"미확인 목록의 언제 필요가 {list(WHEN)} 가운데 하나가 아님: {item} — {when}")
+    listed = {e[0] for e in entries if e}
+    for name in open_items:
+        if name not in listed:
+            problems.append(f"{name}: 미확인 부분이 `{OPEN_HEADING}`에 없음")
+
+    open_row = by_name.get("미확인", ["", ""])[1]
+    if entries:
+        count = re.fullmatch(r"(\d+)건(?:\s*[—-].*)?", open_row)
+        if not count or int(count.group(1)) != len(entries):
+            problems.append(f"12번 미확인 행이 목록 수와 맞지 않음: `{open_row}` (목록 {len(entries)}건)")
+    elif open_items:
+        problems.append(f"다른 행에 미확인이 있는데 `{OPEN_HEADING}`이 없거나 비어 있음")
+    elif open_row not in NONE_VALUES:
+        problems.append("남은 미확인이 없으면 12번 미확인 행은 `없음`이다")
     return {"status": "FAIL" if problems else "PASS", "problems": problems,
             "counts": {"rows": len(rows), "open_entries": len(entries)}}
 

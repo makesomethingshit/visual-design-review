@@ -16,21 +16,28 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 ITEMS = MODULE.ITEMS
+BUDGET_OPEN = ("예산", "인쇄비가 200만 원에 포함되는지", "사람에게 질문(의뢰인)", "제작 전")
 
 
-def brief(overrides: dict[str, tuple[str, str]] | None = None, open_row: str | None = None) -> str:
+def brief(overrides: dict[str, tuple[str, str]] | None = None,
+          open_list: list[tuple[str, ...]] | None = None, open_row: str | None = None) -> str:
     overrides = overrides or {}
+    open_list = [BUDGET_OPEN] if open_list is None else open_list
+    if open_row is None:
+        open_row = f"{len(open_list)}건 — 아래 미확인 목록" if open_list else "없음"
     rows = []
     for name in ITEMS[:-1]:
         content, status = overrides.get(name, (f"사용자 확정: {name} 값", "사용자 확정"))
         rows.append(f"| {name} | {content} | {status} | 사용자 발화 1 |")
-    if open_row is None:
-        open_row = "예산: 인쇄비 포함 여부 — 사람에게 질문, 필요"
     rows.append(f"| 미확인 | {open_row} | 미확인 | — |")
-    return "# 브리프 v1\n\n| 항목 | 내용 | 상태 | 근거 |\n| --- | --- | --- | --- |\n" + "\n".join(rows) + "\n"
+    text = "# 브리프 v1\n\n| 항목 | 내용 | 상태 | 근거 |\n| --- | --- | --- | --- |\n" + "\n".join(rows) + "\n"
+    if open_list:
+        text += "\n## 미확인 목록\n\n| 항목 | 무엇 | 확인 방법 | 언제 필요 |\n| --- | --- | --- | --- |\n"
+        text += "".join("| " + " | ".join(entry) + " |\n" for entry in open_list)
+    return text
 
 
-MIXED = {"예산": ("사용자 확정: 30만 원 / 미확인: 인쇄비 포함 여부", "미확인")}
+MIXED = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "미확인")}
 
 
 class CheckBriefTest(unittest.TestCase):
@@ -43,55 +50,61 @@ class CheckBriefTest(unittest.TestCase):
         self.assertEqual(self.problems(with_log), [])
 
     def test_rows_and_columns_are_fixed(self) -> None:
-        extra = brief(MIXED).replace("| 미확인 |", "| 비고 | 추가 | [추론] | — |\n| 미확인 |", 1)
+        extra = brief(MIXED).replace("| 미확인 | 1건", "| 비고 | 추가 | [추론] | — |\n| 미확인 | 1건", 1)
         self.assertTrue(any("항목 행" in p for p in self.problems(extra)))
         renamed = brief(MIXED).replace("| 항목 | 내용 | 상태 | 근거 |", "| 항목 | 내용 | 상태 |")
         self.assertTrue(any("열" in p for p in self.problems(renamed)))
         short = brief(MIXED).replace("| 목표 | 사용자 확정: 목표 값 | 사용자 확정 | 사용자 발화 1 |", "| 목표 | 미확인 |")
         self.assertTrue(any("칸 수" in p and "목표" in p for p in self.problems(short)))
-        no_evidence = "\n".join(l.rsplit("|", 2)[0] + "|" if l.startswith("| ") and "항목" not in l else l
-                                for l in brief(MIXED).splitlines())
-        self.assertTrue(any("칸 수" in p for p in self.problems(no_evidence)))
 
     def test_escaped_pipe_stays_in_cell(self) -> None:
         piped = {**MIXED, "메시지": ("사용자 확정: 행사명은 A \\| B", "사용자 확정")}
         self.assertEqual(self.problems(brief(piped)), [])
 
     def test_status_must_be_weakest(self) -> None:
-        strong = {"예산": ("사용자 확정: 30만 원 / 미확인: 인쇄비 포함 여부", "사용자 확정")}
+        strong = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "사용자 확정")}
         self.assertTrue(any("가장 약한" in p for p in self.problems(brief(strong))))
         equal = {"제약": ("사용자 확정: A2 / [측정/기록] 594×420mm EV-01", "사용자 확정")}
         self.assertEqual(self.problems(brief({**MIXED, **equal})), [])
         self.assertTrue(any("상태 값" in p for p in self.problems(brief({"대상": ("x", "확정")}))))
 
-    def test_every_open_part_reaches_row_12(self) -> None:
+    def test_every_open_part_is_listed(self) -> None:
+        # r4/r5 E1-2: the scope was unconfirmed only inside another row.
         scope = {**MIXED, "배경": ("사용자 확정: 단장 예정 / 미확인: 단장 범위(간판·메뉴 포함 여부)", "미확인")}
-        self.assertTrue(any("배경:" in p for p in self.problems(brief(scope))))
-        listed = brief(scope, "배경: 단장 범위 — 사람에게 질문, 필요; 예산: 인쇄비 포함 여부 — 사람에게 질문, 필요")
+        self.assertTrue(any(p.startswith("배경:") for p in self.problems(brief(scope))))
+        listed = brief(scope, [("배경", "단장 범위(간판·메뉴 포함 여부)", "사람에게 질문(의뢰인)", "지금"), BUDGET_OPEN])
         self.assertEqual(self.problems(listed), [])
+        missing_list = brief(MIXED, open_list=[], open_row="1건")
+        self.assertTrue(any("없거나 비어" in p for p in self.problems(missing_list)))
 
-    def test_open_entry_needs_a_way_to_check(self) -> None:
-        bare = brief(MIXED, "예산: 인쇄비 포함 여부")
-        self.assertTrue(any("확인 방법" in p for p in self.problems(bare)))
-        keyword_in_question = {"결과물": ("미확인: 자료집 포함 여부", "미확인")}
-        tricky = brief(keyword_in_question, "결과물: 자료집 포함 여부")
-        self.assertTrue(any("확인 방법" in p for p in self.problems(tricky)))
-        no_need = brief(MIXED, "예산: 인쇄비 포함 여부 — 사람에게 질문")
-        self.assertTrue(any("필요한지" in p for p in self.problems(no_need)))
-        unnamed = brief(MIXED, "① 인쇄비 포함 여부 — 사람에게 질문, 필요")
-        self.assertTrue(any("`<항목>:`" in p for p in self.problems(unnamed)))
+    def test_open_list_format(self) -> None:
+        bad_item = brief(MIXED, [("단장", "범위", "사람에게 질문", "지금"), BUDGET_OPEN], "2건")
+        self.assertTrue(any("1~11행 이름" in p for p in self.problems(bad_item)))
+        # A check keyword inside the question does not count as a way to check it.
+        bad_way = brief(MIXED, [("예산", "인쇄비 포함 여부(질문 필요)", "확인 예정", "지금")])
+        self.assertTrue(any("확인 방법" in p for p in self.problems(bad_way)))
+        bad_when = brief(MIXED, [("예산", "인쇄비 포함 여부", "사람에게 질문", "필요")])
+        self.assertTrue(any("언제 필요" in p for p in self.problems(bad_when)))
+        short_row = brief(MIXED, [("예산", "인쇄비 포함 여부", "사람에게 질문")])
+        self.assertTrue(any("미확인 목록 행의 칸 수" in p for p in self.problems(short_row)))
+        renamed = brief(MIXED).replace("| 항목 | 무엇 | 확인 방법 | 언제 필요 |", "| 항목 | 내용 | 방법 | 필요 |")
+        self.assertTrue(any("미확인 목록의 열" in p for p in self.problems(renamed)))
+
+    def test_row_12_count_matches_the_list(self) -> None:
+        self.assertTrue(any("건수" in p or "맞지 않음" in p for p in self.problems(brief(MIXED, open_row="2건"))))
+        self.assertTrue(any("맞지 않음" in p for p in self.problems(brief(MIXED, open_row="아래 참고"))))
+        self.assertEqual(self.problems(brief(MIXED, open_row="1건")), [])
 
     def test_none_left_is_explicit(self) -> None:
-        self.assertEqual(self.problems(brief(open_row="없음")), [])
-        self.assertEqual(self.problems(brief(open_row="해당 없음")), [])
-        self.assertTrue(any("비어 있음" in p for p in self.problems(brief(open_row=""))))
-        self.assertTrue(any("'없음'" in p for p in self.problems(brief(MIXED, "없음"))))
+        self.assertEqual(self.problems(brief(open_list=[])), [])
+        self.assertEqual(self.problems(brief(open_list=[], open_row="해당 없음")), [])
+        self.assertTrue(any("`없음`" in p for p in self.problems(brief(open_list=[], open_row=""))))
 
     def test_cli_exit_codes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             good, bad = Path(tmp, "good.md"), Path(tmp, "bad.md")
             good.write_text(brief(MIXED), encoding="utf-8")
-            bad.write_text(brief(MIXED, "인쇄비"), encoding="utf-8")
+            bad.write_text(brief(MIXED, open_list=[], open_row="없음"), encoding="utf-8")
             run = lambda *a: subprocess.run([sys.executable, str(SCRIPT), *a], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(run(str(good)).returncode, 0)
             result = run(str(bad))
