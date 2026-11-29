@@ -11,6 +11,10 @@ if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
 }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skills = @('visual-design-planning', 'visual-design-drafting', 'visual-design-review')
+# What an installed skill contains: the entry point and the parts the plugin
+# mirror also ships. Evaluation logs, tests and sessions stay in the repository
+# (docs/CODEX-PLUGIN.md), so an installed skill is the same package either way.
+$packageParts = @('SKILL.md', 'references', 'scripts', 'assets')
 $requiredFiles = @{
     'visual-design-planning' = @('references/workflow/level-1.md', 'references/methods/01.methods-index.md')
     'visual-design-drafting' = @('references/workflow/level-2.md')
@@ -65,10 +69,27 @@ function Get-RelativeFiles([string]$Root) {
         $_.FullName.Substring($prefix.Length)
     } | Sort-Object)
 }
+function Get-PackageFiles([string]$Root) {
+    $trimmed = $Root.TrimEnd([char[]]@('\', '/'))
+    $files = @()
+    foreach ($part in $packageParts) {
+        $path = Join-Path $Root $part
+        if (Test-Path -LiteralPath $path -PathType Leaf) {
+            $files += $part
+        } elseif (Test-Path -LiteralPath $path -PathType Container) {
+            $files += @(Get-ChildItem -LiteralPath $path -File -Recurse -Force |
+                Where-Object { $_.FullName -notmatch '[\\/]__pycache__[\\/]' -and $_.Extension -ne '.pyc' } |
+                ForEach-Object { $_.FullName.Substring($trimmed.Length + 1) })
+        }
+    }
+    @($files | Sort-Object)
+}
 function Test-SameTree([string]$Name, [string]$Left, [string]$Right) {
     if (-not (Test-Path -LiteralPath $Right -PathType Container)) { return $false }
     try { Assert-Layout $Right $Name } catch { return $false }
-    $leftFiles = @(Get-RelativeFiles $Left)
+    $leftFiles = @(Get-PackageFiles $Left)
+    # A file outside the package (tests/, evaluation logs) is not part of the
+    # installed skill, so it counts as a difference.
     $rightFiles = @(Get-RelativeFiles $Right)
     if ($leftFiles.Count -ne $rightFiles.Count) { return $false }
     for ($i = 0; $i -lt $leftFiles.Count; $i++) {
@@ -146,7 +167,19 @@ function Invoke-Skill([string]$Name) {
             $stage = Join-Path $skillsRoot (".$Name.stage." + [guid]::NewGuid().ToString('N'))
             $backup = $null
             try {
-                Copy-Item -LiteralPath $source -Destination $stage -Recurse -Force
+                New-Item -ItemType Directory -Path $stage -Force | Out-Null
+                foreach ($part in $packageParts) {
+                    $path = Join-Path $source $part
+                    if (Test-Path -LiteralPath $path) {
+                        Copy-Item -LiteralPath $path -Destination $stage -Recurse -Force
+                    }
+                }
+                # Bytecode caches are build artefacts, not package files.
+                Get-ChildItem -LiteralPath $stage -Recurse -Force -Directory |
+                    Where-Object { $_.Name -eq '__pycache__' } |
+                    Remove-Item -Recurse -Force
+                Get-ChildItem -LiteralPath $stage -Recurse -Force -File -Filter '*.pyc' |
+                    Remove-Item -Force
                 if (-not (Test-SameTree $Name $source $stage)) { throw 'Staging verification failed.' }
                 if (Test-Path -LiteralPath $target) {
                     $backup = New-BackupName $backupsRoot

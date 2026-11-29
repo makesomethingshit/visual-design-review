@@ -24,6 +24,18 @@ lifecycle() {
   bash "$installer" install >/dev/null
   bash "$installer" check >/dev/null
   [[ -f "$target/SKILL.md" ]] || fail 'skill missing'
+  # The installed skill is the plugin package, not the repository folder:
+  # tests, evaluation logs and sessions stay behind (docs/CODEX-PLUGIN.md).
+  [[ -z "$(find "$target" \( -name tests -o -name evaluation \) -print -quit)" ]] ||
+    fail "test or evaluation data installed: $name"
+  if [[ -d "$root/plugins/visual-design/skills/$name" ]]; then
+    # Compared as strings: the same script also runs with a minimal macOS PATH
+    # that has neither diff nor cmp.
+    installed_list="$(cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort)"
+    mirror_list="$(cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort)"
+    [[ "$installed_list" == "$mirror_list" ]] ||
+      fail "installed package differs from the plugin mirror: $name"
+  fi
   [[ ! -e "$backups_dir" ]] || fail 'fresh install created backup'
   [[ "$(active_skill_dirs "$CODEX_HOME")" -eq "${#SKILLS[@]}" ]] || fail 'not every skill was installed'
   output="$(bash "$installer" install)"
@@ -138,6 +150,23 @@ awk '$0 == "name: visual-design-planning" { print "name: visual-design-review"; 
 if CODEX_HOME="$sandbox/bad-planning-home" bash "$sandbox/planning-repo/scripts/install-linux.sh" install --dry-run >/dev/null 2>&1; then
   fail 'mismatched planning frontmatter name accepted'
 fi
+
+# Bytecode next to a script or in a cache is not part of the package and
+# must not break staging verification (codex review on PR #44).
+bytecode_repo="$sandbox/bytecode-repo"
+mkdir -p "$bytecode_repo/scripts"
+cp "$root/scripts/install-linux.sh" "$bytecode_repo/scripts/"
+for name in "${SKILLS[@]}"; do
+  cp -a "$root/$name" "$bytecode_repo/"
+done
+printf 'bytecode' > "$bytecode_repo/visual-design-review/scripts/local.pyc"
+mkdir -p "$bytecode_repo/visual-design-review/scripts/__pycache__"
+printf 'bytecode' > "$bytecode_repo/visual-design-review/scripts/__pycache__/x.cpython-312.pyc"
+CODEX_HOME="$sandbox/bytecode-home" bash "$bytecode_repo/scripts/install-linux.sh" install >/dev/null ||
+  fail 'stray bytecode broke install'
+CODEX_HOME="$sandbox/bytecode-home" bash "$bytecode_repo/scripts/install-linux.sh" check >/dev/null ||
+  fail 'stray bytecode broke check'
+[[ -z "$(find "$sandbox/bytecode-home/skills" -name '*.pyc' -print -quit)" ]] || fail 'bytecode installed'
 
 # F-02: remove must not depend on a valid source package.
 rm -rf "$fake_repo/visual-design-review" "$fake_repo/visual-design-planning"

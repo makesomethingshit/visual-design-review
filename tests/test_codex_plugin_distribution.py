@@ -85,6 +85,28 @@ class PluginDistributionTests(unittest.TestCase):
                     with self.subTest(document=str(document), link=link):
                         self.assertTrue((document.parent / link.split("#")[0]).is_file())
 
+    def test_installer_packages_the_same_parts_as_the_plugin_mirror(self):
+        """Both distribution paths must ship one package: SKILL.md plus the
+        plugin mirror's parts, without tests or evaluation logs."""
+        sync_text = SCRIPT.read_text(encoding="utf-8")
+        sync_parts = re.search(r"^PARTS = \(([^)]*)\)", sync_text, re.M)
+        self.assertIsNotNone(sync_parts)
+        parts = {item.strip().strip('"') for item in sync_parts.group(1).split(",") if item.strip()}
+        bash_text = (ROOT / "scripts/install-linux.sh").read_text(encoding="utf-8")
+        bash_parts = re.search(r"^PACKAGE_PARTS=\(([^)]*)\)", bash_text, re.M)
+        self.assertIsNotNone(bash_parts, "install-linux.sh must list the package parts")
+        windows_text = (ROOT / "scripts/install-windows.ps1").read_text(encoding="utf-8")
+        windows_parts = re.search(r"^\$packageParts = @\(([^)]*)\)", windows_text, re.M)
+        self.assertIsNotNone(windows_parts, "install-windows.ps1 must list the package parts")
+        for label, raw in (("install-linux.sh", bash_parts.group(1)),
+                           ("install-windows.ps1", windows_parts.group(1))):
+            with self.subTest(installer=label):
+                listed = {item.strip().strip("'\"") for item in re.split(r"[,\s]+", raw) if item.strip()}
+                self.assertIn("SKILL.md", listed)
+                self.assertEqual(listed - {"SKILL.md"}, parts,
+                                 f"{label} must package exactly the plugin mirror's parts")
+                self.assertNotIn("tests", listed)
+
     def test_source_bytecode_cache_is_not_distributed(self):
         cache = self.root / SKILLS[-1] / "scripts/__pycache__/runtime.cpython-314.pyc"
         cache.parent.mkdir(parents=True)

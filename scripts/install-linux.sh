@@ -19,7 +19,14 @@ case "$(uname -s)" in
   Linux|Darwin) ;;
   *) echo 'Unsupported OS. Use install-windows.ps1 on native Windows; otherwise Linux/WSL/macOS is required.' >&2; exit 2 ;;
 esac
+for tool in awk find cp mv mkdir mktemp sed sort; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "Required tool is missing: $tool" >&2; exit 2; }
+done
 SKILLS=(visual-design-planning visual-design-drafting visual-design-review)
+# What an installed skill contains: the entry point and the parts the plugin
+# mirror also ships. Evaluation logs, tests and sessions stay in the repository
+# (docs/CODEX-PLUGIN.md), so an installed skill is the same package either way.
+PACKAGE_PARTS=(SKILL.md references scripts assets)
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 repo_root="$(cd -- "$script_dir/.." && pwd -P)"
 codex_home="${CODEX_HOME:-${HOME:?}/.codex}"
@@ -76,11 +83,34 @@ hash_file() {
 file_list() {
   (cd -- "$1" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort)
 }
+package_files() {
+  local root="$1" part
+  for part in "${PACKAGE_PARTS[@]}"; do
+    if [[ -f "$root/$part" ]]; then
+      printf '%s\n' "$part"
+    elif [[ -d "$root/$part" ]]; then
+      (cd -- "$root" && find "$part" -type f ! -path '*/__pycache__/*' ! -name '*.pyc' -print)
+    fi
+  done | LC_ALL=C sort
+}
+copy_package() {
+  local source="$1" destination="$2" part
+  mkdir -p -- "$destination"
+  for part in "${PACKAGE_PARTS[@]}"; do
+    [[ -e "$source/$part" ]] || continue
+    cp -a -- "$source/$part" "$destination/"
+  done
+  # Bytecode caches are build artefacts, not package files.
+  find "$destination" -type d -name __pycache__ -prune -exec rm -rf -- {} +
+  find "$destination" -type f -name '*.pyc' -exec rm -f -- {} +
+}
 same_tree() {
   local name="$1" rel left_files right_files left_hash right_hash
   [[ -d "$3" && ! -L "$3" ]] || return 1
   check_layout "$name" "$3" || return 1
-  left_files="$(file_list "$2")" || return 1
+  left_files="$(package_files "$2")" || return 1
+  # A file outside the package (tests/, evaluation logs) is not part of the
+  # installed skill, so it counts as a difference.
   right_files="$(file_list "$3")" || return 1
   [[ -n "$left_files" && "$left_files" == "$right_files" ]] || return 1
   while IFS= read -r rel; do
@@ -211,7 +241,7 @@ process_skill() {
       mkdir -p -- "$skills_dir"
       stage="$(mktemp -d "$skills_dir/.$name.stage.XXXXXXXX")"
       trap 'if [[ -n "${stage:-}" && -d "$stage" ]]; then rm -rf -- "$stage"; fi' EXIT
-      cp -a -- "$source_dir/." "$stage/"
+      copy_package "$source_dir" "$stage"
       same_tree "$name" "$source_dir" "$stage" || { echo 'Staging verification failed.' >&2; return 1; }
       backup=''
       if [[ -e "$target" ]]; then

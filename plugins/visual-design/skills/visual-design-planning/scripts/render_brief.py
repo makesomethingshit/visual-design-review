@@ -112,7 +112,10 @@ def parse(text: str) -> dict:
         if found:
             meta.append((found.group(1).strip(), found.group(2).strip()))
     found = check_brief.tables(text)
-    rows = found[0][2] if found else []
+    # Same choice as the checker: the table with the contract's columns, so a
+    # metadata table above the brief is not rendered as the brief.
+    brief_tables = [t for t in found if tuple(t[1]) == check_brief.COLUMNS]
+    rows = brief_tables[0][2] if brief_tables else (found[0][2] if found else [])
     open_list = next((t[2] for t in found[1:] if t[0] == check_brief.OPEN_HEADING), [])
     log = []
     if "\n## 변경" in text:

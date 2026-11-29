@@ -12,7 +12,7 @@
   - `skills/visual-design-review/SKILL.md` — 레벨 3 리뷰·검증
 - 각 스킬의 references 및 (존재하는 경우) scripts/assets
 - 루트의 `visual-design-planning/`, `visual-design-drafting/`, `visual-design-review/`만 사람이 편집하는 원본이다. `plugins/visual-design/skills/` 아래는 생성된 배포 사본으로 직접 편집하지 않는다.
-- `visual-design-review/tests`의 평가 로그와 테스트 자료는 배포에 포함하지 않는다.
+- `visual-design-review/tests`의 평가 로그와 테스트 자료는 배포에 포함하지 않는다. 전역 스킬 설치(`scripts/install-linux.sh`·`install-windows.ps1`)도 같은 패키지(`SKILL.md`·`references`·`scripts`·`assets`)만 복사하므로, 설치본과 플러그인 사본의 파일 목록이 같다.
 - 글꼴 비교 렌더러의 실행 입력은 review 스킬의 `assets/font-pairing-study-fixtures.json`으로 포함한다. Windows 시스템 폰트 경로를 기록한 예제이므로 다른 환경에서는 `--fixture`로 로컬 폰트 경로가 담긴 입력을 지정한다. 폰트 파일은 배포하지 않는다.
 
 ## 소스 등록 및 설치 (지원되는 클라이언트)

@@ -69,6 +69,13 @@ class RenderBriefTest(unittest.TestCase):
         fenced = self.page(brief() + "\n```\n## 변경\n\n- 예시 변경\n```\n")
         self.assertNotIn("예시 변경", fenced)
 
+    def test_metadata_table_above_the_brief_is_not_rendered_as_the_brief(self) -> None:
+        # Codex review: the checker accepts a meta table first; so must the renderer.
+        page = self.page("| 항목 | 값 |\n| --- | --- |\n| 의뢰인 | 책방 |\n\n" + brief())
+        what = page.split('id="what"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("브리프에 없음", what)
+        self.assertIn("목표 값", what)
+
     def test_cli_writes_next_to_source(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp, "brief-v1.md")
