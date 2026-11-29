@@ -37,7 +37,7 @@ def brief(overrides: dict[str, tuple[str, str]] | None = None,
     return text
 
 
-MIXED = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "미확인")}
+MIXED = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "사용자 확정")}
 
 
 class CheckBriefTest(unittest.TestCase):
@@ -61,16 +61,23 @@ class CheckBriefTest(unittest.TestCase):
         piped = {**MIXED, "메시지": ("사용자 확정: 행사명은 A \\| B", "사용자 확정")}
         self.assertEqual(self.problems(brief(piped)), [])
 
-    def test_status_must_be_weakest(self) -> None:
-        strong = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "사용자 확정")}
-        self.assertTrue(any("가장 약한" in p for p in self.problems(brief(strong))))
+    def test_status_rates_the_written_values(self) -> None:
+        weaker = {"예산": ("사용자 확정: 200만 원 / [추론] 인쇄비 별도 / 미확인: 포장재", "사용자 확정")}
+        self.assertTrue(any("가장 약한" in p for p in self.problems(brief(weaker))))
+        # r6: every row became 미확인 because each had one open part.
+        all_open = {"예산": ("사용자 확정: 200만 원 / 미확인: 인쇄비 포함 여부", "미확인")}
+        self.assertTrue(any("상태 칸이 미확인" in p for p in self.problems(brief(all_open))))
+        empty = {"판단기준": ("미확인: 성공을 무엇으로 볼지", "미확인")}
+        self.assertEqual(self.problems(brief({**MIXED, **empty}, [BUDGET_OPEN, ("판단기준", "성공 기준", "사람에게 질문(의뢰인)", "레벨 2 전")])), [])
         equal = {"제약": ("사용자 확정: A2 / [측정/기록] 594×420mm EV-01", "사용자 확정")}
         self.assertEqual(self.problems(brief({**MIXED, **equal})), [])
+        too_weak = {"제약": ("사용자 확정: A2", "[추론]")}
+        self.assertTrue(any("다름" in p for p in self.problems(brief({**MIXED, **too_weak}))))
         self.assertTrue(any("상태 값" in p for p in self.problems(brief({"대상": ("x", "확정")}))))
 
     def test_every_open_part_is_listed(self) -> None:
         # r4/r5 E1-2: the scope was unconfirmed only inside another row.
-        scope = {**MIXED, "배경": ("사용자 확정: 단장 예정 / 미확인: 단장 범위(간판·메뉴 포함 여부)", "미확인")}
+        scope = {**MIXED, "배경": ("사용자 확정: 단장 예정 / 미확인: 단장 범위(간판·메뉴 포함 여부)", "사용자 확정")}
         self.assertTrue(any(p.startswith("배경:") for p in self.problems(brief(scope))))
         listed = brief(scope, [("배경", "단장 범위(간판·메뉴 포함 여부)", "사람에게 질문(의뢰인)", "지금"), BUDGET_OPEN])
         self.assertEqual(self.problems(listed), [])

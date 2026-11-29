@@ -1,7 +1,8 @@
 """Mechanical checks for a level 1 design brief (brief-vN.md).
 
 Checks the fixed 12-row table (item names, order, columns), the status values,
-and that each row's status is the weakest status written in its content. It then
+and that each row's status is the weakest status of the values written in it
+(`미확인` only when the row has no value). It then
 checks the open-question list under `## 미확인 목록`: one row per unconfirmed
 part, with the item it belongs to, what is unknown, how to check it and when it
 is needed. Every row with an unconfirmed part must have a list row, and row 12
@@ -87,11 +88,15 @@ def check(text: str) -> dict:
         if status not in STATUSES:
             problems.append(f"{name}: 상태 값이 정해진 이름이 아님: {status}")
             continue
-        present = statuses_in(content)
+        # Unconfirmed parts live in the open list; the status column rates the
+        # values that are written, so 미확인 is only for a row with no value.
+        present = [st for st in statuses_in(content) if st != "미확인"]
         if present:
             weakest = min(present, key=RANK.get)
-            if RANK[status] > RANK[weakest]:
-                problems.append(f"{name}: 상태 칸 {status}가 내용의 가장 약한 상태 {weakest}보다 강함")
+            if status == "미확인":
+                problems.append(f"{name}: 적힌 값({weakest})이 있는데 상태 칸이 미확인임: 미확인 부분은 미확인 목록에만 둔다")
+            elif RANK[status] != RANK[weakest]:
+                problems.append(f"{name}: 상태 칸 {status}가 적힌 값의 가장 약한 상태 {weakest}와 다름")
         if status == "미확인" or "미확인" in content:
             open_items.append(name)
 
