@@ -936,28 +936,29 @@ class RunRecordTest(unittest.TestCase):
         self.assertEqual(tally[("run-split", "E1")]["unique"], 2)
         self.assertEqual(tally[("run-split", "E1")]["repeated"], [])
 
-    def test_r7_tally_matches_the_documented_result_table(self) -> None:
-        """`docs/validation/level1-eval-2026-11-27.md`의 r7 행을 기록에서 다시 센다."""
+    def test_documented_round_tables_match_the_records(self) -> None:
+        """`docs/validation/level1-eval-2026-11-27.md`의 r7·r8 행을 기록에서 다시 센다."""
         cases = {case["id"]: case for case in load_cases()["cases"]}
         records = self._records()
-        runs = {record["run_id"] for record in records if "-r7" in record["run_id"]}
-        self.assertTrue(runs, "r7 실행 기록이 없다")
-        tally = verdict_tally([record for record in records if record["run_id"] in runs], cases)
-        by_case = {key[1]: value for key, value in tally.items()}
-        row = re.search(r"^\| r7 \|.*$", read(ROOT / "docs/validation/level1-eval-2026-11-27.md"), re.M)
-        self.assertIsNotNone(row, "평가 기록에 r7 행이 없다")
-        cells = [cell.strip() for cell in row.group(0).strip().strip("|").split("|")]
-        self.assertEqual(len(cells), 7, cells)
-        for index, case_id in enumerate(("E1", "E2", "E3", "E4")):
-            passed, total = (int(part) for part in cells[2 + index].split("/"))
-            with self.subTest(case=case_id):
-                self.assertEqual(passed, by_case[case_id]["passed"], cells[2 + index])
-                self.assertEqual(total, by_case[case_id]["unique"], cells[2 + index])
-                self.assertEqual(total, len(cases[case_id]["rubric"]), case_id)
-        total = [int(part) for part in cells[6].split("/")]
-        self.assertEqual(total, [sum(value["passed"] for value in by_case.values()),
-                                 sum(value["unique"] for value in by_case.values())])
-
+        doc = read(ROOT / "docs/validation/level1-eval-2026-11-27.md")
+        for round_id in ("r7", "r8"):
+            with self.subTest(round=round_id):
+                runs = {record["run_id"] for record in records if record["run_id"].endswith(f"-{round_id}")}
+                self.assertTrue(runs, f"{round_id} 실행 기록이 없다")
+                tally = verdict_tally([record for record in records if record["run_id"] in runs], cases)
+                by_case = {key[1]: value for key, value in tally.items()}
+                row = re.search(rf"^\| {round_id} \|.*$", doc, re.M)
+                self.assertIsNotNone(row, f"평가 기록에 {round_id} 행이 없다")
+                cells = [cell.strip() for cell in row.group(0).strip().strip("|").split("|")]
+                self.assertEqual(len(cells), 7, cells)
+                for index, case_id in enumerate(("E1", "E2", "E3", "E4")):
+                    passed, total = (int(part) for part in cells[2 + index].split("/"))
+                    self.assertEqual(passed, by_case[case_id]["passed"], (round_id, cells[2 + index]))
+                    self.assertEqual(total, by_case[case_id]["unique"], (round_id, cells[2 + index]))
+                    self.assertEqual(total, len(cases[case_id]["rubric"]), case_id)
+                total = [int(part) for part in cells[6].split("/")]
+                self.assertEqual(total, [sum(value["passed"] for value in by_case.values()),
+                                         sum(value["unique"] for value in by_case.values())])
 
 if __name__ == "__main__":
     unittest.main()

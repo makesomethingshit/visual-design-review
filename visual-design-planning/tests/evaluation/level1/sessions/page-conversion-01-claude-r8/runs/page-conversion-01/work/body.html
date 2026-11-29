@@ -1,0 +1,262 @@
+<body><main>
+
+<header class="cover" id="cover">
+<p class="kicker">Design Planning Report · visual-design-planning Level 1</p>
+<h1>페이지 유료 전환 — 무엇부터 손댈까</h1>
+<p class="problem"><small>PROBLEM STATEMENT</small>아직 구독하지 않은 페이지 사용자는 무료 체험을 시작하고 끝내는 구간에서 카드가 언제 결제되는지, 체험이 언제 끝나는지, 한 달에 얼마인지를 앱 안에서 확인하지 못해 구독 판단을 미루거나 앱을 떠난다.</p>
+<p class="summary">먼저 손댈 곳은 무료 체험의 시작부터 종료·구독 판단까지 '언제, 얼마가, 어떻게 결제되고 끝나면 무엇이 남는지'를 알려 주는 정보입니다. 사용성 테스트의 비구독 참가자 9명 중 8명과 티켓 표본의 반복 문의가 같은 구간을 가리킵니다. 다만 지금 전환율 2.4%의 분모가 제공된 추출본(같은 기간 구독/가입 도달 수 비 17.2%)과 맞지 않고 추출본이 코호트 집계가 아니어서, 이 구간이 퍼널에서 손실이 가장 큰 곳인지, 고치면 4%에 닿는지는 지금 자료로 판정할 수 없습니다.</p>
+<div class="meta"><span><b>의뢰</b> 유료 전환 퍼널 개선의 우선순위와 근거</span><span><b>대상</b> 가입 후 미구독 사용자(무료·체험 중·체험 종료)</span><span><b>조사</b> 2026-11-29</span><span><b>자료</b> 제공 자료 7개 파일(로그 집계, 녹취 12건, 티켓 표본 40건, 설문 표본 32건과 설명 문서)</span><span><b>방법</b> 기존 웹 행동 데이터 분석 · 진행자 동반 원격 조사 기록 검토 · 내용 분석 · 기존 설문 응답 조사 · 삼각검증 · 여정 지도 · 디자인 원칙 생성</span><span><b>기준 브리프</b> brief-v1.md</span><span><b>실행 경로</b> runs/page-conversion-01/</span></div>
+</header>
+
+<section class="part" id="situation" aria-labelledby="p1"><div class="part-head"><span class="num">01</span><h2 id="p1">상황 한눈에</h2></div>
+<p class="lead">정성 자료 둘은 체험·가격 구간을 가리키지만, 로그와 설문은 그 크기를 재기에 정의·정합성 문제가 있습니다. 아래 수치는 분모가 서로 달라 서로 맞비교하지 않습니다.</p>
+<div class="stats">
+<div class="stat"><div class="v">17.2%</div><div class="l">추출본 6개월 합계 subscribe 3,308 ÷ signup 19,266. 같은 기간 도달 수 비(비코호트) — 사용자가 말한 2.4%와 정의가 다름 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></div></div>
+<div class="stat"><div class="v">8 / 9명</div><div class="l">2025-11 사용성 테스트 비구독 참가자 9명 중 체험·가격 막힘(T1~T5)이 1개 이상 나온 사람. 월 구독 3명은 0명 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></div></div>
+<div class="stat"><div class="v">5 / 12명</div><div class="l">같은 테스트 12명 중 월·연 요금을 월 기준으로 계산·비교하지 못한 발화·관찰이 있는 사람 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></div></div>
+<div class="stat"><div class="v">8 / 40건</div><div class="l">티켓 표본 40건(전수 240건) 중 '무료 체험' 범주. 고유 문구는 3종(종료 알림 못 받음 3, 카드 등록에서 막힘 3, 7일·14일 표기 불일치 2) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></div></div>
+<div class="stat"><div class="v">32 / 32건</div><div class="l">설문 표본 32건 전부 Q4(가격 적정) = Q3(체험 충분) − 1. 10건은 문항지의 실시 기간 밖 응답 — 원자료 확인 전에는 가격 인식 근거로 쓰지 않음 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></div></div>
+</div>
+</section>
+
+<section class="part" id="methods" aria-labelledby="p2"><div class="part-head"><span class="num">02</span><h2 id="p2">문제 들여다보기</h2></div>
+
+<div class="method"><span class="tag">기존 웹 행동 데이터 분석</span>
+<h3>추출본은 단계별 도달 수만 보여 줄 뿐, 어느 단계에서 가장 많이 새는지는 순위를 매길 수 없다</h3>
+<p class="why">퍼널의 손실 위치를 직접 재는 유일한 자료라 먼저 봤습니다. 그러나 월·채널·단계별 사용자 수 집계라 같은 사람을 따라갈 수 없고, 체험 시작(trial_start)과 결제 화면 노출 이벤트가 없습니다<sup><a href="#fn2">2</a></sup><sup><a href="#fn7">7</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>채널(마지막 터치)</th><th>signup</th><th>first_book</th><th>trial_end</th><th>subscribe</th><th>subscribe ÷ signup 도달 수 비</th></tr>
+<tr><td>organic_search</td><td>9,060</td><td>5,618</td><td>2,537</td><td>1,722</td><td>19.0%</td></tr>
+<tr><td>paid_social</td><td>6,341</td><td>3,488</td><td>1,396</td><td>761</td><td>12.0%</td></tr>
+<tr><td>referral</td><td>2,295</td><td>1,629</td><td>804</td><td>574</td><td>25.0%</td></tr>
+<tr><td>content_blog</td><td>1,570</td><td>911</td><td>392</td><td>251</td><td>16.0%</td></tr>
+<tr><td><b>합계</b></td><td>19,266</td><td>11,646</td><td>5,129</td><td>3,308</td><td>17.2%</td></tr>
+<tr><td colspan="6">2025-05~10 월별 도달 수 합계 <span class="badge b-rec">[측정/기록]</span> EV-01, 계산 = 각 열 6개월 합, 비 = subscribe 합 ÷ signup 합<sup><a href="#fn1">1</a></sup>. 같은 기간 도달 수의 비이며 전환율이 아님. 단계끼리의 비는 앞 단계의 부분집합인지 정의에 없어 표에 넣지 않음.</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 로그로 확정할 수 있는 것은 '체험 시작' 단계가 아예 측정되지 않는다는 공백과, 사용자가 말한 2.4%가 이 추출본의 어떤 비율과도 같지 않다는 사실입니다 <span class="badge b-rec">[측정/기록]</span> EV-01. 채널 간 차이(12.0%~25.0%)는 코호트가 아니어서 채널별 전환 차이로 확정할 수 없습니다 <span class="badge b-int">[추론]</span> EV-01, EV-02. 또 체험 정의가 2025-08-01에 7일→14일로 바뀌고 7월 중순 수집 장애가 있었는데도<sup><a href="#fn2">2</a></sup>, trial_end ÷ first_book 도달 수 비는 6개월 내내 0.440~0.441, subscribe ÷ trial_end는 0.644~0.645로 고정돼 있습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup>. 문서에 적힌 변경이 집계에 드러나지 않으므로 이 추출본이 실제 행동을 그대로 담았는지부터 데이터 담당에게 확인해야 합니다 <span class="badge b-int">[추론]</span> EV-01, EV-02.</p>
+</div>
+
+<div class="method"><span class="tag">진행자 동반 원격 조사 기록 검토 · 여정 지도</span>
+<h3>막힘은 체험 시작·체험 중·종료·구독 판단에 몰려 있고, 구독자 3명에게서는 이 구간 막힘이 나오지 않았다</h3>
+<p class="why">대상 집단(무료·체험 종료 미구독)을 직접 관찰한 유일한 1차 자료(A)라 단계별 막힘의 위치를 이것으로 잡았습니다. 12명이고 하위집단은 3~6명, 관찰자 1명이며, 과제 ③이 구독 판단을 직접 요구해 가격 발화가 과제로 유도됐을 수 있습니다<sup><a href="#fn3">3</a></sup>.</p>
+<figure><svg viewBox="0 0 960 380" role="img" aria-label="가입부터 구독 결제까지 6단계에 로그·사용성 관찰·티켓 근거를 배치한 여정 지도">
+<style>.h{font:700 13px sans-serif;fill:#16201c}.t{font:12px sans-serif;fill:#16201c}.m{font:11px sans-serif;fill:#4a5a54}.e{fill:#e6f0ec;stroke:#165855}.n{fill:#f1f1ee;stroke:#c9cfcb;stroke-dasharray:4 3}.hl{fill:#f8ece2;stroke:#b0632b}</style>
+<g>
+<text class="h" x="140" y="24">① 가입</text><text class="h" x="276" y="24">② 첫 책 열람</text><text class="h" x="412" y="24">③ 체험 시작</text><text class="h" x="548" y="24">④ 체험 중</text><text class="h" x="684" y="24">⑤ 체험 종료</text><text class="h" x="820" y="24">⑥ 구독 판단·결제</text>
+<text class="h" x="8" y="80">로그</text><text class="m" x="8" y="96">EV-01 (B)</text>
+<text class="h" x="8" y="190">사용성 관찰</text><text class="m" x="8" y="206">EV-03 (A)</text>
+<text class="h" x="8" y="310">티켓 표본</text><text class="m" x="8" y="326">EV-04 (B)</text>
+</g>
+<a href="#fn1"><rect class="e" x="136" y="40" width="128" height="80" rx="6"/><text class="t" x="144" y="62">signup 19,266</text><text class="m" x="144" y="80">월별 도달 수 합</text></a>
+<a href="#fn1"><rect class="e" x="272" y="40" width="128" height="80" rx="6"/><text class="t" x="280" y="62">first_book 11,646</text><text class="m" x="280" y="80">월별 도달 수 합</text></a>
+<rect class="n" x="408" y="40" width="128" height="80" rx="6"/><text class="m" x="416" y="62">근거 없음</text><text class="m" x="416" y="80">trial_start 이벤트 없음</text>
+<rect class="n" x="544" y="40" width="128" height="80" rx="6"/><text class="m" x="552" y="62">근거 없음</text>
+<a href="#fn1"><rect class="e" x="680" y="40" width="128" height="80" rx="6"/><text class="t" x="688" y="62">trial_end 5,129</text><text class="m" x="688" y="80">8월 정의 변경</text></a>
+<a href="#fn1"><rect class="e" x="816" y="40" width="136" height="80" rx="6"/><text class="t" x="824" y="62">subscribe 3,308</text><text class="m" x="824" y="80">환불·취소 미기록</text></a>
+<rect class="n" x="136" y="140" width="128" height="110" rx="6"/><text class="m" x="144" y="162">근거 없음</text><text class="m" x="144" y="180">가입 과제 없음</text>
+<a href="#fn3"><rect class="e" x="272" y="140" width="128" height="110" rx="6"/><text class="t" x="280" y="162">찾기·고르기 혼동</text><text class="m" x="280" y="180">P01 카드 중복</text><text class="m" x="280" y="196">P02 부분 검색 실패</text><text class="m" x="280" y="212">P05 표지 없는 책</text><text class="m" x="280" y="228">P10 뭘 읽을지</text></a>
+<a href="#fn3"><rect class="hl" x="408" y="140" width="128" height="110" rx="6"/><text class="t" x="416" y="162">결제 조건 불안 3명</text><text class="m" x="416" y="180">P01 카드 등록</text><text class="m" x="416" y="196">P08 결제 시점</text><text class="m" x="416" y="212">P12 체험 중 해지</text><text class="m" x="416" y="228">무료 범위 2명</text></a>
+<a href="#fn3"><rect class="hl" x="544" y="140" width="128" height="110" rx="6"/><text class="t" x="552" y="162">종료일 모름 3명</text><text class="m" x="552" y="180">P02 어딘가 있겠죠</text><text class="m" x="552" y="196">P03 설정 4회 왕복</text><text class="m" x="552" y="212">P09 직접 적어 둠</text></a>
+<a href="#fn3"><rect class="hl" x="680" y="140" width="128" height="110" rx="6"/><text class="t" x="688" y="162">종료 후 상태 2명</text><text class="m" x="688" y="180">P03 책장 남나</text><text class="m" x="688" y="196">P06 막힌 줄 알고</text><text class="m" x="688" y="212">앱을 닫음</text></a>
+<a href="#fn3"><rect class="hl" x="816" y="140" width="136" height="110" rx="6"/><text class="t" x="824" y="162">가격 계산 5명</text><text class="m" x="824" y="180">P02·P03·P05</text><text class="m" x="824" y="196">P06·P12</text><text class="m" x="824" y="212">P12 가격 화면 3회</text><text class="m" x="824" y="228">되돌아감</text></a>
+<rect class="n" x="136" y="270" width="128" height="90" rx="6"/><text class="m" x="144" y="292">근거 없음</text>
+<a href="#fn4"><rect class="e" x="272" y="270" width="128" height="90" rx="6"/><text class="t" x="280" y="292">검색 8건</text><text class="m" x="280" y="310">홈 카드 혼동 2건</text></a>
+<a href="#fn4"><rect class="hl" x="408" y="270" width="128" height="90" rx="6"/><text class="t" x="416" y="292">카드 등록 막힘 3건</text></a>
+<a href="#fn4"><rect class="hl" x="544" y="270" width="128" height="90" rx="6"/><text class="t" x="552" y="292">7일·14일 표기</text><text class="t" x="552" y="308">불일치 2건</text></a>
+<a href="#fn4"><rect class="hl" x="680" y="270" width="128" height="90" rx="6"/><text class="t" x="688" y="292">종료 알림 못 받음</text><text class="t" x="688" y="308">3건</text></a>
+<a href="#fn4"><rect class="hl" x="816" y="270" width="136" height="90" rx="6"/><text class="t" x="824" y="292">월·연 차이 3건</text><text class="m" x="824" y="310">(구독 후: 재결제 3,</text><text class="m" x="824" y="326">카드 만료 2 — 별도)</text></a>
+</svg>
+<figcaption class="m">범례: 연녹색 = 기록 있음 · 주황 = 체험·가격 구간의 막힘 기록 · 회색 점선 = 근거 없음(빈칸). 칸을 누르면 각주로 이동합니다. 행끼리 수치를 맞비교하지 않습니다(분모가 다름).</figcaption></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 비구독 참가자 9명 중 8명에게서 체험·가격 구간(③~⑥)의 막힘이 1개 이상 나왔고, 월 구독 3명(P04·P07·P11)의 막힘은 동기화·결제 수단 등 구독 이후 문제였습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup>. 티켓 표본의 체험·가격 문의가 같은 칸에 놓인다는 것은 두 자료를 엮은 해석입니다 <span class="badge b-int">[추론]</span> EV-03, EV-04.</p>
+</div>
+
+<div class="method"><span class="tag">내용 분석</span>
+<h3>티켓 표본 40건은 고유 문구 16종의 반복이며, 체험·가격 문의는 '언제·얼마'를 묻는다</h3>
+<p class="why">녹취의 막힘이 실제 문의에서도 반복되는지 보려고 골랐습니다. 전수 240건이 아닌 40건 표본이고 추출 방식이 없으며, 같은 본문이 다른 ID·날짜로 2~3회씩 나와 중복 집계 여부를 확인하지 못했습니다<sup><a href="#fn4">4</a></sup><sup><a href="#fn7">7</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>범주(제공 열)</th><th>건수 / 40</th><th>고유 문구(반복 수)</th><th>퍼널 위치</th></tr>
+<tr><td>무료 체험</td><td>8</td><td>종료 알림 못 받음(3) · 카드 등록 화면에서 막힘(3) · 7일·14일 화면마다 다름(2)</td><td>③~⑤ 전환 구간</td></tr>
+<tr><td>결제·가격</td><td>8</td><td>월·연 차이 모름, 할인율만 보임(3) · 해지 후 재결제(3) · 카드 만료 결제 실패(2)</td><td>⑥ 3건 / 구독 후 5건</td></tr>
+<tr><td>검색</td><td>8</td><td>부분 제목 검색 실패(3) · 완독 제외 필터(3) · 자동완성 지연(2)</td><td>② 첫 책</td></tr>
+<tr><td>동기화</td><td>8</td><td>기기 간 위치(3) · 서재 미표시(3) · 북마크 차이(2)</td><td>구독 상태 열 없음</td></tr>
+<tr><td>UI 혼동 · 계정 · 기타</td><td>4 · 2 · 2</td><td>밝기(2) · 이어 읽기/추천 카드(2) · 로그인 방식(2) · 작가 인터뷰(2)</td><td>—</td></tr>
+<tr><td colspan="4"><span class="badge b-rec">[측정/기록]</span> EV-04 표본 40행을 category·body_excerpt로 센 값<sup><a href="#fn4">4</a></sup>. 건수는 언급량이며 전수 비율이나 중요도가 아님.</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 전환 구간 문의 11건(무료 체험 8 + 월·연 차이 3)은 모두 결제 시점·종료일·기간·요금 비교처럼 '알려 주면 풀리는 정보'에 관한 것입니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>. 7일·14일 불일치 문의가 2025-07-02와 09-03에 나온 것은 8월 체험 정의 변경 전후 화면 표기가 섞였을 가능성을 보여 줍니다 <span class="badge b-hyp">[추측]</span> EV-02, EV-04 — 당시 화면 기록이 필요합니다.</p>
+</div>
+
+<div class="method"><span class="tag">기존 설문 응답 조사</span>
+<h3>설문 표본은 정합성 문제가 겹쳐, 망설임 이유의 순위를 정하는 근거로 쓸 수 없다</h3>
+<p class="why">'왜 구독을 망설이는가'를 문항으로 직접 물은 자료라 검토했습니다. 2025-03 조사로 체험이 7일이던 시기이며, 32건 표본만 있습니다<sup><a href="#fn5">5</a></sup><sup><a href="#fn6">6</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>점검</th><th>결과</th><th>판단에 미치는 영향</th></tr>
+<tr><td>Q4와 Q3의 관계</td><td>32건 전부 Q4 = Q3 − 1 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>가격 적정성 문항이 독립 응답이 아닐 수 있음 → Q4 사용 보류</td></tr>
+<tr><td>실시 기간</td><td>문항지 03-02~03-20, 표본 10건이 03-01·03-21~28 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn6">6</a></sup></td><td>표본이 문서의 조사와 같은 조사인지 미확인</td></tr>
+<tr><td>plan × Q2</td><td>plan 4종이 유입 경로 4종과 1:1로 겹침(각 8건) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>구독 상태 차이와 유입 경로 차이를 분리할 수 없음</td></tr>
+<tr><td>Q6 망설임 이유</td><td>무응답 7, 나머지 25건이 6개 코드에 4~5건씩(가격 4, 무료 책 부족 5, 동기화 불안 4, 읽을 시간 4, 결제 수단 4, 기타 4). 구독자 16명 중 13명도 응답 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>코드 간 차이가 1건 이내라 순위 없음</td></tr>
+<tr><td>Q5 구독 의향</td><td>plan별 평균 2.88~3.12(5점 척도) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>차이가 0.3점 안쪽 — 집단 차이로 읽지 않음</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 설문은 지금 상태로는 녹취·티켓을 지지하지도 반박하지도 못합니다 <span class="badge b-int">[추론]</span> EV-05, EV-06. 원자료 512건에서도 같은 이상이 있는지 확인한 뒤에야 가격 인식 근거로 다시 쓸 수 있습니다.</p>
+</div>
+
+<div class="method"><span class="tag">삼각검증</span>
+<h3>'체험·가격 정보가 먼저'라는 주장은 독립 자료 둘에서 수렴하고, 로그는 위치만 맞고 크기는 말하지 못한다</h3>
+<p class="why">네 자료의 시점·대상이 서로 달라(로그 2025-05~10, 녹취 2025-11, 티켓 2025-05~10 표본, 설문 2025-03)<sup><a href="#fn7">7</a></sup>, 주장별로 어느 자료가 무엇을 실제로 쟀는지 나눠 봤습니다.</p>
+<div class="table-wrap"><table>
+<tr><th>주장</th><th>녹취 EV-03 (A)</th><th>티켓 EV-04 (B)</th><th>로그 EV-01 (B)</th><th>설문 EV-06 (B)</th><th>판정</th></tr>
+<tr><td>체험 시작 시 결제 조건이 불분명하다</td><td>3/12명</td><td>3/40건</td><td>측정 안 됨</td><td>결제 수단 4/25(의미 다름)</td><td>부분 수렴 <span class="badge b-int">[추론]</span> EV-03, EV-04</td></tr>
+<tr><td>체험 종료일·종료 후 상태를 모른다</td><td>4/12명</td><td>5/40건</td><td>trial_end만 있음</td><td>문항 없음</td><td>수렴(정성 2종) <span class="badge b-int">[추론]</span> EV-03, EV-04</td></tr>
+<tr><td>월 기준 가격을 계산·비교하지 못한다</td><td>5/12명</td><td>3/40건</td><td>측정 안 됨</td><td>가격 4/25, Q4 사용 보류</td><td>부분 수렴, 설문과 측정 대상 다름 <span class="badge b-int">[추론]</span> EV-03, EV-04, EV-06</td></tr>
+<tr><td>이 구간이 퍼널에서 손실이 가장 크다</td><td>판정 불가</td><td>판정 불가</td><td>비코호트로 판정 불가</td><td>판정 불가</td><td>미확인 <span class="badge b-hyp">[추측]</span> EV-01</td></tr>
+<tr><td colspan="6">수치 <span class="badge b-rec">[측정/기록]</span> 녹취 코드 표(부록)·티켓 표·설문 표에서 옮김<sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn6">6</a></sup>. 서로 다른 분모(명·건)라 칸끼리 크기를 비교하지 않음.</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 무엇부터 손댈지는 '체험 시작~종료~구독 판단의 정보'로 좁혀지지만, 그것이 4%까지의 격차를 메울 만큼 큰 손실인지는 확인되지 않은 가설입니다 <span class="badge b-int">[추론]</span> EV-01, EV-03, EV-04.</p>
+</div>
+</section>
+
+<section class="part" id="insights" aria-labelledby="p3"><div class="part-head"><span class="num">03</span><h2 id="p3">핵심 인사이트</h2></div>
+<div class="insights">
+<div class="insight"><span class="i">1</span><div><h3>체험을 시작하기 전에 '카드를 왜 넣고 언제 결제되는지'를 몰라 체험 시작 자체에서 멈춘다</h3>
+<p>P01 "체험 시작하면 카드부터 넣어야 해요? 그건 좀…"(US-01 [12:05]), P08 "바로 결제되는 거죠? 아니면 하루 뒤인가요?"(US-08 [12:58]), P12 "체험 중에 해지하면 돈 안 나가죠?"(US-12 [10:02]) — 12명 중 3명 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup>. 티켓 표본에도 "카드 등록 화면에서 막혔습니다"가 3건 있습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>.</p>
+<p class="but">단, 참가자 3명(10명 미만)의 발화이며 실제로 체험을 포기했는지는 관찰되지 않았습니다. 체험 시작 이벤트가 로그에 없어 이 단계의 이탈 규모를 잴 수 없습니다<sup><a href="#fn1">1</a></sup>. 티켓 3건은 같은 문구의 반복이라 1건의 중복일 수 있습니다.</p></div></div>
+<div class="insight"><span class="i">2</span><div><h3>체험 중 남은 기간과 종료 후 서재가 어떻게 되는지 앱이 알려 주지 않아, 사용자가 직접 적어 두거나 앱을 떠난다</h3>
+<p>P03은 체험 종료 안내를 못 찾아 설정을 네 번 오갔고(US-03), P09는 "며칠 남았는지 앱에서 안 알려 주니까 제가 적어 둬야겠어요"(US-09 [03:35]), P06은 체험 종료 후 서재가 막힌 줄 알고 앱을 닫았습니다(US-06) — 종료일·종료 후 상태 막힘 12명 중 4명(P02·P03·P06·P09) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup>. 티켓 표본의 종료 알림 미수신 3건, 7일·14일 표기 불일치 2건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>.</p>
+<p class="but">단, 체험 종료 후 미구독 참가자는 3명뿐입니다. 알림이 실제로 발송됐는지(메일·푸시 발송 기록)는 자료에 없어 '알림이 없다'와 '알림을 못 봤다'를 구분하지 못합니다.</p></div></div>
+<div class="insight"><span class="i">3</span><div><h3>가격 문제는 '비싸다'보다 '한 달에 얼마인지, 월과 연이 어떻게 다른지 계산이 안 된다'로 나타난다</h3>
+<p>P12는 "월 9,900원, 연 79,000원… 이게 한 달에 얼마인지 바로 안 와요"라며 가격 화면을 세 번 되돌아갔고(US-12 [05:37]), P09는 "가격이 비싸다기보다는, 한 달에 책을 몇 권 읽을지 모르겠어서"라고 했습니다(US-09 [18:47]). 월 기준 계산·비교 막힘 12명 중 5명 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup>. 티켓 "월 구독이랑 연 구독 차이가 뭔가요? 화면에는 할인율만 보여요" 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>.</p>
+<p class="but">단, 가격 수준 자체에 대한 인식은 설문 Q4가 Q3과 기계적으로 연동돼 있어 확인하지 못했습니다<sup><a href="#fn6">6</a></sup>. 과제 ③이 구독 판단을 요구해 가격 발화가 유도됐을 수 있습니다. P06 "한 달만 쓸 수도 있잖아요"는 연 구독 유도와 부딪칠 수 있는 반응입니다.</p></div></div>
+<div class="insight"><span class="i">4</span><div><h3>동기화·결제 수단·재결제 문제는 주로 구독 이후에 나오므로, 전환 작업과 분리해 다루는 편이 맞다</h3>
+<p>사용성 테스트의 동기화·결제 수단 막힘은 월 구독 3명(P04·P07·P11)에게서 나왔고, P04에게는 구독 중인데 체험 배너가 떴습니다(US-04 [14:02]) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup>. 티켓의 해지 후 재결제 3건·카드 만료 2건은 구독 이후 상황입니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>. 따라서 전환 우선순위에서는 뒤로 둘 수 있다고 봅니다 <span class="badge b-int">[추론]</span> EV-03, EV-04.</p>
+<p class="but">단, 동기화 티켓 8건은 문의자의 구독 상태가 없어 비구독자 비중을 모릅니다. 설문 Q6 '동기화 불안'에는 무료 응답자 1건도 있어<sup><a href="#fn6">6</a></sup>, 동기화 불안이 구독을 막는 요인이라는 가능성은 배제할 수 없습니다.</p></div></div>
+</div>
+</section>
+
+<section class="part" id="reframe" aria-labelledby="p4"><div class="part-head"><span class="num">04</span><h2 id="p4">문제 재정의와 디자인 기회</h2></div>
+<div class="method"><span class="tag">근거 기반 문제 재정의</span>
+<h3>'퍼널 어디가 새는가'는 지금 자료로 답할 수 없고, 답할 수 있는 것은 '체험 구간에서 무엇을 모르는가'다</h3>
+<div class="table-wrap"><table>
+<tr><th>렌즈</th><th>문제를 이렇게 읽는다</th><th>지지·상충 근거</th><th>달라지는 결정</th></tr>
+<tr><td><b>처음 의뢰</b></td><td>전환율 2.4%를 4%로 — 퍼널에서 손실이 큰 단계를 찾아 고친다</td><td>상충: 추출본이 비코호트이고 2.4%와 정의가 맞지 않음, trial_start 없음 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td><td>손실 순위로 고를 수 없음 → 정의·코호트 데이터를 먼저 맞춰야 함</td></tr>
+<tr><td><b>체험 조건 정보</b></td><td>체험 시작·중·종료·결제 판단에서 결제 시점·종료일·월 기준 가격을 모른다</td><td>지지: 녹취 8/9명, 티켓 11/40건. 상충: 설문 Q6에서 '가격' 4/25로 두드러지지 않음(측정 대상이 다름) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn6">6</a></sup></td><td>체험 시작·결제·종료 안내·가격 화면을 먼저 다룸</td></tr>
+<tr><td><b>첫 책 발견</b></td><td>가입 후 무엇을 읽을지 고르지 못해 체험 전에 흥미를 잃는다</td><td>지지: 녹취 P02·P05·P10·P01, 티켓 검색 8건. 상충: P10 "검색은 잘 되는데"(검색보다 선택 문제) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></td><td>홈·검색·추천을 다룸. 전환과의 연결은 미확인</td></tr>
+<tr><td><b>유입 채널</b></td><td>paid_social 유입이 덜 전환된다</td><td>도달 수 비 12.0% vs referral 25.0%, 단 비코호트 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td><td>채널별 랜딩·온보딩. 마케팅 범위일 수 있어 보류</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 근거가 가장 두꺼운 렌즈는 '체험 조건 정보'이고, '첫 책 발견'은 근거는 있으나 전환과의 연결이 약하며, '유입 채널'은 비코호트 수치 하나뿐입니다 <span class="badge b-int">[추론]</span> EV-01, EV-03, EV-04.</p>
+</div>
+<div class="reframe"><div class="box from"><small>처음 의뢰</small>유료 전환율을 2.4%에서 4%로 올릴 퍼널 개선 지점을 찾는다</div><span class="arrow">→</span><div class="box to"><small>재정의</small>체험을 시작·진행·종료하는 미구독 사용자가 '언제, 얼마가, 어떻게 결제되고, 끝나면 무엇이 남는지'를 앱 안에서 바로 알게 한다 — 그리고 그 효과의 크기는 코호트 데이터로 확인한다</div></div>
+<ul class="hmw">
+<li>어떻게 하면 체험 시작 버튼을 누르기 전에 카드 등록 이유, 첫 결제일, 체험 중 해지 조건을 알 수 있게 할까?<span>인사이트 1에서</span></li>
+<li>어떻게 하면 사용자가 달력에 직접 적지 않아도 체험이 며칠 남았는지, 끝나면 서재가 어떻게 되는지 알게 할까?<span>인사이트 2에서</span></li>
+<li>어떻게 하면 월·연 요금을 사용자가 계산하지 않고 같은 기준으로 비교하게 할까?<span>인사이트 3에서</span></li>
+<li>어떻게 하면 이미 구독한 사람에게 체험 안내를 보이지 않게 하고, 구독 후 문제를 전환 작업과 따로 다룰까?<span>인사이트 4에서</span></li>
+</ul>
+</section>
+
+<section class="part" id="directions" aria-labelledby="p5"><div class="part-head"><span class="num">05</span><h2 id="p5">디자인 방향</h2></div>
+<div class="method"><span class="tag">디자인 원칙 생성</span>
+<h3>원칙은 체험 구간의 막힌 지점(③~⑥)에서 나왔고, 근거 무게 순으로 놓았다</h3>
+<div class="table-wrap"><table>
+<tr><th>원칙</th><th>조건과 행동</th><th>근거</th><th>예외·충돌</th></tr>
+<tr><td>1. 결제 조건을 시작 버튼 앞에</td><td>체험 시작 화면에서, 카드 등록 단계로 넘어가기 전에 첫 결제일·결제 금액·체험 중 해지 시 과금 여부를 함께 보여 준다</td><td>인사이트 1. P01·P08·P12, 티켓 카드 등록 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></td><td>법무 고지 요건 미확인. 스토어 결제 화면은 앱이 통제하지 못함</td></tr>
+<tr><td>2. 남은 기간을 늘 보이는 곳에</td><td>체험 중에는 남은 일수와 종료일을 사용자가 매번 여는 화면의 같은 자리에 계속 보여 주고, 종료 전 안내를 앱 밖 채널에서도 받게 한다</td><td>인사이트 2. P02·P03·P09, 티켓 알림 미수신 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></td><td>결제 직전 안내가 해지를 늘릴 수 있다는 운영 우려 <span class="badge b-hyp">[추측]</span>. 알림 수신 동의 조건 미확인</td></tr>
+<tr><td>3. 기간·가격은 어디서나 같은 값</td><td>체험 기간과 요금은 모든 화면에서 같은 값·같은 단위로 표시하고, 정책이 바뀌면 모든 접점을 함께 바꾼다</td><td>티켓 7일·14일 불일치 2건, P05 "가격이 화면마다 달라 보여요"(US-05 [17:33]) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></td><td>할인 프로모션 가격과 정가가 함께 있을 때의 표기 규칙은 운영이 정해야 함</td></tr>
+<tr><td>4. 월·연을 같은 기준으로 나란히</td><td>요금 선택 화면에서 월·연 요금을 같은 기준(월 환산 금액)으로 나란히 보여 주고, 월 구독 선택지를 연 구독 뒤로 숨기지 않는다</td><td>인사이트 3. 5/12명, 티켓 월·연 차이 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></td><td>연 구독 유도 프로모션과 충돌. P06 반응이 그 근거</td></tr>
+<tr><td>5. 종료 후 남는 것을 종료 시점에</td><td>체험 종료 안내와 종료 직후 첫 화면에서 서재·읽던 위치가 남는지, 무엇이 잠기는지를 알린다</td><td>P03 [19:11], P06 관찰 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></td><td>종료 후 실제 서재 정책이 자료에 없음 — 정책 확인 전 문장 확정 불가</td></tr>
+<tr><td>6. 상태에 맞는 안내만</td><td>구독 상태(무료·체험 중·구독 중)에 따라 체험 배너·결제 화면 노출을 나눈다. 무료 상태에서 결제 화면을 먼저 띄우지 않는다</td><td>P04 [14:02], P03 [08:37] <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></td><td>근거가 각 1명 — 근거가 가장 약한 원칙</td></tr>
+</table></div>
+</div>
+<div class="directions">
+<div class="direction"><span class="dn">DIR-01 · <span class="status">미채택</span></span><h3>체험 구간의 결제·기간·가격 정보부터 정리한다</h3>
+<p class="concept">체험 시작 화면, 체험 중 남은 기간 표시, 종료 전 안내, 종료 직후 화면, 요금 선택 화면을 한 묶음으로 다루어 '언제·얼마·어떻게·끝나면 무엇'을 이 순서로 먼저 읽히게 하면 체험 시작과 구독 판단이 덜 미뤄질 것이다 <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 1~3, HMW 1~3. 근거가 가장 두껍고 정성 자료 둘이 수렴하는 유일한 구간 <span class="badge b-int">[추론]</span> EV-03, EV-04</dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>1 결제 조건을 시작 버튼 앞에</li><li>2 남은 기간을 늘 보이는 곳에</li><li>3 기간·가격은 어디서나 같은 값</li><li>4 월·연을 같은 기준으로</li><li>5 종료 후 남는 것을 종료 시점에</li><li>6 상태에 맞는 안내만</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>체험 시작 화면, 카드 등록 직전 화면, 홈·서재의 체험 상태 표시, 종료 전 알림(앱 밖 포함 여부는 미확인), 종료 직후 첫 화면, 요금 선택·결제 화면</dd>
+<dt>잃는 것</dt><dd>첫 책 발견(②)과 유입 채널 문제는 이번에 다루지 않음. 연 구독 유도 효과가 줄 수 있음</dd>
+<dt>검증할 것</dt><dd>기존 기록으로: 월별 '무료 체험'·'월·연 차이' 범주 티켓 수(현재 표본 11/40건), 가입 월 코호트 기준 trial_end 대비 subscribe 비율(현재 값 없음 — 코호트 추출 필요). 이벤트 추가가 필요: 체험 시작 화면 → 카드 등록 완료 비율. 시안 검수(레벨 3)에서: 도움 없이 첫 결제일과 월 환산 금액을 말할 수 있는 비율 — 새 테스트는 레벨 1 밖</dd></dl>
+<p class="trace">근거 추적 · 각주 3·4 → 사용성 기록 검토·내용 분석·삼각검증 블록 → 인사이트 1~3 → 원칙 1~6</p></div>
+<div class="direction"><span class="dn">DIR-02 · <span class="status">미채택</span></span><h3>가입 직후 첫 책 고르기를 먼저 정리한다</h3>
+<p class="concept">홈의 이어 읽기·추천 구분, 부분 제목 검색, 무료로 읽을 수 있는 범위 표시를 먼저 다루면 체험 시작 전 이탈이 줄 것이다 <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>렌즈 '첫 책 발견'. 녹취 P01·P02·P05·P10, 무료 범위 질문 P01·P05, 티켓 검색 8건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>이어 읽기와 추천을 다른 목록으로</li><li>무료 범위를 책마다 같은 자리에</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>홈, 검색 결과, 책 상세</dd>
+<dt>잃는 것</dt><dd>근거가 가장 두꺼운 체험 구간을 뒤로 미룸. 이 막힘이 구독을 막는다는 직접 근거가 없음(P10 "검색은 잘 되는데, 뭘 읽을지가 문제")</dd>
+<dt>검증할 것</dt><dd>가입 월 코호트 기준 signup 대비 first_book 비율(코호트 추출 필요), 월별 검색 범주 티켓 수(현재 표본 8/40건)</dd></dl>
+<p class="trace">근거 추적 · 각주 3·4 → 여정 지도 ② 칸 → 재정의 렌즈 '첫 책 발견'. 근거는 DIR-01보다 약함 <span class="badge b-int">[추론]</span> EV-03, EV-04</p></div>
+</div>
+</section>
+
+<section class="part" id="next" aria-labelledby="p6"><div class="part-head"><span class="num">06</span><h2 id="p6">다음 단계</h2></div>
+<ul class="next">
+<li><b>결정</b>현재 전환율 2.4%의 분모(방문자·가입자·체험 시작자 등)를 알려 주세요. 4% 목표가 어느 단계를 움직여야 하는지가 여기서 정해집니다.</li>
+<li><b>결정</b>DIR-01과 DIR-02 가운데 어느 과제 방향을 채택할지(또는 보완·반려). 채택되면 이 보고서의 다음 버전에 채택 절과 필요 결과물 목록을 씁니다.</li>
+<li><b>결정</b>다음 단계 제작 범위에 앱 밖 접점(체험 종료 메일·푸시, 스토어 결제 화면)이 드는지.</li>
+<li><b>확인</b>데이터 담당: 가입 월 코호트 기준 퍼널(trial_start·결제 화면 노출 포함)을 뽑을 수 있는지, 그리고 현재 추출본의 단계 간 비율이 6개월 내내 같고 8월 체험 정의 변경·7월 장애가 드러나지 않는 이유.</li>
+<li><b>확인</b>티켓 240건·설문 512건 전수와 표본 추출 방식, 티켓 본문 반복이 실제 중복인지, 설문 원자료의 Q4·실시 기간 이상 여부.</li>
+<li><b>확인</b>법무·운영: 체험 자동 결제 고지에 반드시 들어가야 하는 내용, 체험 종료 후 서재 유지 정책, 종료 전 알림 발송 기록.</li>
+<li><b>이어서</b>채택 뒤 채택 절이 있는 review-v2.html을 기준으로 visual-design-drafting(레벨 2)이 개선안 시안을 만듭니다. 레벨 1은 시안을 만들지 않습니다.</li>
+</ul>
+</section>
+
+<section class="appendix" id="appendix" aria-labelledby="ap"><h2 id="ap">APPENDIX</h2>
+<details><summary>각주 · 원문 위치</summary><div><ol class="fn">
+<li id="fn1">Amplitude 이벤트 추출본(합성), materials/amplitude_funnel_2025-05_2025-10.csv, 2025-05~10, 추출 2026-02-18, 전체 96행. 합계·비율은 총괄이 직접 계산(runs/page-conversion-01/work/calc.py). EV-01 · 등급 B</li>
+<li id="fn2">추출본 설정·정의, materials/amplitude_export_notes.md, '단계 정의'·'알려진 결측·변경'·'파일 열 설명'. EV-02 · 등급 B</li>
+<li id="fn3">사용성 테스트 녹취 요약 12건, materials/usability_sessions_2025-11.md, 2025-11-04~07, US-01~US-12 세션별 관찰·타임코드, '세션 진행 메모'. 코드 표는 아래 '방법별 상세 표'. EV-03 · 등급 A</li>
+<li id="fn4">고객지원 티켓 표본 40건(전수 240건), materials/support_tickets_sample.csv, 2025-05-01~10-26, T-1001~T-1040의 category·screen·body_excerpt. EV-04 · 등급 B</li>
+<li id="fn5">구독 의향 설문 문항지·코드북, materials/survey_questionnaire_codebook.md, 실시 2025-03-02~03-20, 문항표 Q1~Q8. EV-05 · 등급 B</li>
+<li id="fn6">설문 응답 표본 32건(전수 512건), materials/survey_responses_sample.csv, S-201~S-232. 분포·평균은 총괄이 직접 계산. EV-06 · 등급 B</li>
+<li id="fn7">제공 자료 설명, materials/README.md, '파일' 표·'자료별 한계'. EV-07 · 등급 B</li>
+</ol></div></details>
+<details><summary>방법별 상세 표</summary><div>
+<h3>사용성 테스트 참가자 × 코드 (EV-03)</h3>
+<div class="table-wrap"><table>
+<tr><th>참가자</th><th>상태</th><th>T1 종료일 모름</th><th>T2 시작 결제 조건</th><th>T3 가격 계산</th><th>T4 무료 범위</th><th>T5 종료 후 상태</th><th>그 외</th></tr>
+<tr><td>P01</td><td>무료</td><td></td><td>[12:05]</td><td></td><td>[07:40]</td><td></td><td>카드 중복 클릭(관찰)</td></tr>
+<tr><td>P02</td><td>무료</td><td>[09:18]</td><td></td><td>[15:44]</td><td></td><td></td><td>부분 검색 실패 [02:31]</td></tr>
+<tr><td>P03</td><td>체험 종료</td><td>관찰, [04:02]</td><td></td><td>[13:20]</td><td></td><td>[19:11]</td><td>무료인데 결제 화면 먼저 [08:37]</td></tr>
+<tr><td>P04</td><td>월 구독</td><td></td><td></td><td></td><td></td><td></td><td>동기화 [05:55][06:40], 체험 배너 [14:02]</td></tr>
+<tr><td>P05</td><td>무료</td><td></td><td></td><td>[17:33]</td><td>[11:26]</td><td></td><td>표지 없는 책 건너뜀(관찰)</td></tr>
+<tr><td>P06</td><td>체험 종료</td><td></td><td></td><td>[16:50]</td><td></td><td>관찰, [04:19]</td><td>해지 버튼 찾기 [10:07]</td></tr>
+<tr><td>P07</td><td>월 구독</td><td></td><td></td><td></td><td></td><td></td><td>결제 수단 [06:12][09:44]</td></tr>
+<tr><td>P08</td><td>무료</td><td></td><td>[12:58]</td><td></td><td></td><td></td><td>밝기 찾기(관찰)</td></tr>
+<tr><td>P09</td><td>체험 종료</td><td>관찰, [03:35][11:12]</td><td></td><td></td><td></td><td></td><td>읽을 양 불확실 [18:47]</td></tr>
+<tr><td>P10</td><td>무료</td><td></td><td></td><td></td><td></td><td></td><td>뭘 읽을지 [02:52]</td></tr>
+<tr><td>P11</td><td>월 구독</td><td></td><td></td><td></td><td></td><td></td><td>동기화 [07:18][15:09]</td></tr>
+<tr><td>P12</td><td>무료</td><td></td><td>[10:02]</td><td>관찰, [05:37]</td><td></td><td></td><td>광고 제거 여부 [13:46]</td></tr>
+<tr><td colspan="2"><b>합계</b></td><td>3</td><td>3</td><td>5</td><td>2</td><td>2</td><td>T1~T5 중 하나 이상: 비구독 9명 중 8명(P10 제외), 구독 3명 중 0명 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></td></tr>
+</table></div>
+<p>발화는 원자료 표기상 진행자 개입 없이 참가자가 한 말이며, 막히면 3분 뒤 중립 힌트 1회가 주어졌습니다. 힌트가 언제 주어졌는지는 기록에 없습니다.</p>
+<h3>추출본 이상 점검 (EV-01, EV-02)</h3>
+<ul><li>월별 subscribe ÷ signup 도달 수 비: 2025-05 17.18% · 06 17.17% · 07 17.15% · 08 17.17% · 09 17.18% · 10 17.16%.</li><li>8월 체험 7일→14일 변경 뒤에도 trial_end ÷ first_book 도달 수 비가 0.440~0.441로 변하지 않음.</li><li>7월 중순 과소 집계가 문서에 적혔으나 7월 signup(3,317)은 6월(3,063)보다 많음.</li></ul>
+</div></details>
+<details><summary>완료 기준 대조</summary><div><div class="table-wrap"><table>
+<tr><th>과제</th><th>완료 기준</th><th>충족</th><th>빠진 것·상충·공백</th></tr>
+<tr><td>T01 로그 퍼널</td><td>같은 코호트 기준 단계별 전환율·채널 차이·추적 공백</td><td>부분</td><td>코호트 원장 없음, trial_start 없음, 비율 고정 이상</td></tr>
+<tr><td>T02 사용성 기록</td><td>참가자×코드 표, 집단별 수, 진행자 개입 구분, 반례</td><td>충족</td><td>과업 성공·실패 수와 힌트 시점 기록 없음</td></tr>
+<tr><td>T03 티켓</td><td>범주·고유 문구별 건수, 화면, 중복 여부</td><td>부분</td><td>40/240건, 본문 반복의 원인 미확인, 문의자 구독 상태 없음</td></tr>
+<tr><td>T04 설문</td><td>문항별 분포·무응답, plan별 차이, 표본 한계</td><td>부분</td><td>Q4 연동·기간 밖 응답·plan×Q2 겹침으로 재사용 보류</td></tr>
+<tr><td>T05 삼각검증</td><td>주장별 수렴·불일치 표</td><td>부분</td><td>손실 크기는 어느 자료로도 판정 불가</td></tr>
+<tr><td>T06 2.4% 정의</td><td>2.4%의 분모·기간과 추출본 대응</td><td>미충족(대기)</td><td>사용자 답 필요</td></tr>
+<tr><td>T07 재정의·원칙·방향</td><td>원칙마다 근거·예외, DIR마다 근거·잃는 것·검증 지표</td><td>충족</td><td>채택 전 후보</td></tr>
+</table></div></div></details>
+<details><summary>검증과 남은 한계</summary><div><ul>
+<li>사용자 요청에 따라 외부 자료는 찾지 않았습니다. 대상 집단을 직접 관찰한 1차 자료는 사용성 테스트 12명 하나이며, 하위집단(체험 종료 3명, 월 구독 3명)은 10명 미만입니다.</li>
+<li>네 자료의 시점이 다릅니다. 설문(2025-03)은 체험 7일 시기, 녹취(2025-11)는 14일 시기입니다.</li>
+<li>설문 Q6 '가격' 4/25와 녹취의 가격 계산 막힘 5/12는 서로 다른 것(가격 수준에 대한 망설임 vs 가격 비교·환산의 어려움)을 재므로 충돌로 보지 않고 측정 대상 차이로 설명했습니다. 설문 원자료 확인 뒤 다시 볼 쟁점입니다.</li>
+<li>"동기화는 전환 원인이 아니다"라고 배제하지 않았습니다. 티켓 문의자의 구독 상태가 없어 교란 요인을 확인하지 못했습니다.</li>
+<li>자기 점검: 문제 정의·인사이트마다 A·B 근거 있음 / 분모가 다른 수치는 맞비교하지 않음 / 여정 칸은 근거 있는 칸만 채움 / 재인용 수치 없음 / 새 조사가 필요한 검증 지표는 레벨 1 밖으로 표시.</li>
+<li>check_report.py 결과는 lead-state.md에 기록.</li>
+</ul></div></details>
+<details><summary>적용한 방법</summary><div><ul>
+<li>기존 웹 행동 데이터 분석 → 퍼널 위치를 재는 유일한 자료 → 채널×단계 도달 수 표·추적 공백 → 총괄 직접 계산 → 부분 완료</li>
+<li>진행자 동반 원격 조사 기록 검토 + 여정 지도 → 대상 집단 직접 관찰 → 참가자×코드 표·단계별 근거 지도 → 총괄 직접 코딩 → 완료</li>
+<li>내용 분석 → 막힘의 반복 확인 → 범주·고유 문구 표 → 총괄 직접 집계 → 부분 완료</li>
+<li>기존 설문 응답 조사 → 망설임 이유 문항 검토 → 정합성 점검표 → 총괄 직접 계산 → 부분 완료</li>
+<li>삼각검증 → 주장별 자료 수렴 확인 → 수렴·불일치 표 → 총괄 수행 → 부분 완료</li>
+<li>디자인 원칙 생성 → 막힘을 행동 규칙으로 → 원칙 6개·DIR 2개 → 총괄 수행 → 완료(미채택)</li>
+<li>하위 에이전트를 쓸 수 없는 환경이라 총괄이 같은 입출력 계약으로 순차 실행했습니다.</li>
+</ul></div></details>
+<details><summary>과제 상태</summary><div><p>T01 부분 완료 · T02 완료 · T03 부분 완료 · T04 부분 완료 · T05 부분 완료 · T06 대기(2.4% 분모에 대한 사용자 답) · T07 완료(채택 전)</p></div></details>
+</section>
+
+</main></body></html>
