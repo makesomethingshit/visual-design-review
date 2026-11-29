@@ -135,6 +135,16 @@ class CheckBriefTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(self.problems(brief({"진행·승인": (text, "사용자 확정")})), [])
 
+    def test_message_row_has_no_inferred_copy(self) -> None:
+        # r8 E4-6: an inferred call to action written as a quoted line.
+        copy = {"메시지": ("사용자 확정: 12월 12일 북토크 / [추론]: 전하려는 요청은 '사전 신청하세요'로 보인다", "[추론]")}
+        self.assertTrue(any("따옴표 문구" in p for p in self.problems(brief(copy))))
+        content_only = {"메시지": ("사용자 확정: 12월 12일 북토크 / [추론]: 사전 신청을 받으려 한다", "[추론]")}
+        self.assertEqual(self.problems(brief(content_only)), [])
+        # A quote the client gave is the client's own message.
+        given = {"메시지": ("사용자 확정: \"작은 방에서 만나요\"를 꼭 넣는다", "사용자 확정")}
+        self.assertEqual(self.problems(brief(given)), [])
+
     def test_status_name_variants_are_rejected(self) -> None:
         for variant in ("(추론)", "[기록]", "[사용자 확정]"):
             with self.subTest(variant=variant):

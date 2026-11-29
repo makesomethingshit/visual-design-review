@@ -155,6 +155,12 @@ def check(text: str) -> dict:
         # checked against the status column, the weakness order or the evidence.
         if not VALUE_PREFIX.match(content.strip()):
             problems.append(f"{name}: 내용 칸이 상태 접두어로 시작하지 않음(`사용자 확정:`·`[측정/기록]`·`[추론]`·`[추측]`): {content.strip()[:24]}")
+        # The message row records what the client wants to say, never copy.
+        # A quoted sentence the client did not give is a copy candidate.
+        if name == "메시지":
+            for piece in re.split(r"\s+/\s+", content.strip()):
+                if re.match(r"\[(?:추론|추측)\]", piece) and re.search(r"[\"'“”‘’「」『』]", piece):
+                    problems.append(f"메시지: 해석으로 따옴표 문구를 적음(문구 후보는 만들지 않는다): {piece[:30]}")
         # Values from different sources are joined with a spaced ` / `; every
         # piece names its own status, so an unlabelled guess cannot ride along
         # behind a confirmed value. An unspaced slash (A3/A4, 12/12) is part of
