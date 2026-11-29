@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오후의 빵 로고·포스터 새 단장 · 디자인 기획 보고서</title>
+<style>
+:root{color-scheme:light;--ink:#16201c;--sub:#4a5a54;--muted:#7a8984;--line:#dfe6e2;--paper:#fbfbf8;--card:#fff;--accent:#165855;--accent-soft:#e6f0ec;--warn:#b0632b;--warn-soft:#f8ece2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto;padding:0 24px 80px}
+a{color:var(--accent);text-underline-offset:.15em}
+h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.25;margin:0}
+p{margin:0 0 .9em}
+/* 표지 */
+.cover{padding:72px 0 40px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.cover h1{font-size:clamp(2.1rem,5.4vw,3.6rem);margin:.35em 0 .5em;font-weight:800}
+.problem{font-size:clamp(1.2rem,2.6vw,1.55rem);font-weight:700;line-height:1.45;padding:22px 26px;background:var(--accent);color:#fff;border-radius:14px;margin:0 0 22px}
+.problem small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;opacity:.75;margin-bottom:6px}
+.summary{font-size:1.08rem;color:var(--sub);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--muted);margin-top:18px}
+.meta b{color:var(--sub);font-weight:600}
+/* 섹션 */
+section.part{padding:56px 0 8px}
+.part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.num{font-size:2.4rem;font-weight:800;color:var(--accent);opacity:.25;line-height:1}
+.part-head h2{font-size:1.6rem}
+.lead{font-size:1.06rem;color:var(--sub);max-width:68ch;margin-bottom:22px}
+/* 수치 카드 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .v{font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-.03em;line-height:1.1}
+.stat .l{font-size:.9rem;color:var(--sub);margin-top:6px}
+/* 방법 블록 */
+.method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 22px}
+.method .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.method h3{font-size:1.25rem;margin-bottom:6px}
+.method .why{color:var(--sub);margin-bottom:16px}
+figure{margin:0;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:720px;height:auto}
+figure svg a{cursor:pointer}
+.method .table-wrap+.reads,.method figure+.reads{margin-top:14px}
+.reads{margin-top:14px;padding:14px 18px;background:var(--accent-soft);border-radius:10px;font-size:.98rem}
+.reads b{color:var(--accent)}
+/* 인사이트 */
+.insights{display:grid;gap:14px}
+.insight{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.insight .i{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.insight h3{font-size:1.15rem;margin-bottom:6px}
+.insight p{color:var(--sub);margin:0}
+.insight .but{margin-top:8px;padding-left:10px;border-left:3px solid var(--warn);color:var(--sub)}
+/* 재정의·기회 */
+.reframe{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+.reframe .box{border-radius:12px;padding:18px 20px}
+.reframe .from{background:#eef0ee;color:var(--sub)}
+.reframe .to{background:var(--accent);color:#fff;font-weight:700}
+.reframe .box small{display:block;font-size:.72rem;letter-spacing:.1em;opacity:.75;margin-bottom:6px}
+.reframe .arrow{align-self:center;font-size:1.6rem;color:var(--accent)}
+.hmw{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hmw li{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-weight:600}
+.hmw li span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:4px}
+/* 방향 카드 */
+.directions{display:grid;gap:18px}
+.method+.directions{margin-top:4px}
+.direction{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:24px 26px}
+.direction .dn{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.direction h3{font-size:1.35rem;margin:.2em 0 .4em}
+.direction .concept{font-size:1.06rem;margin-bottom:14px}
+.direction dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0}
+.direction dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.direction dd{margin:0}
+.principles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.principles li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.trace{margin-top:16px;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+/* 다음 단계 */
+.next{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.next li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.next li b{color:var(--accent);margin-right:6px}
+/* 배지·각주 */
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:.12em}
+.b-rec{background:#e3ece8;color:#165855}.b-int{background:#eae6f4;color:#4b3f7a}.b-hyp{background:var(--warn-soft);color:var(--warn)}.b-user{background:#eef0ee;color:var(--sub)}
+sup a{text-decoration:none;font-size:.72rem;font-weight:700;padding:0 1px}
+/* 표 */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:700;background:#f4f6f4}
+/* 채택 */
+.adoption{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:26px;margin-top:8px}
+.adoption .basis{font-weight:700;color:var(--accent)}
+.adoption h3{font-size:1.1rem;margin:22px 0 10px}
+.status{display:inline-block;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 7px;background:#eef0ee;color:var(--sub)}
+.status.on{background:var(--accent);color:#fff}
+/* 부록 */
+.appendix{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px}
+.appendix h2{font-size:1rem;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+details>div{padding:12px 0;font-size:.93rem}
+details h3{font-size:.95rem;margin:18px 0 8px}
+details h3:first-child{margin-top:0}
+details ul{margin:0;padding-left:1.2em}
+details li{margin-bottom:4px}
+ol.fn{padding-left:1.4em;font-size:.88rem;color:var(--sub)}
+ol.fn li{margin-bottom:6px}
+@media (max-width:640px){.reframe{grid-template-columns:1fr}.reframe .arrow{transform:rotate(90deg);justify-self:center}.direction dl{grid-template-columns:1fr}.insight{grid-template-columns:1fr}}
+@media print{body{background:#fff}.method,.direction,.insight,.stat{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header class="cover" id="cover">
+<p class="kicker">Design Planning Report · visual-design-planning Level 1</p>
+<h1>오후의 빵 로고·포스터 새 단장 — 무엇부터 정할까</h1>
+<p class="problem"><small>PROBLEM STATEMENT</small>성수동 '오후의 빵'은 20~30대 손님이 많고 오후 손님이 줄었다고 사장님이 관찰했지만, 그 크기와 원인, 지금 로고가 단골에게 얼마나 익숙한지를 보여 줄 가게 기록이 아직 없습니다. 그래서 로고를 살릴지, 포스터가 오후에 무엇을 알릴지를 근거로 정할 수 없습니다.</p>
+<p class="summary">가장 먼저 정할 것은 <b>이번 단장으로 먼저 붙잡을 손님이 기존 단골인지, 성수동을 찾는 새 방문객인지</b>입니다. 이 선택에 따라 로고를 살릴지 바꿀지가 갈리고, 그다음에 포스터가 오후에 알릴 내용을 정합니다. <span class="badge b-int">[추론]</span> 다만 이 판단을 받치는 근거는 모두 다른 대상의 연구이거나 보도로 전해 들은 자료(C·D등급)입니다. 가게 손님을 직접 보여 주는 근거(A·B등급)는 0건입니다. 그래서 가게의 시간대별 매출 기록과 지금 로고를 보기 전까지 아래 결론은 잠정적입니다. <span class="badge b-rec">[측정/기록]</span> 근거 7건 중 A·B 0건<sup><a href="#fn1">1</a></sup></p>
+<div class="meta"><span><b>의뢰</b> 로고(유지·교체 판단 포함), A2 포스터 2장, 인스타 게시용</span><span><b>대상</b> 20~30대가 많은 성수동 빵집 손님</span><span><b>조사</b> 2026-11-29, 공개 웹 자료</span><span><b>자료</b> 공개 자료 7건(C 5, D 2), 가게 제공 자료 0건</span><span><b>방법</b> 핵심 사실 · 문헌·기존자료 조사 · 맥락 조사 계획 · 디자인 원칙 생성</span><span><b>기준 브리프</b> brief-v2.md</span><span><b>실행 경로</b> runs/ohu-bakery-01/</span></div>
+</header>
+
+<section class="part" id="situation" aria-labelledby="p1"><div class="part-head"><span class="num">01</span><h2 id="p1">상황 한눈에</h2></div>
+<p class="lead">확실한 숫자는 제작 조건뿐입니다. 손님에 관한 숫자는 다른 대상이나 상권 전체의 자료라서 '오후의 빵' 손님에게 그대로 옮길 수 없습니다. 아래 수치들은 분모가 서로 달라 맞비교하지 않습니다. <span class="badge b-int">[추론]</span></p>
+<div class="stats">
+<div class="stat"><div class="v">32일</div><div class="l">남은 일정: 2026-11-29부터 사용자가 말한 "다음 달 말"(2026-12-31로 해석)까지 계산 <span class="badge b-rec">[측정/기록]</span> 사용자 확정 발화에서 계산</div></div>
+<div class="stat"><div class="v">420×594mm</div><div class="l">A2 판형, 가로세로비 √2(1.414). 표준 해설 페이지 기준, D등급 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn2">2</a></sup></div></div>
+<div class="stat"><div class="v">4:5</div><div class="l">인스타 피드 세로 게시물 권장 비율(1080×1350px). 프로필 그리드에서는 3:4로 보임. 비공식 가이드, D등급 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></div></div>
+<div class="stat"><div class="v">632명</div><div class="l">로고 수정 실험의 참가자 수(미국 대학생, 신발 브랜드 2개). 보도자료로 재인용, C등급 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></div></div>
+<div class="stat"><div class="v">36.0%</div><div class="l">성수역 상권 커피전문점 결제 중 20대 여성 비중. NH농협카드 자료를 기사로 재인용, 기간 미기재, C등급 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup></div></div>
+</div>
+</section>
+
+<section class="part" id="methods" aria-labelledby="p2"><div class="part-head"><span class="num">02</span><h2 id="p2">문제 들여다보기</h2></div>
+
+<div class="method"><span class="tag">핵심 사실</span>
+<h3>A2 인쇄본과 인스타 게시물은 비율이 달라 한 판을 그대로 옮겨 쓸 수 없습니다</h3>
+<p class="why">포스터를 가게 앞, 근처 카페, 인스타에 함께 쓴다고 하셔서(사용자 확정) 매체별 확정 조건부터 확인했습니다. A2는 표준 해설 페이지로, 인스타는 공식 도움말을 찾지 못해 비공식 가이드로 확인했습니다.</p>
+<figure><svg viewBox="0 0 760 300" role="img" aria-label="A2, 인스타 4:5, 그리드 3:4 비율 비교">
+<rect x="40" y="30" width="170" height="240" fill="#e6f0ec" stroke="#165855" stroke-width="2"/>
+<text x="125" y="155" text-anchor="middle" font-size="15" fill="#165855">A2  1 : 1.414</text>
+<text x="125" y="292" text-anchor="middle" font-size="12" fill="#4a5a54">인쇄 2장(가게 앞·근처 카페)</text>
+<rect x="290" y="78" width="154" height="192" fill="#e6f0ec" stroke="#165855" stroke-width="2"/>
+<text x="367" y="178" text-anchor="middle" font-size="15" fill="#165855">피드 4:5  1 : 1.25</text>
+<text x="367" y="292" text-anchor="middle" font-size="12" fill="#4a5a54">인스타 피드 게시물</text>
+<rect x="520" y="78" width="154" height="192" fill="none" stroke="#7a8984" stroke-dasharray="5 4" stroke-width="1.5"/>
+<rect x="525" y="78" width="144" height="192" fill="#f8ece2" stroke="#b0632b" stroke-width="2"/>
+<text x="597" y="178" text-anchor="middle" font-size="15" fill="#b0632b">그리드 3:4</text>
+<text x="597" y="292" text-anchor="middle" font-size="12" fill="#4a5a54">프로필 격자에서 보이는 영역</text>
+</svg></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> A2는 세로가 가로의 1.414배이고 인스타 피드 세로 게시물은 1.25배입니다(594÷420, 1350÷1080으로 계산). <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup> 그래서 A2 판을 그대로 줄이면 인스타 화면에 맞지 않고, 프로필 격자에서는 4:5 게시물이 다시 3:4로 잘려 보입니다. 따라서 인쇄본과 인스타 게시물은 같은 정보로 배치를 따로 짜야 하는 별개의 결과물입니다. <span class="badge b-int">[추론]</span></p>
+</div>
+
+<div class="method"><span class="tag">문헌·기존자료 조사</span>
+<h3>로고를 바꾸면 애착이 강한 손님은 등을 돌리고 약한 손님은 호감이 늘었다는 연구가 있지만, 빵집 손님이 대상인 연구는 아닙니다</h3>
+<p class="why">"지금 로고를 살릴지 새로 할지"(사용자 확정)를 판단할 축과, 성수동 20~30대가 빵집을 고르는 이유를 찾았습니다. 대상 손님(성수동 동네 빵집, 20~30대, 오후)을 직접 관찰한 1차 연구는 찾지 못했습니다. 찾은 자료는 모두 대상이 다르거나 초록·기사로만 읽은 C등급입니다.</p>
+<div class="table-wrap"><table>
+<tr><th>질문</th><th>자료가 말하는 것</th><th>등급·한계</th><th>작업상 해석</th></tr>
+<tr><td>로고를 바꾸면 기존 손님은?</td><td>브랜드 애착이 강한 참가자는 로고 수정 후 태도가 떨어지고, 약한 참가자는 올랐다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></td><td>C · 미국 대학생 632명, 신발 브랜드, 보도자료로 읽음</td><td>3년 동안 쌓인 단골이 주 대상이면 로고를 크게 바꾸는 데 위험이 있을 수 있다 <span class="badge b-hyp">[추측]</span></td></tr>
+<tr><td>20대는 빵집을 무엇으로 고르나?</td><td>선택속성 가운데 베이커리 품질·가치·물리적 환경이 만족에 영향을 주었고, 만족은 SNS 구전의도로 이어졌다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>C · 대학생 252명, 초록만 확인</td><td>포스터·인스타에서 빵 자체와 매장 공간을 보여 주는 것이 방문 이유와 이어질 수 있다 <span class="badge b-hyp">[추측]</span></td></tr>
+<tr><td>빵이 방문 이유가 되나?</td><td>소비자가 카페의 프리미엄 요인으로 베이커리 품질을 꼽았다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn7">7</a></sup></td><td>C · 전국 20~59세 2,000명, 공개 요약만, 수치 없음</td><td>위 연구와 같은 쪽을 가리키지만 둘 다 C등급이다 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>성수동 손님은 누구?</td><td>성수역 상권의 핵심 소비층은 20대 여성. 외국인 카드소비는 전년 대비 104% 늘었고 공실률은 1.3%다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn8">8</a></sup></td><td>C · 재인용, 시간대·제과점 수치 없음</td><td>새 방문객이 많은 상권이라 새 손님을 노리는 방향에도 근거가 있지만 약하다 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>성수동 빵집의 오후 손님은?</td><td>찾지 못함. 서울시 상권분석서비스는 조회형 화면이라 시간대별 값을 받지 못했다</td><td>근거 없음</td><td>가게 자체 기록이 필요하다</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 로고를 살릴지는 '누구를 먼저 붙잡을지'에 따라 달라진다는 판단 축은 얻었습니다. 하지만 어느 쪽을 골라야 하는지는 공개 자료로 정할 수 없습니다. 오후 손님에 관한 자료도 없습니다. <span class="badge b-int">[추론]</span><sup><a href="#fn4">4</a></sup></p>
+</div>
+
+<div class="method"><span class="tag">맥락 조사 계획</span>
+<h3>결정을 실제로 가를 자료는 가게 안에 있습니다: 시간대별 매출 기록과 지금 로고가 쓰이는 곳</h3>
+<p class="why">공개 자료로 채울 수 없는 공백을 가게가 가진 기록으로 채우는 계획입니다. 새 인터뷰·설문은 레벨 1 범위 밖이므로 이미 있는 기록만 적었습니다.</p>
+<div class="table-wrap"><table>
+<tr><th>맥락 질문</th><th>자료원(사장님이 줄 것)</th><th>기대 결과</th><th>완료 조건·대체 경로</th></tr>
+<tr><td>오후 손님이 언제부터, 얼마나 줄었나</td><td>포스기·카드 단말기의 시간대별 결제 건수(가능하면 1년 전 같은 달과 최근 3개월)</td><td>시간대별 건수를 같은 기간끼리 비교한 표(B등급)</td><td>두 기간의 같은 시간대를 비교하면 완료. 기록이 없으면 사장님 관찰로만 두고 문제 정의를 잠정으로 유지</td></tr>
+<tr><td>지금 로고는 어디에 얼마나 쓰이고 있나</td><td>로고 파일, 간판·봉투·스티커·인스타 프로필 사진</td><td>로고가 쓰인 곳 목록과 바꿀 경우 함께 바꿔야 할 품목</td><td>목록이 나오면 완료. 교체 비용이 예산에 드는지도 이때 확인</td></tr>
+<tr><td>단골이 로고를 알아보나</td><td>인스타 댓글·DM·리뷰 등 이미 있는 손님 반응 기록</td><td>로고·가게 모습을 언급한 기록 수</td><td>기록이 없으면 '확인 못 함'으로 두고 사장님 판단에 맡김</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 시간대별 매출 기록은 문제 정의를 A·B 근거로 올릴 수 있는 거의 유일한 자료입니다. 로고 목록은 로고를 바꾸는 범위와 비용을 정해 줍니다. <span class="badge b-int">[추론]</span></p>
+</div>
+</section>
+
+<section class="part" id="insights" aria-labelledby="p3"><div class="part-head"><span class="num">03</span><h2 id="p3">핵심 인사이트</h2></div>
+<p class="lead">인사이트로 올릴 수 있는 것은 없습니다. 대상 손님을 직접 보여 주는 A·B 근거가 0건이기 때문입니다. 아래 셋은 근거가 C·D등급인 <b>가설</b>이고, 가게 기록으로 확인할 대상입니다. <span class="badge b-int">[추론]</span></p>
+<div class="insights">
+<div class="insight"><span class="i">1</span><div><h3>로고 교체 여부는 '단골 우선이냐, 새 손님 우선이냐'에 달려 있다 <span class="badge b-hyp">[추측]</span></h3>
+<p>애착이 강한 사람은 로고 수정 후 태도가 떨어졌고, 약한 사람은 올랐다는 실험 결과가 있습니다. <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></p>
+<p class="but">단, 미국 대학생과 신발 브랜드를 대상으로 한 연구 1편이고, 보도자료로만 확인했습니다. '오후의 빵' 단골의 애착은 측정된 적이 없습니다.</p></div></div>
+<div class="insight"><span class="i">2</span><div><h3>오후 손님 감소가 이번 디자인이 풀 문제일 수 있지만, 크기와 원인은 모른다 <span class="badge b-hyp">[추측]</span></h3>
+<p>오후 손님이 줄었다는 것은 사장님이 직접 관찰한 내용입니다. <span class="badge b-user">사용자 확정</span> 시간대별 기록과 원인 자료는 아직 없습니다.</p>
+<p class="but">단, 원인이 디자인으로 풀 수 없는 것(주변 상권 변화, 메뉴, 가격, 영업시간)일 가능성을 배제할 수 없습니다. 이를 가릴 교란 요인은 확인하지 못했습니다.</p></div></div>
+<div class="insight"><span class="i">3</span><div><h3>20~30대에게는 빵과 공간을 보여 주는 것이 방문과 SNS 공유로 이어질 수 있다 <span class="badge b-hyp">[추측]</span></h3>
+<p>대학생 252명 조사에서 베이커리 품질·가치·물리적 환경이 만족에 영향을 주었고, 만족은 SNS 구전의도로 이어졌습니다. <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup> 카페 이용자 조사에서도 베이커리 품질이 프리미엄 요인으로 꼽혔습니다. <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn7">7</a></sup></p>
+<p class="but">단, 두 자료 모두 초록이나 요약만 확인했고, 30대와 성수동이라는 조건이 빠져 있습니다.</p></div></div>
+</div>
+</section>
+
+<section class="part" id="reframe" aria-labelledby="p4"><div class="part-head"><span class="num">04</span><h2 id="p4">문제 재정의와 디자인 기회</h2></div>
+<div class="method"><span class="tag">근거 기반 문제 재정의</span>
+<h3>'예쁘게 새로 만들기'에서 '누구를 먼저, 언제 오게 할지 정하고 그에 맞게 로고 범위를 정하기'로</h3>
+<div class="table-wrap"><table>
+<tr><th>렌즈</th><th>문제를 이렇게 읽는다</th><th>지지·상충 근거</th><th>달라지는 결정</th></tr>
+<tr><td><b>처음 의뢰</b></td><td>새 단장에 맞춰 로고와 포스터를 예쁘고 따뜻하게 새로 만든다 <span class="badge b-user">사용자 확정</span></td><td>지지: 사용자 발화. 상충: 로고 교체가 애착 강한 손님의 태도를 떨어뜨릴 수 있다는 자료(C)<sup><a href="#fn4">4</a></sup></td><td>로고 전면 교체, 포스터는 새 단장 소식</td></tr>
+<tr><td><b>단골 되찾기</b></td><td>뜸해진 기존 손님이 다시 오게 하는 것이 문제다 <span class="badge b-int">[추론]</span></td><td>지지: 3년 운영, 20~30대 단골층(사용자 확정), 애착 강한 사람은 로고 변화에 부정적(C)<sup><a href="#fn4">4</a></sup>. 상충: 줄어든 손님이 단골인지 확인 안 됨</td><td>로고는 살리거나 조금만 다듬고, 포스터는 오후에 올 이유를 알린다</td></tr>
+<tr><td><b>새 방문객 끌기</b></td><td>성수동을 찾는 새 손님에게 발견되는 것이 문제다 <span class="badge b-int">[추론]</span></td><td>지지: 성수 상권 방문객·외국인 소비 증가(C)<sup><a href="#fn8">8</a></sup>, 애착 약한 사람은 로고 변화에 긍정적(C)<sup><a href="#fn4">4</a></sup>. 상충: 새 방문객이 오후에 줄었다는 자료 없음</td><td>로고 교체도 선택지로 두고, 근처 카페 포스터·인스타가 위치와 찾아오는 길을 알린다</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 어느 렌즈가 맞는지는 공개 근거로 가를 수 없습니다. 사장님의 우선순위와 가게 기록이 가릅니다. <span class="badge b-int">[추론]</span></p>
+</div>
+<div class="reframe"><div class="box from"><small>처음 의뢰</small>요즘 감성으로 예쁘고 따뜻한 로고와 포스터를 새로 만든다</div><span class="arrow">→</span><div class="box to"><small>재정의</small>오후에 줄어든 손님 가운데 누구를 먼저 다시 오게 할지 정하고, 그 손님이 알아보고 찾아오게 하는 범위에서 로고를 바꾸고 포스터를 만든다</div></div>
+<ul class="hmw">
+<li>어떻게 하면 3년 동안 쌓인 알아봄을 잃지 않으면서 새 단장을 알릴 수 있을까?<span>가설 1에서</span></li>
+<li>어떻게 하면 오후에 가게에 들를 이유를 가게 앞과 근처 카페에서 먼저 읽히게 할 수 있을까?<span>가설 2에서</span></li>
+<li>어떻게 하면 인스타 게시물이 빵과 공간을 보여 주어 저장·공유되게 할 수 있을까?<span>가설 3에서</span></li>
+</ul>
+</section>
+
+<section class="part" id="directions" aria-labelledby="p5"><div class="part-head"><span class="num">05</span><h2 id="p5">디자인 방향</h2></div>
+<div class="method"><span class="tag">디자인 원칙 생성</span>
+<h3>원칙은 확정된 매체 조건과 사장님의 관찰에서 나왔습니다. 손님 행동 근거는 약합니다</h3>
+<div class="table-wrap"><table>
+<tr><th>원칙</th><th>조건과 행동</th><th>근거</th><th>예외·충돌</th></tr>
+<tr><td>매체마다 따로 배치</td><td>A2 인쇄본과 인스타 피드 게시물은 같은 정보를 쓰되 각 비율에 맞게 따로 배치한다</td><td><span class="badge b-rec">[측정/기록]</span> 비율 1.414와 1.25<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup></td><td>인스타 규격은 비공식 자료다. 공식 도움말로 다시 확인해야 한다</td></tr>
+<tr><td>격자 안쪽에 핵심</td><td>인스타 피드 게시물은 가게 이름과 핵심 정보를 가운데 3:4 영역 안에 둔다</td><td><span class="badge b-rec">[측정/기록]</span> 프로필 그리드 3:4 표시<sup><a href="#fn3">3</a></sup></td><td>비공식 D등급 자료</td></tr>
+<tr><td>가게 밖에서 찾아오게</td><td>근처 카페에 붙이는 장에는 가게 위치와 찾아오는 길을 알 수 있는 정보를 넣는다</td><td><span class="badge b-user">사용자 확정</span> 근처 카페 게시 / <span class="badge b-int">[추론]</span> 가게 앞이 아닌 곳에서 보는 사람은 위치를 모를 수 있다</td><td>카페 주인의 게시 조건(크기·내용 제한)과 부딪칠 수 있다</td></tr>
+<tr><td>오후의 이유를 먼저</td><td>포스터에서 오후에 들를 이유(사장님이 정할 내용)가 영업 정보보다 먼저 읽히게 한다</td><td><span class="badge b-user">사용자 확정</span> 오후 손님 감소 / <span class="badge b-hyp">[추측]</span> 이유를 알리면 오후 방문이 늘 것이라는 효과는 검증되지 않음</td><td>새 단장 소식을 가장 먼저 알리려는 목적과 순서가 부딪친다</td></tr>
+</table></div>
+</div>
+<div class="directions">
+<div class="direction"><span class="dn">DIR-01 · <span class="status">미채택</span></span><h3>로고는 살리고(또는 조금만 다듬고), 포스터·인스타로 단골의 오후 방문 이유를 만든다</h3>
+<p class="concept">기존 로고의 알아봄을 지키면서 오후에 다시 들를 이유를 알리면, 뜸해진 단골의 오후 방문이 돌아올 것이다. <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>무엇을</dt><dd>로고 유지 또는 최소 수정, A2 포스터 2장, 인스타 게시물</dd><dt>누구에게</dt><dd>기존 20~30대 단골</dd><dt>어떤 순서로</dt><dd>① 가게 기록 확인 → ② 포스터 → ③ 인스타. 로고 수정은 포스터와 함께</dd><dt>어떤 정보를</dt><dd>오후에 들를 이유 → 새 단장 소식 → 영업 정보</dd><dt>왜</dt><dd>가설 1·2, HMW 1·2</dd><dt>설계 원칙</dt><dd><ul class="principles"><li>매체마다 따로 배치</li><li>격자 안쪽에 핵심</li><li>오후의 이유를 먼저</li></ul></dd><dt>바뀌는 접점</dt><dd>가게 앞, 근처 카페 벽, 인스타 피드</dd><dt>검증할 것</dt><dd>게시 전후 4주의 오후 시간대 결제 건수(포스 기록, 같은 요일끼리 비교). 기준값은 가게 기록이 오면 정함</dd><dt>잃는 것</dt><dd>새 방문객에게 줄 수 있는 새로운 인상</dd></dl>
+<p class="trace">근거 추적 · 각주 4 → 문헌·기존자료 조사 → 가설 1·2 → 원칙 '오후의 이유를 먼저'</p></div>
+<div class="direction"><span class="dn">DIR-02 · <span class="status">미채택</span></span><h3>로고를 새로 하고, 새 단장을 성수동 새 방문객에게 알린다</h3>
+<p class="concept">로고를 바꾸고 근처 카페와 인스타에서 새 단장을 알리면, 성수동을 찾는 새 손님이 가게를 발견할 것이다. <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>무엇을</dt><dd>새 로고, 로고가 쓰인 곳 교체(범위 확인 필요), A2 포스터 2장, 인스타 게시물</dd><dt>누구에게</dt><dd>성수동을 찾는 20~30대 새 방문객</dd><dt>어떤 순서로</dt><dd>① 로고 → ② 포스터·인스타(로고가 정해져야 시작)</dd><dt>어떤 정보를</dt><dd>새 단장 소식 → 가게 위치·찾아오는 길 → 영업 정보</dd><dt>왜</dt><dd>가설 1·3, HMW 1·3</dd><dt>설계 원칙</dt><dd><ul class="principles"><li>매체마다 따로 배치</li><li>격자 안쪽에 핵심</li><li>가게 밖에서 찾아오게</li></ul></dd><dt>바뀌는 접점</dt><dd>간판·봉투 등 로고가 쓰인 곳 전부, 근처 카페 벽, 인스타 프로필·피드</dd><dt>검증할 것</dt><dd>인스타 게시물 저장·공유 수(인스타 인사이트 기록), 첫 방문 손님 비율(기록이 있을 때만)</dd><dt>잃는 것</dt><dd>단골의 알아봄. 로고가 쓰인 곳을 바꾸는 비용과 일정(32일 안에 다 하기 어려울 수 있음 <span class="badge b-hyp">[추측]</span>)</dd></dl>
+<p class="trace">근거 추적 · 각주 4·8 → 문헌·기존자료 조사 → 가설 1·3 → 원칙 '가게 밖에서 찾아오게'</p></div>
+</div>
+</section>
+
+<section class="part" id="next" aria-labelledby="p6"><div class="part-head"><span class="num">06</span><h2 id="p6">다음 단계</h2></div>
+<ul class="next">
+<li><b>결정</b> 1순위: 먼저 붙잡을 손님이 기존 단골인지 새 방문객인지 정합니다(사장님). DIR-01과 DIR-02가 이 선택으로 갈립니다.</li>
+<li><b>확인</b> 2순위: 시간대별 결제 건수(최근 3개월과 1년 전 같은 달)를 포스기나 카드 단말기에서 받습니다. 문제 정의를 A·B 근거로 올릴 수 있는 자료입니다.</li>
+<li><b>확인</b> 3순위: 지금 로고 파일과 로고가 쓰인 곳(간판·봉투·스티커·인스타 프로필) 사진을 받습니다. 로고를 바꿀 때 함께 바꿀 범위와 비용을 정해 줍니다.</li>
+<li><b>결정</b> 4순위: 포스터가 오후에 알릴 내용(무엇을 알릴지만 정합니다. 문구는 시안 단계에서 씁니다)과 꼭 넣을 정보를 정합니다.</li>
+<li><b>확인</b> 제작 전: 근처 카페 게시 허락과 붙일 자리, 인쇄소 사양, 인쇄비가 예산에 드는지, 인스타 공식 규격을 확인합니다.</li>
+<li><b>이어서</b> 방향을 채택하시면 이 보고서에 채택 절을 붙여 시안 단계(visual-design-drafting)로 넘깁니다.</li>
+</ul>
+</section>
+
+<section class="appendix" id="appendix" aria-labelledby="ap"><h2 id="ap">APPENDIX</h2>
+<details><summary>각주 · 원문 위치</summary><div><ol class="fn">
+<li id="fn1">evidence-index.md 전체(EV-01~EV-07)의 등급을 집계: C 5건(EV-01·02·03·04·07), D 2건(EV-05·06), A·B 0건. 집계 기준은 등급 C·D 혼합.</li>
+<li id="fn2">Markus Kuhn, "International standard paper sizes", https://www.cl.cam.ac.uk/~mgk25/iso-paper.html, A 시리즈 표와 비율 문단, 접근 2026-11-29. EV-05, 등급 D. ISO 216 원문이 아닌 해설 페이지.</li>
+<li id="fn3">Buffer, "Instagram Image Size Guide 2026", https://buffer.com/resources/instagram-image-size/, 피드·스토리 절, 2026-03-17 게시. EV-06, 등급 D. Instagram 공식 도움말이 아님.</li>
+<li id="fn4">Penn State News, Winterich·Walsh·Mittal 연구 보도, https://www.psu.edu/news/research/story/starbucks-effect-committed-customers-dont-logo-redesigns, 연구 설명 문단. 원논문 Journal of Product &amp; Brand Management(2010)는 열지 못함(조회하지 않음). EV-01, 등급 C.</li>
+<li id="fn5">SBS Biz, 2024-03-25, https://biz.sbs.co.kr/amp/article/20000163165, 본문 수치 문단. 원자료는 NH농협카드 가맹점 데이터이며 데이터거래소 원자료는 열지 못함. EV-03, 등급 C.</li>
+<li id="fn6">전재균(2020), 한국자료분석학회지 22(6), 2573–2588, DOI 10.37727/jkdas.2020.22.6.2573, 초록. 본문은 열지 못함. EV-02, 등급 C.</li>
+<li id="fn7">오픈서베이, 「카페 트렌드 리포트 2025」 공개 요약, https://blog.opensurvey.co.kr/trendreport/cafe-2025/, 조사 2025-11-04~10. 전체 보고서와 문항은 확인하지 못함. EV-07, 등급 C.</li>
+<li id="fn8">비즈워치, 2026-10-20, https://news.bizwatch.co.kr/article/real_estate/2026/10/20/0023/, 본문(알스퀘어·쿠시먼앤웨이크필드 인용). 원자료는 열지 못함. EV-04, 등급 C.</li>
+</ol></div></details>
+<details><summary>방법별 상세 표</summary><div>
+<h3>비율 계산</h3><ul><li>A2: 594 ÷ 420 = 1.414 (EV-05)</li><li>인스타 피드 세로: 1350 ÷ 1080 = 1.25 (EV-06)</li><li>남은 일정: 2026-11-29 → 2026-12-31 = 32일 (사용자 확정 "다음 달 말"을 12월 31일로 해석)</li></ul>
+<h3>렌즈별 반증 질문</h3><ul><li>단골 되찾기: 줄어든 오후 손님이 단골이 아니라면? → 시간대별 기록과 재방문 기록으로 확인</li><li>새 방문객 끌기: 새 방문객이 원래 오후에 적었다면? → 같은 기록으로 확인</li></ul>
+</div></details>
+<details><summary>완료 기준 대조</summary><div><div class="table-wrap"><table><tr><th>과제</th><th>완료 기준</th><th>충족</th><th>빠진 것·상충·공백</th></tr>
+<tr><td>T01 제작 조건</td><td>A2·인스타 규격을 출처·시점과 함께 기록</td><td>부분</td><td>인스타 공식 도움말 미확인, 인쇄소 사양 미확인</td></tr>
+<tr><td>T02 로고 유지·교체 판단 근거</td><td>로고 변경이 기존 손님에 미치는 영향의 A·B 근거 1건 이상</td><td>부분</td><td>C 1건(EV-01)뿐, 원논문 미열람</td></tr>
+<tr><td>T03 성수동 20~30대 오후 이용</td><td>대상 조건(성수·20~30대·오후·빵집)에 맞는 1차 자료</td><td>부분</td><td>시간대 자료 0건, C 3건(EV-02·03·07)과 상권 자료 1건(EV-04)</td></tr>
+<tr><td>T04 가게 시간대별 매출 검토</td><td>같은 시간대의 두 기간을 비교한 표</td><td>대기</td><td>사장님의 포스·카드 기록이 필요</td></tr>
+<tr><td>T05 지금 로고 쓰임 목록</td><td>로고가 쓰인 곳 목록</td><td>대기</td><td>로고 파일·사진이 필요</td></tr>
+<tr><td>T06 맥락 조사 계획</td><td>질문별 자료원·기대 결과·완료 조건</td><td>충족</td><td>—</td></tr>
+<tr><td>T07 디자인 원칙</td><td>원칙마다 근거·예외</td><td>부분</td><td>손님 행동 근거가 약함</td></tr>
+</table></div></div></details>
+<details><summary>검증과 남은 한계</summary><div><ul>
+<li>A·B 근거 0건: 문제 정의는 사장님의 관찰(사용자 확정)에 기대고 있으며 잠정적입니다. 인사이트는 가설로만 두었습니다.</li>
+<li>열지 못한 자료: 서울시 상권분석서비스(조회형 화면이라 값이 보이지 않음), Walsh 외(2010) 원논문, NH농협카드 원자료, 알스퀘어 원자료, Instagram 공식 도움말.</li>
+<li>오후 감소의 원인(상권·메뉴·가격·영업시간)은 배제할 수 없습니다. 교란 요인을 확인하지 못했습니다.</li>
+<li>수치는 분모가 서로 달라 맞비교하지 않았습니다.</li>
+<li>검증 지표 가운데 첫 방문 손님 비율은 가게에 기록이 없으면 새 조사가 필요하며, 이는 레벨 1 밖의 일입니다.</li>
+<li>자기 점검: 대상 조건에 맞는 1차 연구를 KCI·교보스콜라 경로로 찾았으나 없었음, 재인용 수치는 원자료 미열람 사실을 적음, 여정 그림은 근거가 없어 그리지 않음.</li>
+</ul></div></details>
+<details><summary>적용한 방법</summary><div><ul>
+<li>핵심 사실(01-desk-research/key-facts.md) → 제작 조건 확정 → 매체 조건표·비율 그림 → 총괄 직접 수행(하위 에이전트 없음) → 부분 완료</li>
+<li>문헌·기존자료 조사(01-desk-research/literature-existing-materials.md) → 로고 판단 축과 손님 맥락 → 근거표 → 총괄 직접 수행 → 부분 완료</li>
+<li>맥락 조사 계획(02-research-design/context-research-plan.md) → 공백을 가게 기록으로 채울 경로 → 계획표 → 총괄 직접 수행 → 완료</li>
+<li>디자인 원칙 생성(06-reframing/design-principles-generation.md) → 방향 후보의 행동 규칙 → 원칙표 → 총괄 직접 수행 → 부분 완료</li>
+<li>뺀 방법: 여정 지도·고객 경험 감사(대상 손님 기록 없음), 기존 기록 검토(03-existing-user-records/unobtrusive-measurement-record-review.md, 매출 기록 미제공으로 대기)</li>
+</ul></div></details>
+<details><summary>과제 상태</summary><div><p>T01 부분 완료 · T02 부분 완료 · T03 부분 완료 · T04 대기(시간대별 매출 기록) · T05 대기(로고 파일·사진) · T06 완료 · T07 부분 완료</p></div></details>
+</section>
+
+</main></body></html>

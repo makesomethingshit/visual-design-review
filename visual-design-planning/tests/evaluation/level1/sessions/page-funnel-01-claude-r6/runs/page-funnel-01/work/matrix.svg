@@ -1,0 +1,167 @@
+<svg viewBox="0 0 868 502" role="img" aria-label="사용성 테스트 12명 × 막힘 코드 매트릭스" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+<rect x="200" y="96" width="288" height="252" fill="#e6f0ec"/>
+<text x="236.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">과금 조건</text>
+<text x="236.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">카드·결제 시점</text>
+<text x="236.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">4명</text>
+<text x="308.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">종료일</text>
+<text x="308.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">남은 기간</text>
+<text x="308.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">3명</text>
+<text x="380.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">가격 단위</text>
+<text x="380.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">월·연 비교</text>
+<text x="380.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">5명</text>
+<text x="452.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">종료 후</text>
+<text x="452.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">서재 유지</text>
+<text x="452.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">2명</text>
+<text x="524.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">무료 범위</text>
+<text x="524.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">몇 권·어디까지</text>
+<text x="524.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">2명</text>
+<text x="596.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">구독 가치</text>
+<text x="596.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">혜택·읽을 양</text>
+<text x="596.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">2명</text>
+<text x="668.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">탐색</text>
+<text x="668.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">홈·검색</text>
+<text x="668.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">4명</text>
+<text x="740.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">동기화</text>
+<text x="740.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">기기 전환</text>
+<text x="740.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">2명</text>
+<text x="812.0" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#16201c">결제 수단</text>
+<text x="812.0" y="60" font-size="10.5" text-anchor="middle" fill="#4a5a54">변경·실패</text>
+<text x="812.0" y="82" font-size="11" text-anchor="middle" fill="#7a8984">1명</text>
+<text x="344" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="#165855">체험 판단 구간(C1~C4)</text>
+<text x="10" y="114" font-size="12" font-weight="700" fill="#16201c">P01</text>
+<text x="44" y="114" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="101" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="278" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="101" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="566" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="101" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="710" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="101" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="142" font-size="12" font-weight="700" fill="#16201c">P02</text>
+<text x="44" y="142" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="129" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="350" y="129" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="422" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="129" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="710" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="129" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="170" font-size="12" font-weight="700" fill="#16201c">P05</text>
+<text x="44" y="170" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="157" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="422" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="157" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="566" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="157" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="710" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="157" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="198" font-size="12" font-weight="700" fill="#16201c">P08</text>
+<text x="44" y="198" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="185" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="278" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="185" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="226" font-size="12" font-weight="700" fill="#16201c">P10</text>
+<text x="44" y="226" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="213" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="710" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="213" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="254" font-size="12" font-weight="700" fill="#16201c">P12</text>
+<text x="44" y="254" font-size="11" fill="#4a5a54">무료</text>
+<rect x="206" y="241" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="278" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="241" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="422" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="241" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="638" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="241" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<line x1="6" x2="858" y1="264" y2="264" stroke="#7a8984" stroke-dasharray="4 3"/>
+<text x="10" y="282" font-size="12" font-weight="700" fill="#16201c">P03</text>
+<text x="44" y="282" font-size="11" fill="#4a5a54">체험 종료 후 미구독</text>
+<rect x="206" y="269" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="278" y="269" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="350" y="269" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="422" y="269" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="494" y="269" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="269" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="269" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="269" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="269" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="310" font-size="12" font-weight="700" fill="#16201c">P06</text>
+<text x="44" y="310" font-size="11" fill="#4a5a54">체험 종료 후 미구독</text>
+<rect x="206" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="297" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="422" y="297" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="494" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="297" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="338" font-size="12" font-weight="700" fill="#16201c">P09</text>
+<text x="44" y="338" font-size="11" fill="#4a5a54">체험 종료 후 미구독</text>
+<rect x="206" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="325" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="350" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="325" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="638" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="325" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<line x1="6" x2="858" y1="348" y2="348" stroke="#7a8984" stroke-dasharray="4 3"/>
+<text x="10" y="366" font-size="12" font-weight="700" fill="#16201c">P04</text>
+<text x="44" y="366" font-size="11" fill="#4a5a54">월 구독</text>
+<rect x="206" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="353" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="782" y="353" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<text x="10" y="394" font-size="12" font-weight="700" fill="#16201c">P07</text>
+<text x="44" y="394" font-size="11" fill="#4a5a54">월 구독</text>
+<rect x="206" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="381" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="782" y="381" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<text x="10" y="422" font-size="12" font-weight="700" fill="#16201c">P11</text>
+<text x="44" y="422" font-size="11" fill="#4a5a54">월 구독</text>
+<rect x="206" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="278" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="350" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="422" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="494" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="566" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="638" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="710" y="409" width="60" height="18" rx="4" fill="#165855" stroke="#dfe6e2"/>
+<rect x="782" y="409" width="60" height="18" rx="4" fill="#ffffff" stroke="#dfe6e2"/>
+<rect x="10" y="456" width="16" height="12" rx="3" fill="#165855"/><text x="32" y="467" font-size="11" fill="#4a5a54">해당 막힘의 발화 또는 관찰 기록 있음(EV-03, 타임코드는 부록)</text>
+<rect x="10" y="476" width="16" height="12" rx="3" fill="#fff" stroke="#dfe6e2"/><text x="32" y="487" font-size="11" fill="#4a5a54">기록 없음(없었다는 뜻이 아니라 요약에 나오지 않음)</text>
+</svg>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지 유료 전환 퍼널 — 무엇부터 손댈까 · 디자인 기획 보고서</title>
+<style>
+:root{color-scheme:light;--ink:#16201c;--sub:#4a5a54;--muted:#7a8984;--line:#dfe6e2;--paper:#fbfbf8;--card:#fff;--accent:#165855;--accent-soft:#e6f0ec;--warn:#b0632b;--warn-soft:#f8ece2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto;padding:0 24px 80px}
+a{color:var(--accent);text-underline-offset:.15em}
+h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.25;margin:0}
+p{margin:0 0 .9em}
+/* 표지 */
+.cover{padding:72px 0 40px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.cover h1{font-size:clamp(2.1rem,5.4vw,3.6rem);margin:.35em 0 .5em;font-weight:800}
+.problem{font-size:clamp(1.2rem,2.6vw,1.55rem);font-weight:700;line-height:1.45;padding:22px 26px;background:var(--accent);color:#fff;border-radius:14px;margin:0 0 22px}
+.problem small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;opacity:.75;margin-bottom:6px}
+.summary{font-size:1.08rem;color:var(--sub);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--muted);margin-top:18px}
+.meta b{color:var(--sub);font-weight:600}
+/* 섹션 */
+section.part{padding:56px 0 8px}
+.part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.num{font-size:2.4rem;font-weight:800;color:var(--accent);opacity:.25;line-height:1}
+.part-head h2{font-size:1.6rem}
+.lead{font-size:1.06rem;color:var(--sub);max-width:68ch;margin-bottom:22px}
+/* 수치 카드 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .v{font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-.03em;line-height:1.1}
+.stat .l{font-size:.9rem;color:var(--sub);margin-top:6px}
+/* 방법 블록 */
+.method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 22px}
+.method .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.method h3{font-size:1.25rem;margin-bottom:6px}
+.method .why{color:var(--sub);margin-bottom:16px}
+figure{margin:0;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:720px;height:auto}
+figure svg a{cursor:pointer}
+.method .table-wrap+.reads,.method figure+.reads{margin-top:14px}
+.reads{margin-top:14px;padding:14px 18px;background:var(--accent-soft);border-radius:10px;font-size:.98rem}
+.reads b{color:var(--accent)}
+/* 인사이트 */
+.insights{display:grid;gap:14px}
+.insight{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.insight .i{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.insight h3{font-size:1.15rem;margin-bottom:6px}
+.insight p{color:var(--sub);margin:0}
+.insight .but{margin-top:8px;padding-left:10px;border-left:3px solid var(--warn);color:var(--sub)}
+/* 재정의·기회 */
+.reframe{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+.reframe .box{border-radius:12px;padding:18px 20px}
+.reframe .from{background:#eef0ee;color:var(--sub)}
+.reframe .to{background:var(--accent);color:#fff;font-weight:700}
+.reframe .box small{display:block;font-size:.72rem;letter-spacing:.1em;opacity:.75;margin-bottom:6px}
+.reframe .arrow{align-self:center;font-size:1.6rem;color:var(--accent)}
+.hmw{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hmw li{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-weight:600}
+.hmw li span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:4px}
+/* 방향 카드 */
+.directions{display:grid;gap:18px}
+.method+.directions{margin-top:4px}
+.direction{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:24px 26px}
+.direction .dn{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.direction h3{font-size:1.35rem;margin:.2em 0 .4em}
+.direction .concept{font-size:1.06rem;margin-bottom:14px}
+.direction dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0}
+.direction dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.direction dd{margin:0}
+.principles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.principles li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.trace{margin-top:16px;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+/* 다음 단계 */
+.next{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.next li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.next li b{color:var(--accent);margin-right:6px}
+/* 배지·각주 */
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:.12em}
+.b-rec{background:#e3ece8;color:#165855}.b-int{background:#eae6f4;color:#4b3f7a}.b-hyp{background:var(--warn-soft);color:var(--warn)}.b-user{background:#eef0ee;color:var(--sub)}
+sup a{text-decoration:none;font-size:.72rem;font-weight:700;padding:0 1px}
+/* 표 */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:700;background:#f4f6f4}
+/* 채택 */
+.adoption{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:26px;margin-top:8px}
+.adoption .basis{font-weight:700;color:var(--accent)}
+.adoption h3{font-size:1.1rem;margin:22px 0 10px}
+.status{display:inline-block;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 7px;background:#eef0ee;color:var(--sub)}
+.status.on{background:var(--accent);color:#fff}
+/* 부록 */
+.appendix{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px}
+.appendix h2{font-size:1rem;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+details>div{padding:12px 0;font-size:.93rem}
+details h3{font-size:.95rem;margin:18px 0 8px}
+details h3:first-child{margin-top:0}
+details ul{margin:0;padding-left:1.2em}
+details li{margin-bottom:4px}
+ol.fn{padding-left:1.4em;font-size:.88rem;color:var(--sub)}
+ol.fn li{margin-bottom:6px}
+@media (max-width:640px){.reframe{grid-template-columns:1fr}.reframe .arrow{transform:rotate(90deg);justify-self:center}.direction dl{grid-template-columns:1fr}.insight{grid-template-columns:1fr}}
+@media print{body{background:#fff}.method,.direction,.insight,.stat{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+
+<header class="cover" id="cover">
+<p class="kicker">Design Planning Report · visual-design-planning Level 1</p>
+<h1>페이지 유료 전환 퍼널: 무엇부터 손댈까</h1>
+<p class="problem"><small>PROBLEM STATEMENT</small>무료 체험 중이거나 막 끝난 사용자가 구독을 결정하는 순간에, 체험이 언제 끝나는지·한 달에 얼마인지·끝나면 서재가 어떻게 되는지를 앱 안에서 확인하지 못해 결정을 미루거나 앱을 닫는다.</p>
+<p class="summary">먼저 손댈 곳은 체험 종료 직전의 구독 결정 지점(종료일, 월·연 요금 비교, 종료 뒤 서재 상태)이고, 그다음이 체험 시작 때의 카드 등록 단계입니다. 사용성 녹취 12건과 티켓 표본 40건이 같은 두 곳을 가리킵니다 <span class="badge b-int">[추론]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn11">11</a></sup>. 다만 2.4%가 어떤 분모로 센 값인지 모르고 로그가 같은 사람을 따라간 코호트 집계가 아니어서, 이 단계가 2.4%→4% 격차의 몇 할인지는 판정하지 못했습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup>.</p>
+<p class="summary">레벨 1은 무엇을 어떤 순서로 풀지(과제 방향)와 화면 동작 원칙까지만 정했습니다. 문구·색·배치 치수 같은 시각 결정은 하지 않았고, 두 방향 후보 모두 미채택 상태입니다.</p>
+<div class="meta"><span><b>의뢰</b> 유료 전환 퍼널 개선의 우선순위와 근거</span><span><b>대상</b> 가입 후 미구독(무료·체험) 사용자</span><span><b>조사</b> 2026-11-29, 제공 자료만(새 조사 없음)</span><span><b>자료</b> Amplitude 월별 집계 2025-05~10, 사용성 녹취 12건 2025-11, 티켓 표본 40/240건, 설문 표본 32/512건 2025-03</span><span><b>방법</b> 기존 웹 행동 데이터 분석, 진행자 동반 원격 조사 기록 검토, 내용 분석, 기존 설문 응답 조사, 삼각검증, 여정 지도, 어떻게 하면 질문, 디자인 원칙 생성</span><span><b>기준 브리프</b> brief-v1.md</span><span><b>실행 경로</b> runs/page-funnel-01/</span></div>
+</header>
+
+<section class="part" id="situation" aria-labelledby="p1"><div class="part-head"><span class="num">01</span><h2 id="p1">상황 한눈에</h2></div>
+<p class="lead">목표 수치(2.4%→4%)는 로그로 재현되지 않고, 막힘의 위치는 녹취와 티켓에서 셉니다. 아래 수치는 분모가 서로 달라 서로 맞비교하지 않습니다.</p>
+<div class="stats">
+<div class="stat"><div class="v">2.4% → 4%</div><div class="l">현재 유료 전환율과 목표 <span class="badge b-user">사용자 확정</span>. 분모와 측정 기간은 확인되지 않음</div></div>
+<div class="stat"><div class="v">17.2%</div><div class="l">구독 도달 3,308 ÷ 가입 도달 19,266, 2025-05~10 월별 합. 전환율이 아닌 도달 수 비로 2.4%와 비교 불가 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></div></div>
+<div class="stat"><div class="v">5 / 12명</div><div class="l">사용성 테스트 참가자 중 월·연 요금을 한 단위로 비교하지 못한 사람, 2025-11, 등급 A <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></div></div>
+<div class="stat"><div class="v">3 / 12명</div><div class="l">같은 참가자 중 체험 종료일·알림을 앱에서 확인하지 못한 사람(체험 종료 미구독 3명 중 2명), 등급 A <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></div></div>
+<div class="stat"><div class="v">11 / 40건</div><div class="l">티켓 표본 중 체험 시작·종료·월/연 요금 이해에 관한 문의, 2025-05~10, 등급 B. 같은 본문이 반복돼 독립 사례 수는 아님 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup><sup><a href="#fn14">14</a></sup></div></div>
+</div>
+</section>
+
+<section class="part" id="methods" aria-labelledby="p2"><div class="part-head"><span class="num">02</span><h2 id="p2">문제 들여다보기</h2></div>
+
+<div class="method"><span class="tag">기존 웹 행동 데이터 분석</span>
+<h3>로그로는 어느 단계에서 가장 많이 잃는지 정할 수 없고, 채널 간 차이만 일관되게 보인다</h3>
+<p class="why">퍼널 단계 위치를 수치로 찾으려고 골랐습니다. 파일은 사용자 ID가 없는 월별 도달 수 집계이고, 체험 시작 이벤트가 없으며, 문서에 적힌 2025-08 체험 기간 변경(7→14일)과 7월 수집 장애가 수치에 나타나지 않습니다.</p>
+<figure><div class="table-wrap"><table>
+<tr><th>채널(6개월 합)</th><th>signup</th><th>first_book</th><th>trial_end</th><th>subscribe</th><th>subscribe÷signup 도달 수 비</th></tr>
+<tr><td>referral</td><td>2,295</td><td>1,629</td><td>804</td><td>574</td><td>25.0% <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+<tr><td>organic_search</td><td>9,060</td><td>5,618</td><td>2,537</td><td>1,722</td><td>19.0% <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+<tr><td>content_blog</td><td>1,570</td><td>911</td><td>392</td><td>251</td><td>16.0% <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+<tr><td>paid_social</td><td>6,341</td><td>3,488</td><td>1,396</td><td>761</td><td>12.0% <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+<tr><td>전체</td><td>19,266</td><td>11,646</td><td>5,129</td><td>3,308</td><td>17.2% <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+<tr><td>월별(05~10) 전체</td><td colspan="5">first_book÷signup 0.604~0.605, trial_end÷first_book 0.440~0.441, subscribe÷trial_end 0.644~0.645 — 여섯 달이 소수 셋째 자리까지 같음 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td></tr>
+</table></div></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 계산식: 각 단계 users 열의 6개월 합을 나눈 값 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup>. 단계별 비는 같은 사람을 따라간 값이 아니어서 '어느 단계 손실이 가장 큰가'의 순위로 쓰지 않습니다. 체험 정의가 바뀐 8월 이후에도 비율이 그대로인 것은 추출본이 문서와 맞지 않을 가능성을 뜻합니다 <span class="badge b-int">[추론]</span><sup><a href="#fn2">2</a></sup>. paid_social이 여섯 달 모두 가장 낮은 것은 같은 집계 방식 안의 차이라 기록으로 남기되, 원인(유입 품질인지 화면 문제인지)은 이 자료로 가를 수 없습니다 <span class="badge b-int">[추론]</span><sup><a href="#fn1">1</a></sup>.</p>
+</div>
+
+<div class="method"><span class="tag">진행자 동반 원격 조사 기록 검토</span>
+<h3>막힘 발화는 체험 시작과 체험 종료·구독 결정 두 지점에 몰리고, 그중 요금 비교가 가장 많은 참가자에게서 나온다</h3>
+<p class="why">대상 사용자를 직접 관찰한 유일한 1차 기록(등급 A)이라 골랐습니다. 12명, 관찰자 1명, 과업별 성공·실패 수는 기록에 없어 발화와 관찰 메모로만 셉니다. 막히면 3분 뒤 힌트를 줬지만 어느 세션인지 기록이 없습니다<sup><a href="#fn10">10</a></sup>.</p>
+<figure><div class="table-wrap"><table>
+<tr><th>코드(막힘)</th><th>참가자 수 / 12</th><th>세션·타임코드</th><th>단계</th></tr>
+<tr><td>월·연 요금을 한 단위로 비교하지 못함, 화면마다 가격이 달라 보임</td><td>5 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></td><td>US-02 [15:44], US-03 [13:20], US-05 [17:33], US-06 [16:50], US-12 [05:37]</td><td>체험 종료·구독 결정</td></tr>
+<tr><td>체험 종료일·종료 알림을 앱에서 확인하지 못함</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></td><td>US-02 [09:18], US-03 [04:02], US-09 [03:35]·[11:12]</td><td>체험 중</td></tr>
+<tr><td>체험 시작 시 카드 등록·첫 결제 시점·체험 중 해지 결과 불안</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup></td><td>US-01 [12:05], US-08 [12:58], US-12 [10:02]</td><td>체험 시작</td></tr>
+<tr><td>무료로 볼 수 있는 범위를 모름</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn9">9</a></sup></td><td>US-01 [07:40], US-03 [08:37], US-05 [11:26]</td><td>첫 책 열람</td></tr>
+<tr><td>체험 종료 뒤 서재·저장한 책이 남는지 모름(P06은 앱을 닫음)</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>US-03 [19:11], US-06 [04:19]</td><td>체험 종료·구독 결정</td></tr>
+<tr><td>기기 간 동기화 불신(구독자)</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn7">7</a></sup></td><td>US-04 [05:55]·[06:40], US-11 [07:18]·[15:09]</td><td>구독 후</td></tr>
+<tr><td>반례: 가격보다 '얼마나·무엇을 읽을지' 불확실</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn8">8</a></sup></td><td>US-09 [18:47], US-10 [02:52]</td><td>체험 종료·구독 결정</td></tr>
+</table></div></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 12명 가운데 체험 종료·구독 결정 단계의 막힘(요금 비교 5명, 서재 상태 2명)과 체험 중 종료일 확인(3명)이 가장 많은 참가자에게서 나왔습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup>. 발화 수는 어려움의 크기가 아니라 언급 여부이고, 참가자가 10명 미만인 하위집단(체험 종료 미구독 3명)에 기댄 부분이 있습니다 <span class="badge b-int">[추론]</span><sup><a href="#fn10">10</a></sup>.</p>
+</div>
+
+<div class="method"><span class="tag">내용 분석</span>
+<h3>티켓 표본에서도 체험 종료 알림·체험 기간 표기·월/연 차이·카드 등록이 반복되지만, 표본 자체가 반복 본문으로 이뤄져 있다</h3>
+<p class="why">녹취와 독립된 두 번째 기록으로 같은 막힘이 나오는지 보려고 골랐습니다. 240건 중 40건 표본이며 추출 방식을 모르고, 고유 본문 16개가 2~3번씩 똑같이 반복되며 범주가 정확히 8건씩 나뉘어 있어 빈도를 독립 사례 수로 읽지 않습니다<sup><a href="#fn14">14</a></sup>.</p>
+<figure><div class="table-wrap"><table>
+<tr><th>코드</th><th>건수 / 40</th><th>티켓 ID</th><th>단계</th></tr>
+<tr><td>체험 시작 버튼 뒤 카드 등록 화면에서 막힘</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup></td><td>T-1004, T-1020, T-1036</td><td>체험 시작</td></tr>
+<tr><td>체험 기간 7일/14일 표기가 화면마다 다름</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup></td><td>T-1014, T-1030</td><td>체험 중</td></tr>
+<tr><td>체험 종료 알림을 못 받음</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup></td><td>T-1003, T-1019, T-1035</td><td>체험 종료·구독 결정</td></tr>
+<tr><td>월/연 차이를 모름, 할인율만 보임</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn12">12</a></sup></td><td>T-1002, T-1018, T-1034</td><td>체험 종료·구독 결정</td></tr>
+<tr><td>해지 후 결제·카드 만료(구독 뒤 문의)</td><td>5 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn12">12</a></sup></td><td>T-1001, T-1017, T-1033, T-1012, T-1028</td><td>구독 후</td></tr>
+<tr><td>동기화(읽던 위치·서재·북마크)</td><td>8 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn13">13</a></sup></td><td>T-1005 외 7건</td><td>구독 후(구독 여부 미기록)</td></tr>
+<tr><td>검색·UI 혼동·계정·기타</td><td>16 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn14">14</a></sup></td><td>나머지</td><td>전환 단계와 직접 연결 안 됨</td></tr>
+</table></div></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 전환 직전 단계(체험 시작·중·종료)에 붙는 티켓은 11/40건이고 그 내용이 녹취의 막힘 코드와 같습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup>. 동기화 8건은 많지만 구독 뒤 문제일 가능성이 커 전환 우선순위에서는 뒤에 둡니다 <span class="badge b-int">[추론]</span><sup><a href="#fn7">7</a></sup><sup><a href="#fn13">13</a></sup>.</p>
+</div>
+
+<div class="method"><span class="tag">기존 설문 응답 조사</span>
+<h3>설문은 '가격이 가장 큰 이유'를 지지하지 않고, 데이터 무결성 문제로 판단 근거에서 낮춰 둔다</h3>
+<p class="why">망설임 이유를 같은 문항 안에서 비교하려고 골랐습니다. 2025-03 조사로 체험이 7일이던 시절이며, 512건 중 32건 표본, 응답자 속성은 수집되지 않았습니다<sup><a href="#fn15">15</a></sup>.</p>
+<figure><div class="table-wrap"><table>
+<tr><th>Q6 망설임 이유(하나)</th><th>전체 32</th><th>미구독(무료·체험 종료) 16</th></tr>
+<tr><td>무료 책 부족</td><td>5</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>가격</td><td>4</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>동기화 불안</td><td>4</td><td>1 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>읽을 시간 부족</td><td>4</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>결제 수단</td><td>4</td><td>3 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>기타</td><td>4</td><td>2 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>무응답</td><td>7</td><td>4 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>무결성 점검</td><td colspan="2">32건 모두 Q4 = Q3 − 1, plan과 유입 경로(Q2)·원하는 기능(Q7)이 1:1로 묶임, 10건은 제출일이 조사 기간 밖 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn17">17</a></sup></td></tr>
+</table></div></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 같은 문항 안에서 한 이유가 두드러지지 않습니다(32건 중 4~5건씩) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup>. Q3·Q4가 기계적으로 묶여 있고 plan과 채널을 떼어 볼 수 없어, 원응답을 확인하기 전까지 가격 적정성(Q4)이나 채널별 차이 근거로 쓰지 않습니다 <span class="badge b-int">[추론]</span><sup><a href="#fn17">17</a></sup>.</p>
+</div>
+
+<div class="method"><span class="tag">여정 지도</span>
+<h3>두 독립 자료의 막힘이 함께 걸리는 단계는 체험 시작과 체험 종료·구독 결정이고, 로그는 그 두 단계를 거의 보지 못한다</h3>
+<p class="why">단계마다 어느 자료가 무엇을 기록했는지 나란히 놓으려고 골랐습니다. 대상 집단 기록이 있는 칸만 채웠고, 단계 순서는 로그 단계 정의와 사용성 과제 순서를 따른 구조입니다<sup><a href="#fn2">2</a></sup><sup><a href="#fn10">10</a></sup>.</p>
+<figure>
+<svg viewBox="0 0 1080 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="페이지 유료 전환 여정의 단계별 근거 지도" font-family="system-ui,sans-serif">
+<rect x="750" y="10" width="150" height="354" fill="none" stroke="#b0632b" stroke-width="2.5" rx="8"/>
+<text x="225.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">가입</text>
+<text x="375.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">첫 책 열람</text>
+<text x="525.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">체험 시작</text>
+<text x="675.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">체험 중</text>
+<text x="825.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">체험 종료·구독 결정</text>
+<text x="975.0" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#16201c">구독 후</text>
+<text x="8" y="114.0" font-size="12.5" font-weight="700" fill="#4a5a54">로그 (등급 B)</text>
+<text x="8" y="214.0" font-size="12.5" font-weight="700" fill="#4a5a54">사용성 녹취 (등급 A)</text>
+<text x="8" y="314.0" font-size="12.5" font-weight="700" fill="#4a5a54">티켓 표본 (등급 B)</text>
+<a href="#fn1"><rect x="155" y="65" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="225.0" y="87" text-anchor="middle" font-size="11.5" fill="#16201c">가입 도달</text>
+<text x="225.0" y="104" text-anchor="middle" font-size="11.5" fill="#16201c">19,266</text>
+<text x="287" y="148" text-anchor="end" font-size="10" fill="#165855">각주 1</text></a>
+<a href="#fn1"><rect x="305" y="65" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="375.0" y="87" text-anchor="middle" font-size="11.5" fill="#16201c">첫 책 도달</text>
+<text x="375.0" y="104" text-anchor="middle" font-size="11.5" fill="#16201c">11,646</text>
+<text x="437" y="148" text-anchor="end" font-size="10" fill="#165855">각주 1</text></a>
+<rect x="455" y="65" width="140" height="90" rx="7" fill="#ffffff" stroke="#9aa7a2" stroke-dasharray="4 3"/>
+<text x="525.0" y="89" text-anchor="middle" font-size="11.5" fill="#7a8984">근거 없음</text>
+<text x="525.0" y="106" text-anchor="middle" font-size="11.5" fill="#7a8984">체험 시작</text>
+<text x="525.0" y="123" text-anchor="middle" font-size="11.5" fill="#7a8984">이벤트 미수집</text>
+<rect x="605" y="65" width="140" height="90" rx="7" fill="#ffffff" stroke="#9aa7a2" stroke-dasharray="4 3"/>
+<text x="675.0" y="89" text-anchor="middle" font-size="11.5" fill="#7a8984">근거 없음</text>
+<text x="675.0" y="106" text-anchor="middle" font-size="11.5" fill="#7a8984">해당 이벤트 없음</text>
+<a href="#fn1"><rect x="755" y="65" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="825.0" y="87" text-anchor="middle" font-size="11.5" fill="#16201c">체험 종료 도달 5,129</text>
+<text x="825.0" y="104" text-anchor="middle" font-size="11.5" fill="#16201c">구독 도달 3,308</text>
+<text x="887" y="148" text-anchor="end" font-size="10" fill="#165855">각주 1</text></a>
+<rect x="905" y="65" width="140" height="90" rx="7" fill="#ffffff" stroke="#9aa7a2" stroke-dasharray="4 3"/>
+<text x="975.0" y="89" text-anchor="middle" font-size="11.5" fill="#7a8984">근거 없음</text>
+<text x="975.0" y="106" text-anchor="middle" font-size="11.5" fill="#7a8984">해지·환불</text>
+<text x="975.0" y="123" text-anchor="middle" font-size="11.5" fill="#7a8984">미기록</text>
+<rect x="155" y="165" width="140" height="90" rx="7" fill="#ffffff" stroke="#9aa7a2" stroke-dasharray="4 3"/>
+<text x="225.0" y="189" text-anchor="middle" font-size="11.5" fill="#7a8984">근거 없음</text>
+<text x="225.0" y="206" text-anchor="middle" font-size="11.5" fill="#7a8984">가입은</text>
+<text x="225.0" y="223" text-anchor="middle" font-size="11.5" fill="#7a8984">과제 밖</text>
+<a href="#fn9"><rect x="305" y="165" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="375.0" y="187" text-anchor="middle" font-size="11.5" fill="#16201c">무료 범위 모름</text>
+<text x="375.0" y="204" text-anchor="middle" font-size="11.5" fill="#16201c">3/12명</text>
+<text x="437" y="248" text-anchor="end" font-size="10" fill="#165855">각주 9</text></a>
+<a href="#fn5"><rect x="455" y="165" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="525.0" y="187" text-anchor="middle" font-size="11.5" fill="#16201c">카드·결제 시점</text>
+<text x="525.0" y="204" text-anchor="middle" font-size="11.5" fill="#16201c">불안 3/12명</text>
+<text x="587" y="248" text-anchor="end" font-size="10" fill="#165855">각주 5</text></a>
+<a href="#fn3"><rect x="605" y="165" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="675.0" y="187" text-anchor="middle" font-size="11.5" fill="#16201c">종료일 모름</text>
+<text x="675.0" y="204" text-anchor="middle" font-size="11.5" fill="#16201c">3/12명</text>
+<text x="737" y="248" text-anchor="end" font-size="10" fill="#165855">각주 3</text></a>
+<a href="#fn4"><rect x="755" y="165" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="825.0" y="187" text-anchor="middle" font-size="11.5" fill="#16201c">월·연 비교 못함 5/12</text>
+<text x="825.0" y="204" text-anchor="middle" font-size="11.5" fill="#16201c">종료 뒤 서재 모름</text>
+<text x="825.0" y="221" text-anchor="middle" font-size="11.5" fill="#16201c">2/12명</text>
+<text x="887" y="248" text-anchor="end" font-size="10" fill="#165855">각주 4·6</text></a>
+<a href="#fn7"><rect x="905" y="165" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="975.0" y="187" text-anchor="middle" font-size="11.5" fill="#16201c">동기화 불신</text>
+<text x="975.0" y="204" text-anchor="middle" font-size="11.5" fill="#16201c">구독자 2/3명</text>
+<text x="1037" y="248" text-anchor="end" font-size="10" fill="#165855">각주 7</text></a>
+<a href="#fn14"><rect x="155" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="225.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">로그인 방식</text>
+<text x="225.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">문의 2/40건</text>
+<text x="287" y="348" text-anchor="end" font-size="10" fill="#165855">각주 14</text></a>
+<a href="#fn14"><rect x="305" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="375.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">검색 문의</text>
+<text x="375.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">8/40건</text>
+<text x="437" y="348" text-anchor="end" font-size="10" fill="#165855">각주 14</text></a>
+<a href="#fn11"><rect x="455" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="525.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">카드 등록에서</text>
+<text x="525.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">막힘 3/40건</text>
+<text x="587" y="348" text-anchor="end" font-size="10" fill="#165855">각주 11</text></a>
+<a href="#fn11"><rect x="605" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="675.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">7일/14일 표기</text>
+<text x="675.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">불일치 2/40건</text>
+<text x="737" y="348" text-anchor="end" font-size="10" fill="#165855">각주 11</text></a>
+<a href="#fn12"><rect x="755" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="825.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">종료 알림 못 받음 3</text>
+<text x="825.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">월/연 차이 3</text>
+<text x="825.0" y="321" text-anchor="middle" font-size="11.5" fill="#16201c">(각 /40건)</text>
+<text x="887" y="348" text-anchor="end" font-size="10" fill="#165855">각주 11·12</text></a>
+<a href="#fn13"><rect x="905" y="265" width="140" height="90" rx="7" fill="#e6f0ec" stroke="#165855"/>
+<text x="975.0" y="287" text-anchor="middle" font-size="11.5" fill="#16201c">동기화 8/40건</text>
+<text x="975.0" y="304" text-anchor="middle" font-size="11.5" fill="#16201c">해지 후 결제 3/40건</text>
+<text x="1037" y="348" text-anchor="end" font-size="10" fill="#165855">각주 12·13</text></a>
+<rect x="150" y="380" width="16" height="12" fill="#e6f0ec" stroke="#165855"/><text x="172" y="391" font-size="12" fill="#4a5a54">대상 집단 기록이 있는 칸</text>
+<rect x="350" y="380" width="16" height="12" fill="#fff" stroke="#9aa7a2" stroke-dasharray="4 3"/><text x="372" y="391" font-size="12" fill="#4a5a54">근거 없음</text>
+<rect x="470" y="380" width="16" height="12" fill="none" stroke="#b0632b" stroke-width="2"/><text x="492" y="391" font-size="12" fill="#4a5a54">세 자료가 모두 기록한 유일한 단계</text>
+<text x="150" y="416" font-size="11.5" fill="#7a8984">단계 순서는 로그 단계 정의와 사용성 과제 순서를 따른 구조다. 로그 숫자는 월별 도달 수 합이며 같은 사람을 따라간 값이 아니다.</text>
+</svg>
+</figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 체험 시작·체험 중 칸에는 로그 근거가 없고, 녹취(A)와 티켓(B)만 막힘을 기록합니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn11">11</a></sup>. 체험 종료·구독 결정 단계는 세 자료가 모두 무언가를 기록한 유일한 단계입니다 <span class="badge b-int">[추론]</span><sup><a href="#fn1">1</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn12">12</a></sup>.</p>
+</div>
+
+<div class="method"><span class="tag">삼각검증</span>
+<h3>'결정 지점의 정보 부족'은 두 독립 자료가 수렴하고, '가격 수준'과 '채널 품질'은 부분·불일치에 그친다</h3>
+<p class="why">우선순위 주장을 자료별로 따로 확인하려고 골랐습니다. 녹취와 티켓은 다른 방법·다른 시점이고, 로그와 설문은 해석 한계가 큽니다.</p>
+<figure><div class="table-wrap"><table>
+<tr><th>주장</th><th>녹취(A)</th><th>티켓(B)</th><th>로그(B)</th><th>설문(B)</th><th>판정</th></tr>
+<tr><td>체험 종료 시점을 앱에서 확인하지 못한다</td><td>3/12 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup></td><td>5/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup></td><td>판정 불가</td><td>문항 없음</td><td>수렴(2자료) <span class="badge b-int">[추론]</span><sup><a href="#fn3">3</a></sup></td></tr>
+<tr><td>월·연 요금을 한 단위로 비교하지 못한다</td><td>5/12 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup></td><td>3/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn12">12</a></sup></td><td>판정 불가</td><td>문항 없음</td><td>수렴(2자료) <span class="badge b-int">[추론]</span><sup><a href="#fn4">4</a></sup></td></tr>
+<tr><td>체험 시작 시 카드 등록이 막는다</td><td>3/12 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup></td><td>3/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup></td><td>이벤트 없음</td><td>결제 수단 4/32 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td><td>수렴(2자료), 설문은 문항이 달라 부분 <span class="badge b-int">[추론]</span><sup><a href="#fn5">5</a></sup></td></tr>
+<tr><td>가격 수준 자체가 가장 큰 장벽이다</td><td>반례 US-09 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn8">8</a></sup></td><td>수준 불만 티켓 없음 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn12">12</a></sup></td><td>판정 불가</td><td>가격 4/32, Q4는 무결성 문제 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn17">17</a></sup></td><td>지지 안 됨 <span class="badge b-int">[추론]</span><sup><a href="#fn16">16</a></sup></td></tr>
+<tr><td>paid_social 유입의 품질이 낮다</td><td>채널 기록 없음</td><td>채널 기록 없음</td><td>12% vs 25% 도달 수 비 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td><td>plan과 묶여 분리 불가 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn17">17</a></sup></td><td>단일 자료, 비코호트 <span class="badge b-int">[추론]</span><sup><a href="#fn1">1</a></sup></td></tr>
+</table></div></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 먼저 손댈 후보로 근거가 받쳐 주는 것은 결정 지점의 정보(종료일·요금 비교)와 체험 시작의 카드 등록뿐이며, 둘 다 녹취와 티켓 두 자료에서만 수렴합니다 <span class="badge b-int">[추론]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn11">11</a></sup>.</p>
+</div>
+</section>
+
+<section class="part" id="insights" aria-labelledby="p3"><div class="part-head"><span class="num">03</span><h2 id="p3">핵심 인사이트</h2></div>
+<div class="insights">
+<div class="insight"><span class="i">1</span><div><h3>사용자는 체험이 언제 끝나는지, 끝나면 무엇이 남는지를 앱 안에서 알지 못한 채 결정 시점을 맞는다</h3>
+<p>녹취 12명 중 3명이 종료일·알림을 찾지 못했고(체험 종료 미구독 3명 중 2명), 2명은 종료 뒤 서재가 사라졌다고 여겼습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn6">6</a></sup>. 티켓 표본 40건 중 5건이 종료 알림 누락과 7일/14일 표기 불일치입니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup>. 두 자료가 같은 막힘을 가리킵니다 <span class="badge b-int">[추론]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn11">11</a></sup>.</p>
+<p class="but">단, 체험 종료 미구독 참가자는 3명뿐이고 티켓은 반복 본문 표본입니다. 7일/14일 불일치는 2025-08 정책 변경 뒤 화면이 덜 바뀐 탓일 수 있어 현재도 그런지 확인이 필요합니다 <span class="badge b-hyp">[추측]</span><sup><a href="#fn2">2</a></sup>.</p></div></div>
+<div class="insight"><span class="i">2</span><div><h3>요금이 비싸서라기보다, 월·연 두 숫자를 같은 단위로 비교할 수 없어 결정이 멈춘다</h3>
+<p>녹취 12명 중 5명이 월 환산이나 월/연 구분을 못 했고 P12는 가격 화면을 세 번 되돌아갔습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>. 티켓 3건은 "화면에는 할인율만 보여요"라고 적었습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn12">12</a></sup>. 설문에서 가격을 가장 큰 이유로 고른 응답은 32건 중 4건으로 다른 이유와 비슷합니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup>.</p>
+<p class="but">단, P06은 연 구독이 싸다는 것은 이해했지만 한 달만 쓰고 싶어 했습니다 — 비교가 되더라도 월 선택이 막혀 있다고 느끼면 같은 결과일 수 있습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup>. 가격 수준의 영향은 배제하지 못했습니다(설문 Q4 무결성 문제) <span class="badge b-int">[추론]</span><sup><a href="#fn17">17</a></sup>.</p></div></div>
+<div class="insight"><span class="i">3</span><div><h3>체험 시작 단계에서는 카드를 먼저 넣어야 하는지와 언제 결제되는지가 문턱이다</h3>
+<p>녹취 3/12명(모두 무료 사용자)이 카드 등록·첫 결제 시점·체험 중 해지 결과를 물었고 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup>, 티켓 3/40건이 카드 등록 화면에서 막혔다고 적었습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn11">11</a></sup>.</p>
+<p class="but">단, 로그에 체험 시작 이벤트가 없어 이 단계에서 몇 명이 빠지는지 셀 수 없습니다. 녹취는 발화일 뿐 실제로 체험을 포기했는지는 기록에 없습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn2">2</a></sup>.</p></div></div>
+<div class="insight"><span class="i">4</span><div><h3>지금 있는 로그로는 2.4%를 재현할 수도, 단계별 손실의 크기를 비교할 수도 없다</h3>
+<p>로그의 구독÷가입 도달 수 비는 17.2%로 2.4%와 분모가 다르고, 여섯 달의 단계별 비가 소수 셋째 자리까지 같아 문서에 적힌 체험 기간 변경과 7월 장애가 드러나지 않습니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup>. 따라서 '어느 단계부터'는 행동 로그가 아니라 녹취·티켓의 막힘 위치로만 말할 수 있습니다 <span class="badge b-int">[추론]</span><sup><a href="#fn1">1</a></sup>.</p>
+<p class="but">단, 추출본이 실제 로그 그대로인지, 가공·모형값인지는 데이터 담당 확인이 필요합니다. 확인되면 이 인사이트는 바뀔 수 있습니다 <span class="badge b-hyp">[추측]</span><sup><a href="#fn18">18</a></sup>.</p></div></div>
+</div>
+</section>
+
+<section class="part" id="reframe" aria-labelledby="p4"><div class="part-head"><span class="num">04</span><h2 id="p4">문제 재정의와 디자인 기회</h2></div>
+<div class="method"><span class="tag">근거 기반 문제 재정의</span>
+<h3>'퍼널 어딘가의 전환율'보다 '체험 결정 지점에서 필요한 정보가 없다'는 읽기가 가장 많은 근거를 받는다</h3>
+<div class="table-wrap"><table>
+<tr><th>렌즈</th><th>문제를 이렇게 읽는다</th><th>지지·상충 근거</th><th>달라지는 결정</th></tr>
+<tr><td><b>처음 의뢰</b></td><td>유료 전환율 2.4%를 4%로 올릴 퍼널 단계를 찾는다 <span class="badge b-user">사용자 확정</span></td><td>상충: 로그로 2.4% 재현 불가, 단계 순위 불가 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td><td>목표 지표의 분모부터 정해야 효과를 잴 수 있다</td></tr>
+<tr><td><b>결정 지점의 정보 부족</b></td><td>체험 종료일·월 환산 요금·종료 뒤 서재 상태를 결정 순간에 못 본다</td><td>지지: 녹취 3·5·2명, 티켓 8건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn11">11</a></sup>. 상충: US-09 가치 불확실 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn8">8</a></sup></td><td>체험 안내·요금 안내·결제 화면을 먼저 다룬다</td></tr>
+<tr><td><b>체험 진입 장벽</b></td><td>카드 등록·결제 시점 불안 때문에 체험 자체를 시작하지 않는다</td><td>지지: 녹취 3명, 티켓 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn11">11</a></sup>. 공백: 로그에 체험 시작 없음 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn2">2</a></sup></td><td>체험 시작 화면을 먼저 다룬다</td></tr>
+<tr><td><b>가격 수준</b></td><td>요금이 비싸다</td><td>약함: 설문 가격 4/32 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup>, Q4 무결성 문제 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn17">17</a></sup>. 상충: US-09 "가격이 비싸다기보다" <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn8">8</a></sup></td><td>가격 정책 변경(디자인 범위 밖)</td></tr>
+<tr><td><b>가치 불확실</b></td><td>얼마나·무엇을 읽을지 몰라 구독 가치를 가늠하지 못한다</td><td>부분: 녹취 2명 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn8">8</a></sup>, 설문 무료 책 부족 5·읽을 시간 부족 4 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn16">16</a></sup></td><td>체험 중 읽은 양·추천을 보여 주는 쪽으로 간다 — 근거가 약해 가설</td></tr>
+<tr><td><b>유입 채널 품질</b></td><td>paid_social 유입이 애초에 덜 구독한다</td><td>단일 자료: 12% vs 25% 도달 수 비, 비코호트 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn1">1</a></sup></td><td>광고 타깃·채널 예산(마케팅 범위)</td></tr>
+<tr><td><b>구독 후 경험</b></td><td>동기화 불신이 유지를 깎는다</td><td>녹취 구독자 2/3명, 티켓 8/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn7">7</a></sup><sup><a href="#fn13">13</a></sup></td><td>전환이 아니라 해지 방지 과제로 따로 둔다</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 두 독립 1차 자료가 함께 지지하는 렌즈는 '결정 지점의 정보 부족'과 '체험 진입 장벽' 둘이고, 가격 수준·채널 품질은 한 자료나 무결성이 의심되는 자료에만 기댑니다 <span class="badge b-int">[추론]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn17">17</a></sup>.</p>
+</div>
+<div class="reframe"><div class="box from"><small>처음 의뢰</small>전환율 2.4%를 4%로 올리려면 퍼널의 어느 단계를 고쳐야 하나</div><span class="arrow">→</span><div class="box to"><small>재정의</small>체험 중·종료 직전의 사용자가 종료일, 월 기준 요금, 종료 뒤 서재 상태를 결정하는 바로 그 화면에서 확인하게 하려면 무엇을 어떤 순서로 보여 줘야 하나</div></div>
+<ul class="hmw">
+<li>어떻게 하면 체험 중인 사용자가 설정을 뒤지지 않고도 체험이 며칠 남았는지 알 수 있을까?<span>인사이트 1에서</span></li>
+<li>어떻게 하면 체험이 끝나 가는 사용자가 구독하지 않아도 서재가 어떻게 되는지 알고 결정할 수 있을까?<span>인사이트 1에서</span></li>
+<li>어떻게 하면 구독을 고민하는 사용자가 월·연 요금을 같은 기준으로 견주고, 한 달만 쓰는 선택지도 찾을 수 있을까?<span>인사이트 2에서</span></li>
+<li>어떻게 하면 체험을 시작하려는 사용자가 카드 입력 전에 언제 결제되는지와 해지하면 어떻게 되는지 알 수 있을까?<span>인사이트 3에서</span></li>
+<li>어떻게 하면 우리가 고친 단계의 효과를 2.4%와 같은 분모로 잴 수 있을까?<span>인사이트 4에서</span></li>
+</ul>
+</section>
+
+<section class="part" id="directions" aria-labelledby="p5"><div class="part-head"><span class="num">05</span><h2 id="p5">디자인 방향</h2></div>
+<div class="method"><span class="tag">디자인 원칙 생성</span>
+<h3>원칙은 녹취와 티켓이 함께 기록한 네 가지 막힘에서 나왔고, 근거의 무게 순으로 둔다</h3>
+<div class="table-wrap"><table>
+<tr><th>원칙</th><th>조건과 행동</th><th>근거</th><th>예외·충돌</th></tr>
+<tr><td>P1 요금은 같은 단위로 나란히</td><td>요금제가 둘 이상 보이는 화면(요금 안내·결제)에서는 월·연을 같은 기간 단위로 함께 보여 주고, 할인율만 따로 보여 주지 않는다</td><td>녹취 5/12, 티켓 3/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn4">4</a></sup><sup><a href="#fn12">12</a></sup></td><td>연 구독 유도 프로모션과 충돌 가능(이해관계자 확인 필요). P06처럼 월 선택을 원하는 사람에게는 월 요금제가 숨지 않아야 함</td></tr>
+<tr><td>P2 남은 기간은 결정하는 화면에</td><td>체험 중에는 요금 안내·결제·체험 종료 안내 화면마다 체험 종료일(또는 남은 날)을 같은 자리에 보여 준다. 기간 표기는 모든 화면에서 하나로 맞춘다</td><td>녹취 3/12, 티켓 5/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn11">11</a></sup></td><td>현재 체험 기간 정책(7/14일)이 확정돼야 함. 앱 밖 알림(푸시·메일)이 범위인지 미확인</td></tr>
+<tr><td>P3 카드 입력 전에 결제 조건 먼저</td><td>체험 시작 흐름에서 카드 등록이 필요하면 카드 입력 단계보다 앞에 첫 결제 시점과 체험 중 해지 시 결과를 보여 준다</td><td>녹취 3/12, 티켓 3/40 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn11">11</a></sup></td><td>스토어 결제 정책·법적 고지와 맞춰야 함(법무 확인). 이 단계 이탈 규모는 로그로 셀 수 없음</td></tr>
+<tr><td>P4 종료 뒤 남는 것을 결정 전에</td><td>체험 종료 안내와 결제 화면에서, 구독하지 않으면 서재·읽던 위치가 어떻게 되는지를 결제 결정보다 앞에 알린다</td><td>녹취 2/12(체험 종료 미구독 3명 중 2명) <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn6">6</a></sup></td><td>참가자 2명뿐, 티켓 교차 근거 없음 — 근거가 가장 약함 <span class="badge b-hyp">[추측]</span><sup><a href="#fn6">6</a></sup></td></tr>
+</table></div>
+</div>
+<div class="directions">
+<div class="direction"><span class="dn">DIR-01 · <span class="status">미채택</span></span><h3>구독 결정 지점 먼저</h3>
+<p class="concept">체험 중·종료 직전의 결정 화면(체험 종료 안내 → 요금 안내 → 결제)에서 종료일, 월 기준 요금 비교, 종료 뒤 서재 상태를 이 순서로 먼저 풀면 체험 종료 뒤 구독 도달이 늘 것이다 <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 1·2, HMW 1~3. 녹취에서 가장 많은 참가자(요금 5명, 종료일 3명)가 걸린 단계이고 티켓 8건이 같은 내용입니다 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>P1 요금은 같은 단위로 나란히</li><li>P2 남은 기간은 결정하는 화면에</li><li>P4 종료 뒤 남는 것을 결정 전에</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>체험 종료 안내, 요금 안내, 결제 화면(알림·메일은 범위 확인 뒤)</dd>
+<dt>검증할 것</dt><dd>기존 기록으로: '체험 종료 안내'·'가격 안내' 화면 티켓 수(현재 표본 40건 중 8건, 전수 기준값은 미확인), 체험 종료 코호트의 구독 비율(코호트 원장 필요). 새 조사 필요(레벨 1 밖): 도움 없이 종료일과 월 요금을 말할 수 있는 참가자 비율(현재 기준 12명 중 종료일 3명·요금 5명이 막힘)</dd></dl>
+<p>잃는 것: 체험 진입 단계(카드 등록)는 뒤로 밀린다. 근거는 이 방향을 더 많이 지지하지만, 로그가 단계별 손실을 비교하지 못해 이 순서가 4% 목표에 더 가깝다고 단정할 수 없다 <span class="badge b-int">[추론]</span><sup><a href="#fn1">1</a></sup>.</p>
+<p class="trace">근거 추적 · 각주 3·4·6·11·12 → 진행자 동반 원격 조사 기록 검토·내용 분석·여정 지도 → 인사이트 1·2 → P1·P2·P4</p></div>
+<div class="direction"><span class="dn">DIR-02 · <span class="status">미채택</span></span><h3>체험 진입 먼저</h3>
+<p class="concept">체험 시작 흐름에서 카드 입력보다 결제 시점·해지 조건을 먼저 풀면 체험을 시작하는 사람이 늘고 그만큼 구독 후보가 늘 것이다 <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 3, HMW 4. 녹취 3명, 티켓 3건 <span class="badge b-rec">[측정/기록]</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn11">11</a></sup></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>P3 카드 입력 전에 결제 조건 먼저</li><li>P2 남은 기간은 결정하는 화면에(기간 표기 통일)</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>체험 시작 버튼 뒤 흐름, 카드 등록 화면</dd>
+<dt>검증할 것</dt><dd>기존 기록으로: '체험 시작' 화면 티켓 수(현재 표본 40건 중 3건). 로그에는 체험 시작 이벤트가 없어 추적 추가가 먼저 필요. 새 조사 필요(레벨 1 밖): 카드 입력 전 결제 시점을 말할 수 있는 참가자 비율</dd></dl>
+<p>잃는 것: 결정 지점의 요금 비교 막힘(가장 많은 참가자)이 그대로 남는다. 근거의 양은 DIR-01보다 적다 <span class="badge b-int">[추론]</span><sup><a href="#fn4">4</a></sup><sup><a href="#fn5">5</a></sup>.</p>
+<p class="trace">근거 추적 · 각주 5·11 → 진행자 동반 원격 조사 기록 검토·내용 분석 → 인사이트 3 → P3</p></div>
+</div>
+<p class="lead">두 방향은 함께 할 수도 있으며, 갈리는 것은 순서입니다. 가격 수준·채널 품질·구독 후 동기화는 근거가 약하거나 전환 밖 문제라 방향 후보로 만들지 않았습니다 <span class="badge b-int">[추론]</span><sup><a href="#fn16">16</a></sup>.</p>
+</section>
+
+<section class="part" id="next" aria-labelledby="p6"><div class="part-head"><span class="num">06</span><h2 id="p6">다음 단계</h2></div>
+<ul class="next">
+<li><b>결정</b>2.4%가 어떤 사람 수를 분모로 센 값인지(방문자·가입자·체험 시작자 등) — 효과 측정과 4% 목표 해석이 여기에 달려 있습니다.</li>
+<li><b>결정</b>DIR-01(구독 결정 지점 먼저)과 DIR-02(체험 진입 먼저) 중 순서, 또는 둘을 함께 할지 채택.</li>
+<li><b>결정</b>개선 범위가 앱 화면만인지, 체험 종료 푸시·메일까지 포함하는지.</li>
+<li><b>확인</b>사용자 단위 코호트 원장(체험 시작 이벤트 포함) — 데이터 담당. 월별 비율이 여섯 달 내내 같은 이유와 체험 기간 변경 반영 여부도 함께.</li>
+<li><b>확인</b>티켓 240건·설문 512건 전수와 표본 추출 방식, 설문 Q3·Q4 원응답 — 데이터·CS 담당.</li>
+<li><b>확인</b>현재 체험 기간·요금과 결제 화면 필수 고지 — 의뢰인·법무.</li>
+<li><b>이어서</b>방향이 채택되면 이 보고서에 채택 절을 붙이고 필요 결과물(화면 목록)을 정해 레벨 2(visual-design-drafting)로 넘깁니다.</li>
+</ul>
+</section>
+
+<section class="appendix" id="appendix" aria-labelledby="ap"><h2 id="ap">APPENDIX</h2>
+<details><summary>각주 · 원문 위치</summary><div><ol class="fn">
+<li id="fn1">Amplitude 추출본, materials/amplitude_funnel_2025-05_2025-10.csv, 2~97행(96행 전체), 2025-05~10, 추출 2026-02-18. 직접 계산: 채널·단계별 users 6개월 합과 그 비. EV-01, 등급 B.</li>
+<li id="fn2">Amplitude 추출본 설정·정의, materials/amplitude_export_notes.md, '단계 정의' 표와 '알려진 결측·변경' 목록. EV-02, 등급 B.</li>
+<li id="fn3">사용성 테스트 녹취 요약, materials/usability_sessions_2025-11.md, US-02 [09:18], US-03 관찰·[04:02], US-09 관찰·[03:35]·[11:12], 2025-11-04~07. EV-03, 등급 A.</li>
+<li id="fn4">같은 파일, US-02 [15:44], US-03 [13:20], US-05 [17:33], US-06 [16:50], US-12 관찰·[05:37]. EV-04, 등급 A.</li>
+<li id="fn5">같은 파일, US-01 [12:05], US-08 [12:58], US-12 [10:02]. EV-05, 등급 A.</li>
+<li id="fn6">같은 파일, US-03 [19:11], US-06 관찰·[04:19]. EV-06, 등급 A.</li>
+<li id="fn7">같은 파일, US-04 [05:55]·[06:40], US-11 [07:18]·[15:09]. EV-07, 등급 A.</li>
+<li id="fn8">같은 파일, US-09 [18:47], US-10 [02:52]. EV-08, 등급 A.</li>
+<li id="fn9">같은 파일, US-01 [07:40], US-03 [08:37], US-05 [11:26]. EV-09, 등급 A.</li>
+<li id="fn10">같은 파일, 머리말과 '세션 진행 메모'(과제 4개, 3분 뒤 힌트 1회, 관찰자 1명). EV-10, 등급 A.</li>
+<li id="fn11">고객지원 티켓 표본, materials/support_tickets_sample.csv, T-1003·T-1019·T-1035, T-1014·T-1030, T-1004·T-1020·T-1036, 2025-05~10. EV-11, 등급 B.</li>
+<li id="fn12">같은 파일, T-1002·T-1018·T-1034, T-1001·T-1017·T-1033, T-1012·T-1028. EV-12, 등급 B.</li>
+<li id="fn13">같은 파일, T-1005·T-1021·T-1037, T-1006·T-1022·T-1038, T-1013·T-1029. EV-13, 등급 B.</li>
+<li id="fn14">같은 파일 전 40행: 고유 본문 16개, 범주·채널 균등 분포. EV-14, 등급 B.</li>
+<li id="fn15">구독 의향 설문 문항지·코드북, materials/survey_questionnaire_codebook.md, 2025-03-02~20. EV-15, 등급 B.</li>
+<li id="fn16">설문 응답 표본, materials/survey_responses_sample.csv, Q6 열 32행. 직접 계산한 빈도. EV-16, 등급 B.</li>
+<li id="fn17">같은 파일, submitted_at·plan·Q2·Q3·Q4·Q7 열 32행 점검. EV-17, 등급 B.</li>
+<li id="fn18">제공 자료 설명, materials/README.md, '파일' 표와 '자료별 한계'. EV-18, 등급 B.</li>
+</ol></div></details>
+<details><summary>방법별 상세 표</summary><div>
+<h3>여정 지도 칸별 근거</h3>
+<div class="table-wrap"><table>
+<tr><th>단계</th><th>로그</th><th>녹취</th><th>티켓</th></tr>
+<tr><td>가입</td><td>EV-01</td><td>근거 없음(과제 밖)</td><td>EV-14</td></tr>
+<tr><td>첫 책 열람</td><td>EV-01</td><td>EV-09</td><td>EV-14</td></tr>
+<tr><td>체험 시작</td><td>근거 없음(이벤트 미수집, EV-02)</td><td>EV-05</td><td>EV-11</td></tr>
+<tr><td>체험 중</td><td>근거 없음</td><td>EV-03</td><td>EV-11</td></tr>
+<tr><td>체험 종료·구독 결정</td><td>EV-01</td><td>EV-04, EV-06, EV-08</td><td>EV-11, EV-12</td></tr>
+<tr><td>구독 후</td><td>근거 없음(해지·환불 미기록, EV-02)</td><td>EV-07</td><td>EV-12, EV-13</td></tr>
+</table></div>
+<h3>렌즈별 반증 질문</h3>
+<ul>
+<li>결정 지점의 정보 부족: 정보가 보여도 구독하지 않는가? — US-09·US-10의 가치 불확실 발화가 반례(EV-08).</li>
+<li>체험 진입 장벽: 카드 등록이 없어도 체험 시작이 적은가? — 로그에 체험 시작 이벤트가 없어 확인 불가(EV-02).</li>
+<li>가격 수준: 요금을 이해한 사람도 비싸다고 하는가? — US-06은 이해했으나 월 선택을 원함(EV-04), 설문 Q4는 무결성 문제(EV-17).</li>
+<li>유입 채널 품질: paid_social 사용자가 같은 화면에서 더 막히는가? — 녹취·티켓에 채널 기록 없음.</li>
+</ul>
+<h3>묶이지 않은 항목</h3>
+<ul><li>구독 중 체험 배너 노출(US-04 [14:02]), 리더 밝기 위치(US-08, T-1010·T-1026), 이어 읽기·추천 카드 혼동(US-01, T-1011·T-1027), 검색(US-02, T-1007 외; US-10은 "검색은 잘 된다"고 말함) — 전환 결정과 직접 연결되는 근거가 없어 방향에 넣지 않음(EV-14).</li></ul>
+</div></details>
+<details><summary>완료 기준 대조</summary><div><div class="table-wrap"><table><tr><th>과제</th><th>완료 기준</th><th>충족</th><th>빠진 것·상충·공백</th></tr>
+<tr><td>T1 로그 퍼널 위치</td><td>채널·월별 단계 도달 수와 비, 2.4% 재현 여부, 추적 공백</td><td>부분</td><td>코호트가 아니라 단계 손실 순위 불가, 2.4% 재현 불가, 체험 시작 이벤트 없음, 문서와 수치 충돌</td></tr>
+<tr><td>T2 녹취 막힘 위치</td><td>12세션 막힘을 단계·타임코드로 코드화, 참가자 수</td><td>충족</td><td>과업 성공·실패 수와 힌트 세션 기록 없음</td></tr>
+<tr><td>T3 티켓 내용 분석</td><td>40건 코드화, 단계 연결, 표본 한계</td><td>충족</td><td>240건 전수·추출 방식 없음, 반복 본문</td></tr>
+<tr><td>T4 설문 응답</td><td>Q6 분포, 미구독 하위집단, 무결성</td><td>부분</td><td>32건 표본, Q3·Q4 결합과 plan·채널 결합으로 조건부 비교 불가, 체험 7일 시절</td></tr>
+<tr><td>T5 삼각검증·여정</td><td>주장별 수렴·불일치 표, 근거 있는 칸만 채운 여정</td><td>충족</td><td>로그·설문은 대부분 판정 불가</td></tr>
+<tr><td>T6 재정의·HMW·원칙·방향</td><td>인사이트별 HMW, 근거·예외 붙은 원칙, DIR 후보와 검증 지표</td><td>충족</td><td>방향 효과는 미검증 가설, 일부 지표는 레벨 1 밖 조사 필요</td></tr>
+</table></div></div></details>
+<details><summary>검증과 남은 한계</summary><div><ul>
+<li>새 조사·웹 검색은 하지 않았습니다(사용자 요청). 공개 자료로 확인할 정량 조건이 이번 질문에는 없었습니다.</li>
+<li>열지 못한 자료: 티켓 240건·설문 512건 전수, 설문 Q8 원문, 사용자 단위 로그 원장 — 폴더에 없음(EV-18). 사람이 제공해야 확인할 수 있습니다.</li>
+<li>네 자료의 시점이 다릅니다(설문 2025-03, 로그·티켓 2025-05~10, 녹취 2025-11). 오늘(2026-11-29) 기준 1년 이상 지난 자료라 현재 화면이 바뀌었을 수 있습니다.</li>
+<li>원인 배제: '가격 수준은 원인이 아니다'라고 쓰지 않았습니다. 설문 Q4의 무결성 문제로 교란을 확인하지 못해 '지지되지 않음, 배제할 수 없음'으로 둡니다.</li>
+<li>출처 충돌: 로그 문서는 8월 체험 기간 변경과 7월 과소 집계를 말하지만 수치에는 드러나지 않습니다 — 풀리지 않은 충돌로 다음 단계 '확인'에 올렸습니다.</li>
+<li>자기 점검: 문제 정의·인사이트 1~4 모두 A 또는 B 근거 있음 / 맞비교한 수치는 같은 자료·같은 분모 안에서만(녹취 n=12, 티켓 n=40, 설문 n=32, 로그 채널 간) / 여정 칸은 대상 집단 근거가 있는 칸만 채움 / 재인용 수치 없음 / 브리프 대상(미구독 사용자)에 맞는 1차 기록은 녹취 9명(무료 6·체험 종료 3) / 레벨 1 밖 검증 지표는 표시함.</li>
+<li>check_report.py 결과는 실행 기록(lead-state.md)에 남깁니다.</li>
+</ul></div></details>
+<details><summary>적용한 방법</summary><div><ul>
+<li>기존 웹 행동 데이터 분석(03-existing-user-records/existing-web-behavior-data-analysis.md) → 퍼널 위치와 추적 공백 확인 → 채널별 도달 수 표 → 총괄 직접 수행 → 부분 완료</li>
+<li>진행자 동반 원격 조사 기록 검토(03-existing-user-records/moderated-remote-research-record-review.md) → 대상 직접 관찰 기록 → 막힘 코드표 → 총괄 직접 수행 → 완료</li>
+<li>내용 분석(04-evidence-analysis/content-analysis.md) → 독립된 두 번째 기록 → 티켓 코드표 → 총괄 직접 수행 → 완료</li>
+<li>기존 설문 응답 조사(03-existing-user-records/existing-survey-response-review.md) → 같은 문항 안 이유 비교 → Q6 분포·무결성 점검 → 총괄 직접 수행 → 부분 완료</li>
+<li>삼각검증(04-evidence-analysis/triangulation.md) → 주장별 자료 대조 → 수렴 표 → 총괄 직접 수행 → 완료</li>
+<li>여정 지도(05-current-state/journey-map.md) → 단계별 근거 배치 → 인라인 SVG → 총괄 직접 수행 → 완료</li>
+<li>어떻게 하면 질문(06-reframing/how-might-we.md), 디자인 원칙 생성(06-reframing/design-principles-generation.md) → 인사이트에서 질문·원칙 도출 → HMW 5개, 원칙 4개 → 총괄 직접 수행 → 완료</li>
+<li>하위 에이전트를 쓰지 않는 환경이라 총괄이 같은 입출력 계약으로 순차 실행했습니다.</li>
+</ul></div></details>
+<details><summary>과제 상태</summary><div><p>T1 부분 완료 · T2 완료 · T3 완료 · T4 부분 완료 · T5 완료 · T6 완료. 대기 과제 없음. 채택 대기(DIR-01, DIR-02 미채택).</p></div></details>
+</section>
+
+</main></body></html>

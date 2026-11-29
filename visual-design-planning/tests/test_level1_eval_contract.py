@@ -43,9 +43,9 @@ HANDOFF_FIELDS = ("채택 방향", "필요 결과물", "근거 ID", "제작 제�
 HANDOFF_ID_PREFIXES = {"채택 방향": "DIR-01", "필요 결과물": "DEL-01",
                        "근거 ID": "EV-01", "제작 제약": "C-01",
                        "남은 쟁점": "U-01"}
-# 브리프 12항목과 상태 어휘. lead-state-lifecycle.md의 '브리프 기록' 절이 유일한 기준이다.
+# 브리프 15항목과 상태 어휘. lead-state-lifecycle.md의 '브리프 기록' 절이 유일한 기준이다.
 BRIEF_ITEMS = ("목표", "배경", "대상", "메시지", "결과물", "환경", "필수조건",
-               "제약", "일정", "예산", "판단기준", "미확인")
+               "제약", "일정", "예산", "판단기준", "제공 자료", "진행·승인", "납품·권리", "미확인")
 BRIEF_STATUSES = ("사용자 확정", "[측정/기록]", "[추론]", "[추측]", "미확인")
 # 과제 방향(DIR)에 넣지 않는 시각·표현 결정.
 VISUAL_DECISIONS = ("문구", "톤", "이미지 스타일", "색", "서체", "구체 치수", "그리드", "스타일")
@@ -252,8 +252,8 @@ class WorkflowContractTest(unittest.TestCase):
             [cell.strip() for cell in line.strip().strip("|").split("|")]
             for line in brief.splitlines() if re.match(r"^\| \d+ \|", line))]
         self.assertEqual(tuple(row[1] for row in rows), BRIEF_ITEMS,
-                         "브리프 12항목의 이름·순서가 기준과 다르다")
-        self.assertEqual([int(row[0]) for row in rows], list(range(1, 13)))
+                         "브리프 15항목의 이름·순서가 기준과 다르다")
+        self.assertEqual([int(row[0]) for row in rows], list(range(1, len(BRIEF_ITEMS) + 1)))
         for status in BRIEF_STATUSES:
             self.assertIn(f"`{status}`", brief, f"브리프 상태 어휘 {status}가 없다")
         self.assertIn("brief-v2.md", brief, "브리프 버전 규칙이 없다")
@@ -298,7 +298,7 @@ class WorkflowContractTest(unittest.TestCase):
         """1차 실행 판정에서 드러난 지시 공백이 문서에 규칙으로 남아 있는지."""
         lifecycle = read(WORKFLOW / "lead-state-lifecycle.md")
         brief = self.section(lifecycle, "## 브리프 기록 — `brief-vN.md`")
-        self.assertIn("이 12행만 둔다", brief, "브리프 표에 행을 더하지 않는 규칙이 없다")
+        self.assertIn("이 15행만 둔다", brief, "브리프 표에 행을 더하지 않는 규칙이 없다")
         self.assertIn("가장 약한 상태", brief, "섞인 상태를 적는 규칙이 없다")
         exchange = read(WORKFLOW / "task-exchange.md")
         self.assertIn("대화 답변의 주장에도 같은 태그", exchange,
