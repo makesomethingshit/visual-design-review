@@ -29,8 +29,10 @@ lifecycle() {
   [[ -z "$(find "$target" \( -name tests -o -name evaluation \) -print -quit)" ]] ||
     fail "test or evaluation data installed: $name"
   if [[ -d "$root/plugins/visual-design/skills/$name" ]]; then
-    diff <(cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) \
-         <(cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) >/dev/null ||
+    # Listed with the same tools a minimal macOS PATH provides (no diff).
+    (cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) > "$sandbox/installed.list"
+    (cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) > "$sandbox/mirror.list"
+    cmp -s "$sandbox/installed.list" "$sandbox/mirror.list" ||
       fail "installed package differs from the plugin mirror: $name"
   fi
   [[ ! -e "$backups_dir" ]] || fail 'fresh install created backup'
