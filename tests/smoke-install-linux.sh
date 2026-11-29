@@ -24,6 +24,15 @@ lifecycle() {
   bash "$installer" install >/dev/null
   bash "$installer" check >/dev/null
   [[ -f "$target/SKILL.md" ]] || fail 'skill missing'
+  # The installed skill is the plugin package, not the repository folder:
+  # tests, evaluation logs and sessions stay behind (docs/CODEX-PLUGIN.md).
+  [[ -z "$(find "$target" \( -name tests -o -name evaluation \) -print -quit)" ]] ||
+    fail "test or evaluation data installed: $name"
+  if [[ -d "$root/plugins/visual-design/skills/$name" ]]; then
+    diff <(cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) \
+         <(cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) >/dev/null ||
+      fail "installed package differs from the plugin mirror: $name"
+  fi
   [[ ! -e "$backups_dir" ]] || fail 'fresh install created backup'
   [[ "$(active_skill_dirs "$CODEX_HOME")" -eq "${#SKILLS[@]}" ]] || fail 'not every skill was installed'
   output="$(bash "$installer" install)"
