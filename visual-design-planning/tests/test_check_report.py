@@ -136,6 +136,10 @@ class CheckReportTest(unittest.TestCase):
         moved = page().replace(blocks["summary"], "").replace(
             "</main>", blocks["summary"] + "</main>")
         self.assertTrue(any(".summary" in p for p in self.problems(moved)))
+        # Codex review: a nested child with the same tag does not end the field.
+        nested = page().replace(blocks["summary"],
+                                f'<div class="summary"><div>결론</div><div>{COVER_SUMMARY}</div></div>')
+        self.assertEqual(self.problems(nested), [])
         single = re.sub(r'class="([a-z]+)"', r"class='\1'", page(adoption=True))
         self.assertEqual(self.problems(single), [])
 

@@ -80,7 +80,13 @@ def elements_with_class(fragment: str, name: str) -> list[str]:
         if tag in VOID_TAGS:
             found.append("")
             continue
-        close = fragment.find(f"</{tag}>", match.end())
+        # Follow nesting so a child with the same tag does not end the element.
+        depth, close = 1, -1
+        for inner in re.finditer(rf"<(/?){tag}\b[^>]*>", fragment[match.end():], flags=re.I):
+            depth += -1 if inner.group(1) else 1
+            if depth == 0:
+                close = match.end() + inner.start()
+                break
         found.append(fragment[match.end():close] if close != -1 else fragment[match.end():])
     return found
 
