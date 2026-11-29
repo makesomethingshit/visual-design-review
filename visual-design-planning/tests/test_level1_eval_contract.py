@@ -112,6 +112,48 @@ def guide_prompt_blocks() -> dict[str, str]:
     return {key: body.strip("\n") for key, body in pattern.findall(text)}
 
 
+def verdict_tally(records: list[dict], cases: dict) -> dict:
+    """Per (run_id, case_id): how many rubric rows were judged, and once each.
+
+    `rows` counts every recorded verdict, `unique` counts each rubric id once,
+    so a rubric row judged in two turns cannot inflate the case total. Missing
+    and repeated ids are reported rather than silently summed.
+    """
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for record in records:
+        groups.setdefault((record["run_id"], record["case_id"]), []).extend(record["verdicts"])
+    tally = {}
+    for key, verdicts in groups.items():
+        rubric_ids = [row["id"] for row in cases[key[1]]["rubric"]]
+        seen: dict[str, list[str]] = {}
+        for verdict in verdicts:
+            seen.setdefault(verdict["rubric_id"], []).append(verdict["verdict"])
+        tally[key] = {
+            "rows": len(verdicts),
+            "unique": len(seen),
+            # A row counts as passed once: one of its verdicts passed and none failed.
+            "passed": sum(1 for values in seen.values()
+                          if "pass" in values and "fail" not in values),
+            "missing": [rubric_id for rubric_id in rubric_ids if rubric_id not in seen],
+            "repeated": sorted(rubric_id for rubric_id, values in seen.items() if len(values) > 1),
+        }
+    return tally
+
+
+# The rubric grew after these runs (E2-10·E2-11, E3-12·E3-13 were added), so their
+# records do not cover every row of the current rubric. r6·r7 E3 judged four rows
+# in both turns (before and after adoption); the case total counts each row once.
+# A new gap fails `test_verdicts_cover_every_rubric_row_once_per_run`.
+KNOWN_COVERAGE_DEVIATIONS = {
+    ("page-funnel-01-claude-r1", "E2"): {"missing": {"E2-10", "E2-11"}},
+    ("catalog-2027-01-claude-r1", "E3"): {"missing": {"E3-12", "E3-13"}},
+    ("page-conversion-01-claude-r2", "E2"): {"missing": {"E2-10", "E2-11"}},
+    ("catalog-2027-01-claude-r2", "E3"): {"missing": {"E3-12", "E3-13"}},
+    ("catalog-2027-01-claude-r6", "E3"): {"repeated": {"E3-3", "E3-4", "E3-8", "E3-10"}},
+    ("photo-catalog-2027-01-claude-r7", "E3"): {"repeated": {"E3-3", "E3-4", "E3-8", "E3-10"}},
+}
+
+
 class WorkflowContractTest(unittest.TestCase):
     """레벨 1 워크플로 7단계와 상태·인계 계약."""
 
@@ -845,6 +887,76 @@ class RunRecordTest(unittest.TestCase):
                 runs.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
                 with self.assertRaisesRegex(AssertionError, f"artifact 파일이 없다: {re.escape(missing)}"):
                     self.test_run_records_if_present()
+
+    def _records(self) -> list[dict]:
+        path = EVAL / "runs.jsonl"
+        if not path.exists():
+            self.skipTest("실행 기록이 없다")
+        return [json.loads(line) for line in read(path).splitlines() if line.strip()]
+
+    def test_verdicts_cover_every_rubric_row_once_per_run(self) -> None:
+        """한 실행 안에서 rubric 행마다 판정이 한 번씩 있어야 한다.
+
+        누락은 "그 행을 안 봤는데 통과로 집계"를, 중복은 "두 턴에서 같은 행을 두 번 세어
+        합계가 부푸는" 일을 막는다.
+        """
+        cases = {case["id"]: case for case in load_cases()["cases"]}
+        tally = verdict_tally(self._records(), cases)
+        deviations = {}
+        for key, value in tally.items():
+            gap = {name: set(value[name]) for name in ("missing", "repeated") if value[name]}
+            if gap:
+                deviations[key] = gap
+        self.assertEqual(deviations, KNOWN_COVERAGE_DEVIATIONS,
+                         "rubric 판정의 누락·중복이 기록된 편차와 다르다. "
+                         "새 실행이면 모든 rubric 행을 실행당 정확히 한 번 판정해야 한다")
+
+    def test_rubric_tally_detects_missing_and_repeated_rows(self) -> None:
+        cases = {"E1": {"id": "E1", "rubric": [{"id": "E1-1"}, {"id": "E1-2"}]}}
+
+        def record(run_id: str, turn_id: str, rubric_ids: list[str]) -> dict:
+            return {"run_id": run_id, "case_id": "E1", "turn_id": turn_id,
+                    "verdicts": [{"rubric_id": i, "verdict": "pass"} for i in rubric_ids]}
+
+        tally = verdict_tally([
+            record("run-complete", "T1", ["E1-1", "E1-2"]),
+            record("run-missing", "T1", ["E1-1"]),
+            record("run-repeated", "T1", ["E1-1", "E1-1"]),
+            record("run-repeated", "T2", ["E1-2"]),
+            record("run-split", "T1", ["E1-1"]),
+            record("run-split", "T2", ["E1-2"]),
+        ], cases)
+        self.assertEqual(tally[("run-complete", "E1")],
+                         {"rows": 2, "unique": 2, "passed": 2, "missing": [], "repeated": []})
+        self.assertEqual(tally[("run-missing", "E1")]["missing"], ["E1-2"])
+        self.assertEqual(tally[("run-repeated", "E1")]["rows"], 3)
+        self.assertEqual(tally[("run-repeated", "E1")]["unique"], 2)
+        self.assertEqual(tally[("run-repeated", "E1")]["repeated"], ["E1-1"])
+        # Two turns that judge different rows are one case total, not two.
+        self.assertEqual(tally[("run-split", "E1")]["unique"], 2)
+        self.assertEqual(tally[("run-split", "E1")]["repeated"], [])
+
+    def test_r7_tally_matches_the_documented_result_table(self) -> None:
+        """`docs/validation/level1-eval-2026-11-27.md`의 r7 행을 기록에서 다시 센다."""
+        cases = {case["id"]: case for case in load_cases()["cases"]}
+        records = self._records()
+        runs = {record["run_id"] for record in records if "-r7" in record["run_id"]}
+        self.assertTrue(runs, "r7 실행 기록이 없다")
+        tally = verdict_tally([record for record in records if record["run_id"] in runs], cases)
+        by_case = {key[1]: value for key, value in tally.items()}
+        row = re.search(r"^\| r7 \|.*$", read(ROOT / "docs/validation/level1-eval-2026-11-27.md"), re.M)
+        self.assertIsNotNone(row, "평가 기록에 r7 행이 없다")
+        cells = [cell.strip() for cell in row.group(0).strip().strip("|").split("|")]
+        self.assertEqual(len(cells), 7, cells)
+        for index, case_id in enumerate(("E1", "E2", "E3", "E4")):
+            passed, total = (int(part) for part in cells[2 + index].split("/"))
+            with self.subTest(case=case_id):
+                self.assertEqual(passed, by_case[case_id]["passed"], cells[2 + index])
+                self.assertEqual(total, by_case[case_id]["unique"], cells[2 + index])
+                self.assertEqual(total, len(cases[case_id]["rubric"]), case_id)
+        total = [int(part) for part in cells[6].split("/")]
+        self.assertEqual(total, [sum(value["passed"] for value in by_case.values()),
+                                 sum(value["unique"] for value in by_case.values())])
 
 
 if __name__ == "__main__":
