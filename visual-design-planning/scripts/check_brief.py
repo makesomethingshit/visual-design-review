@@ -2,12 +2,18 @@
 
 Checks the fixed 15-row table (item names, order, columns), the status values,
 and that each row's status is the weakest status of the values written in it
-(`미확인` only when the row has no value). Content cells hold known values only;
-unknowns are written once, in the open list, ordered by when they are needed. It then
-checks the open-question list under `## 미확인 목록`: one row per unconfirmed
-part, with the item it belongs to, what is unknown, how to check it and when it
-is needed. Every row with an unconfirmed part must have a list row, and the last row
-gives the count (`N건`) or `없음`. It does not judge the content.
+(`미확인` only when the row has no value).
+
+Content cells hold known values only. Every value starts with its status prefix
+(`사용자 확정:`, `[측정/기록]`, `[추론]`, `[추측]`), so a cell cannot pass by
+carrying an unlabelled value such as `확인 필요`. Each value is backed by the
+`근거` column: a user statement needs the utterance number, a record needs an
+`EV-xx` id. Unknowns are written once, in the open list, ordered by when they
+are needed. It then checks the open-question list under `## 미확인 목록`: one row
+per unconfirmed part, with the item it belongs to, what is unknown, how to check
+it and when it is needed. Every row with an unconfirmed part must have a list
+row, and the last row gives the count (`N건`) or `없음`. It does not judge the
+content itself.
 
 Prints a JSON result. Exit 0 for PASS, 1 for FAIL, 2 when the input cannot be
 read (BLOCKED).
@@ -31,6 +37,19 @@ OPEN_COLUMNS = ("항목", "무엇", "확인 방법", "언제 필요")
 CHECK_WAYS = ("사람에게 질문", "기존 자료 조사")
 WHEN = ("지금", "레벨 2 전", "제작 전", "기록만")
 NONE_VALUES = ("없음", "해당 없음")
+NO_VALUE = ("", "—", "-")
+# Every value carries the status it was written under. Values from different
+# sources are joined with `/`, each part starting with its own prefix.
+VALUE_PREFIX = re.compile(r"^(?:사용자 확정:|\[측정/기록\]:?|\[추론\]:?|\[추측\]:?)[ \t]*\S")
+SEGMENT_TAG = re.compile(r"\[(?:측정/기록|추론|추측)\]|사용자 확정:")
+# Words that mark a value as still unknown; those belong in the open list only.
+UNCONFIRMED = ("확인 필요", "확인 예정", "확인 중", "확인해야", "미정", "미확정",
+               "추후", "TBD", "모름", "알 수 없")
+# Spellings that are not the status names. A value must use the exact names.
+VARIANTS = ("[기록]", "[측정]", "[해석]", "[가설]", "[사용자 확정]", "(기록)",
+            "(해석)", "(가설)", "(추론)", "(추측)", "(측정/기록)")
+UTTERANCE = re.compile(r"(?:발화|턴|질문|답변)\s*\d+|\d+\s*(?:번째\s*)?(?:발화|턴|질문|답변)")
+EVIDENCE = re.compile(r"\bEV-\d{2,}\b")
 
 
 def cells(line: str) -> list[str]:
@@ -86,9 +105,16 @@ def statuses_in(content: str) -> list[str]:
 def check(text: str) -> dict:
     problems: list[str] = []
     found = tables(visible_markdown(text))
-    header, rows = (found[0][1], found[0][2]) if found else ([], [])
-    if tuple(header) != COLUMNS:
+    # The brief is the table with the contract's columns, so a meta table above
+    # it does not turn every row into an error.
+    brief_tables = [t for t in found if tuple(t[1]) == COLUMNS]
+    if not brief_tables and found:
+        header, rows = found[0][1], found[0][2]
         problems.append(f"표의 열이 계약과 다름: 기대 {list(COLUMNS)}, 실제 {header}")
+    else:
+        header, rows = (brief_tables[0][1], brief_tables[0][2]) if brief_tables else ([], [])
+        if len(brief_tables) > 1:
+            problems.append("브리프 표가 둘 이상임: 15행 표는 하나만 둔다")
     for row in rows:
         if len(row) != len(COLUMNS):
             problems.append(f"행의 칸 수가 {len(COLUMNS)}이 아님: {row[0] or '(빈 항목)'} ({len(row)}칸)")
@@ -102,25 +128,52 @@ def check(text: str) -> dict:
         row = by_name.get(name)
         if not row:
             continue
-        content, status = row[1], row[2]
+        content, status, basis = row[1], row[2], row[3]
         if status not in STATUSES:
             problems.append(f"{name}: 상태 값이 정해진 이름이 아님: {status}")
             continue
-        # Unknowns live only in the open list; the content cell holds known
-        # values, and 미확인 status is only for a row with no value.
+        # Unknowns live only in the open list; a row without any value is
+        # 미확인 and its open question is listed below.
+        if content.strip() in NO_VALUE:
+            if status != "미확인":
+                problems.append(f"{name}: 적힌 값이 없는데 상태 칸이 {status}임")
+            open_items.append(name)
+            continue
+        if status == "미확인":
+            problems.append(f"{name}: 적힌 값이 있는데 상태 칸이 미확인임: 미확인 부분은 미확인 목록에만 두고 이 행의 상태는 적힌 값의 가장 약한 상태를 따른다")
         if "미확인" in content:
             problems.append(f"{name}: 내용 칸에 미확인을 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
+        for phrase in UNCONFIRMED:
+            if phrase in content:
+                problems.append(f"{name}: 내용 칸에 미확정 표현 `{phrase}`를 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
+        for variant in VARIANTS:
+            if variant in content:
+                problems.append(f"{name}: 상태 이름의 변형 표기 `{variant}`: 정해진 이름 {list(STATUSES)}만 쓴다")
+        # A value that does not say which status it was written under cannot be
+        # checked against the status column, the weakness order or the evidence.
+        if not VALUE_PREFIX.match(content.strip()):
+            problems.append(f"{name}: 내용 칸이 상태 접두어로 시작하지 않음(`사용자 확정:`·`[측정/기록]`·`[추론]`·`[추측]`): {content.strip()[:24]}")
+        for segment in re.split(r"(?<!\\)/", content.strip())[1:]:
+            segment = segment.strip()
+            if SEGMENT_TAG.search(segment) and not VALUE_PREFIX.match(segment):
+                problems.append(f"{name}: `/`로 나눈 값 조각이 상태 접두어로 시작하지 않음: {segment[:24]}")
         present = [st for st in statuses_in(content) if st != "미확인"]
-        if not present and status != "미확인" and content.strip() in ("", "—", "-"):
-            problems.append(f"{name}: 적힌 값이 없는데 상태 칸이 {status}임")
-        if present:
-            weakest = min(present, key=RANK.get)
-            if status == "미확인":
-                problems.append(f"{name}: 적힌 값({weakest})이 있는데 상태 칸이 미확인임: 미확인 부분은 미확인 목록에만 둔다")
-            elif RANK[status] != RANK[weakest]:
-                problems.append(f"{name}: 상태 칸 {status}가 적힌 값의 가장 약한 상태 {weakest}와 다름")
         if status == "미확인":
-            open_items.append(name)
+            pass
+        elif present:
+            weakest = min(present, key=RANK.get)
+            if RANK[status] != RANK[weakest]:
+                problems.append(f"{name}: 상태 칸 {status}가 적힌 값의 가장 약한 상태 {weakest}와 다름")
+        else:
+            problems.append(f"{name}: 적힌 값에 상태 접두어가 없는데 상태 칸이 {status}임")
+        # Every value is traceable to what it came from.
+        if basis.strip() in NO_VALUE:
+            problems.append(f"{name}: 근거 칸이 비었음: `사용자 확정:`이면 몇 번째 발화인지, `[측정/기록]`이면 EV-xx를 적는다")
+        else:
+            if "사용자 확정" in content and not UTTERANCE.search(basis):
+                problems.append(f"{name}: 사용자 확정 값의 근거에 몇 번째 발화인지(예: 발화 2)가 없음: {basis.strip()[:24]}")
+            if "[측정/기록]" in content and not EVIDENCE.search(basis):
+                problems.append(f"{name}: 측정/기록 값의 근거에 EV-xx가 없음: {basis.strip()[:24]}")
 
     lists = [t for t in found[1:] if t[0] == OPEN_HEADING]
     entries: list[list[str]] = []
@@ -151,7 +204,7 @@ def check(text: str) -> dict:
         if name not in listed:
             problems.append(f"{name}: 미확인 부분이 `{OPEN_HEADING}`에 없음")
 
-    open_row = by_name.get("미확인", ["", ""])[1]
+    open_row = by_name.get("미확인", ["", "", ""])[1]
     if entries:
         count = re.fullmatch(r"(\d+)건(?:\s*[—-].*)?", open_row)
         if not count or int(count.group(1)) != len(entries):

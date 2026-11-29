@@ -17,6 +17,13 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 FOOTNOTE = '<li id="fn1">기관 조사 보고서, 2026, 표 3. EV-01 · 등급 B</li>'
+COVER_SUMMARY = ("안내물의 순서를 바꾸면 첫 방문자가 세 구역을 스스로 찾는다. "
+                 "다만 조도 기록이 없어 글자 크기는 판단하지 못한다.")
+COVER = ('<header class="cover" id="cover"><h1>제목</h1>'
+         '<p class="problem">첫 방문자가 세 구역을 찾지 못한다</p>'
+         f'<p class="summary">{COVER_SUMMARY}</p>'
+         '<div class="meta"><span><b>의뢰</b> 모래서점</span>'
+         '<span><b>기준 브리프</b> brief-v2.md</span></div></header>')
 ADOPTION = """<section class="part" id="adoption"><div class="adoption">
 <p class="basis">기준 브리프: brief-v2.md</p>
 <h3>채택 방향</h3><h3>필요 결과물</h3><h3>근거 ID</h3><h3>제작 제약</h3><h3>남은 쟁점</h3>
@@ -27,7 +34,7 @@ def page(extra: str = "", adoption: bool = False, footnote: str = FOOTNOTE) -> s
     sections = "".join(f'<section class="part" id="{name}"><p>{name}</p></section>'
                        for name in ("situation", "methods", "insights", "reframe", "directions", "next"))
     return ("<!doctype html><html><head><style>p{}</style></head><body><main>"
-            '<header class="cover" id="cover"><h1>제목</h1></header>' + sections +
+            + COVER + sections +
             (ADOPTION if adoption else "") +
             '<section class="appendix" id="appendix"><ol class="fn">' + footnote + "</ol></section>"
             '<p>8명 중 4명이 막혔다 <span class="badge b-rec">[측정/기록]</span>'
@@ -109,6 +116,28 @@ class CheckReportTest(unittest.TestCase):
         self.assertTrue(any("스크립트" in p for p in self.problems(head_script)))
         quoted_badge = page("<p>단계 <span class='badge b-int'>해석</span></p>")
         self.assertTrue(any("배지 이름" in p for p in self.problems(quoted_badge)))
+
+    def test_cover_classes_that_level_2_reads_are_required(self) -> None:
+        blocks = {
+            "problem": '<p class="problem">첫 방문자가 세 구역을 찾지 못한다</p>',
+            "summary": f'<p class="summary">{COVER_SUMMARY}</p>',
+            "meta": ('<div class="meta"><span><b>의뢰</b> 모래서점</span>'
+                     '<span><b>기준 브리프</b> brief-v2.md</span></div>'),
+        }
+        for name, block in blocks.items():
+            with self.subTest(missing=name):
+                broken = page().replace(block, "", 1)
+                self.assertNotEqual(broken, page())
+                self.assertTrue(any(f".{name}" in p for p in self.problems(broken)), broken)
+        empty = page().replace(blocks["summary"], '<p class="summary"><!-- 첫 1~2문장 --></p>')
+        self.assertTrue(any(".summary" in p for p in self.problems(empty)))
+        short = page().replace(blocks["summary"], '<p class="summary">조금 나아졌다</p>')
+        self.assertTrue(any("너무 짧음" in p for p in self.problems(short)))
+        moved = page().replace(blocks["summary"], "").replace(
+            "</main>", blocks["summary"] + "</main>")
+        self.assertTrue(any(".summary" in p for p in self.problems(moved)))
+        single = re.sub(r'class="([a-z]+)"', r"class='\1'", page(adoption=True))
+        self.assertEqual(self.problems(single), [])
 
     def test_template_itself_is_flagged(self) -> None:
         template = (ROOT / "assets" / "report-template.html").read_text(encoding="utf-8")

@@ -1,6 +1,7 @@
 """Mechanical checks for a level 1 review report (review-vN.html).
 
-Checks section order, leftover template comments and placeholders, claim-tag
+Checks section order, the cover classes that level 2 reads (`.problem`,
+`.summary`, `.meta`), leftover template comments and placeholders, claim-tag
 names and variant spellings, footnote links with evidence IDs and grades,
 evidence IDs against evidence-index.md, and the adoption section's basis line
 and five fields. Markup inside HTML comments is ignored, except that leftover
@@ -25,6 +26,12 @@ TAGS = ("[측정/기록]", "[추론]", "[추측]", "사용자 확정")
 VARIANTS = ("(측정/기록)", "(추론)", "(추측)", "[기록]", "[측정]", "[해석]",
             "[가설]", "(기록)", "(해석)", "(가설)")
 HANDOFF_FIELDS = ("채택 방향", "필요 결과물", "근거 ID", "제작 제약", "남은 쟁점")
+# The level 2 intake reads the cover's problem, summary (first 1~2 sentences of
+# the agreed answer) and meta (reference brief, run path) while loading the handoff.
+COVER_CLASSES = ("problem", "summary", "meta")
+SUMMARY_MIN = 20
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+             "meta", "source", "track", "wbr"}
 TEMPLATE_COMMENT = re.compile(
     r"<!--\s*(?:제목|근거가 지지하는|첫 1~2문장|값|무엇을 몇|방법 카드 이름|이 분석이|"
     r"고른 이유|인라인 SVG|결론|주장|근거와 각주|단, |재정의가|어떻게 하면|원칙이 어디서|"
@@ -62,6 +69,22 @@ def visible_text(fragment: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", fragment))
 
 
+def elements_with_class(fragment: str, name: str) -> list[str]:
+    """Inner markup of every element whose class list contains `name`."""
+    found = []
+    for match in re.finditer(r"<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>", fragment):
+        classes = re.search(r"""\bclass\s*=\s*["']([^"']*)["']""", match.group(2))
+        if not classes or name not in classes.group(1).split():
+            continue
+        tag = match.group(1).lower()
+        if tag in VOID_TAGS:
+            found.append("")
+            continue
+        close = fragment.find(f"</{tag}>", match.end())
+        found.append(fragment[match.end():close] if close != -1 else fragment[match.end():])
+    return found
+
+
 def check(page: str, evidence: str | None = None) -> dict:
     problems: list[str] = []
     raw = page.split("<body", 1)[-1]
@@ -76,6 +99,17 @@ def check(page: str, evidence: str | None = None) -> dict:
     expected = [s for s in SECTIONS if s in found or s not in OPTIONAL]
     if found != expected:
         problems.append(f"절 순서·누락: 기대 {expected}, 실제 {found}")
+
+    cover_match = re.search(r"<header\b[^>]*\bid\s*=\s*[\"']?cover\b.*?</header>", body, flags=re.S)
+    cover = cover_match.group(0) if cover_match else ""
+    for name in COVER_CLASSES:
+        texts = [visible_text(item).strip() for item in elements_with_class(cover, name)]
+        texts = [text for text in texts if text]
+        if not texts:
+            problems.append(f"표지에 채워진 .{name}이(가) 없음: 레벨 2가 인계 때 표지의 이 요소를 읽는다")
+        elif name == "summary" and min(len(text) for text in texts) < SUMMARY_MIN:
+            problems.append(f"표지 .summary가 너무 짧음({min(len(text) for text in texts)}자): "
+                            "합의한 질문에 대한 답과 판단을 바꿀 한계를 1~2문장으로 쓴다")
 
     text = visible_text(body)
     for match in sorted(set(PLACEHOLDER.findall(text))):
