@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울사진미술관 2027 기획전 도록 · 지면 구조와 도판 위계 근거 · 디자인 기획 보고서</title>
+<style>
+:root{color-scheme:light;--ink:#16201c;--sub:#4a5a54;--muted:#7a8984;--line:#dfe6e2;--paper:#fbfbf8;--card:#fff;--accent:#165855;--accent-soft:#e6f0ec;--warn:#b0632b;--warn-soft:#f8ece2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto;padding:0 24px 80px}
+a{color:var(--accent);text-underline-offset:.15em}
+h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.25;margin:0}
+p{margin:0 0 .9em}
+/* 표지 */
+.cover{padding:72px 0 40px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.cover h1{font-size:clamp(2.1rem,5.4vw,3.6rem);margin:.35em 0 .5em;font-weight:800}
+.problem{font-size:clamp(1.2rem,2.6vw,1.55rem);font-weight:700;line-height:1.45;padding:22px 26px;background:var(--accent);color:#fff;border-radius:14px;margin:0 0 22px}
+.problem small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;opacity:.75;margin-bottom:6px}
+.summary{font-size:1.08rem;color:var(--sub);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--muted);margin-top:18px}
+.meta b{color:var(--sub);font-weight:600}
+/* 섹션 */
+section.part{padding:56px 0 8px}
+.part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.num{font-size:2.4rem;font-weight:800;color:var(--accent);opacity:.25;line-height:1}
+.part-head h2{font-size:1.6rem}
+.lead{font-size:1.06rem;color:var(--sub);max-width:68ch;margin-bottom:22px}
+/* 수치 카드 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .v{font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-.03em;line-height:1.1}
+.stat .l{font-size:.9rem;color:var(--sub);margin-top:6px}
+/* 방법 블록 */
+.method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin:0 0 22px}
+.method .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.method h3{font-size:1.25rem;margin-bottom:6px}
+.method .why{color:var(--sub);margin-bottom:16px}
+figure{margin:0;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:720px;height:auto}
+figure svg a{cursor:pointer}
+.method .table-wrap+.reads,.method figure+.reads{margin-top:14px}
+.reads{margin-top:14px;padding:14px 18px;background:var(--accent-soft);border-radius:10px;font-size:.98rem}
+.reads b{color:var(--accent)}
+/* 인사이트 */
+.insights{display:grid;gap:14px}
+.insight{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.insight .i{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.insight h3{font-size:1.15rem;margin-bottom:6px}
+.insight p{color:var(--sub);margin:0}
+.insight .but{margin-top:8px;padding-left:10px;border-left:3px solid var(--warn);color:var(--sub)}
+/* 재정의·기회 */
+.reframe{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+.reframe .box{border-radius:12px;padding:18px 20px}
+.reframe .from{background:#eef0ee;color:var(--sub)}
+.reframe .to{background:var(--accent);color:#fff;font-weight:700}
+.reframe .box small{display:block;font-size:.72rem;letter-spacing:.1em;opacity:.75;margin-bottom:6px}
+.reframe .arrow{align-self:center;font-size:1.6rem;color:var(--accent)}
+.hmw{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hmw li{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-weight:600}
+.hmw li span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:4px}
+/* 방향 카드 */
+.directions{display:grid;gap:18px}
+.method+.directions{margin-top:4px}
+.direction{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:24px 26px}
+.direction .dn{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.direction h3{font-size:1.35rem;margin:.2em 0 .4em}
+.direction .concept{font-size:1.06rem;margin-bottom:14px}
+.direction dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0}
+.direction dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.direction dd{margin:0}
+.principles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.principles li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.trace{margin-top:16px;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+/* 다음 단계 */
+.next{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.next li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.next li b{color:var(--accent);margin-right:6px}
+/* 배지·각주 */
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:.12em}
+.b-rec{background:#e3ece8;color:#165855}.b-int{background:#eae6f4;color:#4b3f7a}.b-hyp{background:var(--warn-soft);color:var(--warn)}.b-user{background:#eef0ee;color:var(--sub)}
+sup a{text-decoration:none;font-size:.72rem;font-weight:700;padding:0 1px}
+/* 표 */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:700;background:#f4f6f4}
+/* 채택 */
+.adoption{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:26px;margin-top:8px}
+.adoption .basis{font-weight:700;color:var(--accent)}
+.adoption h3{font-size:1.1rem;margin:22px 0 10px}
+.status{display:inline-block;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 7px;background:#eef0ee;color:var(--sub)}
+.status.on{background:var(--accent);color:#fff}
+/* 부록 */
+.appendix{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px}
+.appendix h2{font-size:1rem;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+details>div{padding:12px 0;font-size:.93rem}
+details h3{font-size:.95rem;margin:18px 0 8px}
+details h3:first-child{margin-top:0}
+details ul{margin:0;padding-left:1.2em}
+details li{margin-bottom:4px}
+ol.fn{padding-left:1.4em;font-size:.88rem;color:var(--sub)}
+ol.fn li{margin-bottom:6px}
+@media (max-width:640px){.reframe{grid-template-columns:1fr}.reframe .arrow{transform:rotate(90deg);justify-self:center}.direction dl{grid-template-columns:1fr}.insight{grid-template-columns:1fr}}
+@media print{body{background:#fff}.method,.direction,.insight,.stat{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header class="cover" id="cover">
+<p class="kicker">Design Planning Report · visual-design-planning Level 1</p>
+<h1>서울사진미술관 2027 기획전 도록 — 다시 찾을 수 있는 지면 구조와 도판 위계의 근거</h1>
+<p class="problem"><small>PROBLEM STATEMENT</small>관람객은 도록에서 본 도판이 전시장 어느 방의 작품인지, 도록 순서로 어디부터 봐야 하는지를 지면에서 알아내지 못해 문의하고, 인쇄된 위치 정보가 실제 배치와 어긋났다는 문의도 같은 정도로 들어온다.</p>
+<p class="summary">지면 구조는 <b>도록과 전시장이 같은 작품 식별자(도판 번호)를 공유하고, 바뀔 수 있는 방 위치 정보는 본문 순서와 분리해 한곳에서 관리하는 방향</b>이 제공 자료로 가장 많이 지지되며, 의뢰인은 이 가운데 기획 묶음 쪽인 B안(작가별 묶음 + 도판 크기 3단, DIR-02에 대응)을 채택했습니다(채택 절) <span class="badge b-int">[추론]</span>. 도판 크기 위계는 지금 자료로 근거를 세울 수 없습니다: 문의 표본 40건 중 크기에 관한 문의는 0건이고 아카이브 메타데이터에는 원작 크기·이미지 비율 열이 없어, 단계 수(3단)는 확정됐지만 작품을 단계에 배정하는 기준(대표작·작가 간 균형·원작 크기)은 아직 사람이 정해야 합니다<sup><a href="#fn1">1</a></sup><sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span>. 판단을 바꿀 한계는 문의 표본이 40건뿐이고 같은 문구 8종이 5건씩 반복되며, 어느 전시·어느 도록에 대한 문의인지 연결되지 않는다는 점입니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>.</p>
+<div class="meta"><span><b>의뢰</b> 기획전 도록(2027-03-14~05-30)의 지면 구조·도판 크기 위계 근거</span><span><b>대상</b> 전시장에서 도판·캡션을 다시 찾는 관람객</span><span><b>조사</b> 2026-11-29</span><span><b>자료</b> 지난 도록 지면 요약 3종, 문의 표본 40/1,140건, 메타데이터 표본 30/68점, 공개 연구 2건</span><span><b>방법</b> 내용 분석 · 과업 분석 · 사례 연구 · 콘텐츠 목록·감사 · 삼각검증 · 디자인 원칙 생성 · 어떻게 하면 질문</span><span><b>기준 브리프</b> brief-v2.md</span><span><b>판</b> review-v2(채택 반영, 본문은 v1과 같음)</span><span><b>실행 경로</b> runs/catalog-2027-01/</span></div>
+</header>
+
+<section class="part" id="situation" aria-labelledby="p1"><div class="part-head"><span class="num">01</span><h2 id="p1">상황 한눈에</h2></div>
+<p class="lead">찾기 관련 문의가 표본의 다수이고, 그 가운데 상당수는 '정보가 없음'이 아니라 '인쇄된 정보가 틀림'에 관한 것입니다. 아래 문의 수치는 모두 같은 40건 안의 건수입니다.</p>
+<div class="stats">
+<div class="stat"><div class="v">25 / 40</div><div class="l">문의 표본 중 도판 위치·작품 위치·관람 동선(도록↔전시장 찾기) 문의, 2026-01~10, 등급 B<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></div></div>
+<div class="stat"><div class="v">10 / 40</div><div class="l">같은 표본 중 인쇄된 위치와 실제가 어긋났다는 문의(표기 방≠실제 방 5, 평면도에 없는 작품 5), 등급 B<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></div></div>
+<div class="stat"><div class="v">0 / 40</div><div class="l">같은 표본 중 도판 크기·보기 편함에 관한 문의. 문의 범주 체계에 해당 범주가 없음, 등급 B<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></div></div>
+<div class="stat"><div class="v">10 / 30</div><div class="l">메타데이터 표본 30점 중 이미지 파일·소장처·도판 번호 가운데 하나 이상 빠진 작품(파일 없음 5), 등급 B<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></div></div>
+<div class="stat"><div class="v">1 / 3</div><div class="l">지난 도록 3종 중 전시장 방 번호와 평면도를 실은 도록(2025 A5), 등급 B<sup><a href="#fn4">4</a></sup> <span class="badge b-rec">[측정/기록]</span></div></div>
+<div class="stat"><div class="v">32일</div><div class="l">인쇄 입고(2027-02-10)에서 개막(2027-03-14)까지. 사용자 확정 값에서 계산 <span class="badge b-user">사용자 확정</span></div></div>
+</div>
+</section>
+
+<section class="part" id="methods" aria-labelledby="p2"><div class="part-head"><span class="num">02</span><h2 id="p2">문제 들여다보기</h2></div>
+
+<div class="method"><span class="tag">내용 분석</span>
+<h3>찾기 문의는 '어느 방인가'와 '표기가 틀렸다'로 나뉘고, 크기에 관한 문의는 없다</h3>
+<p class="why">문의 본문은 텍스트 기록이라 범주와 본문 내용을 코드로 세었습니다. 표본 40건 전부를 셌고 1,140건 전체 비율로 늘려 쓰지 않습니다. 같은 문구가 5건씩 반복되어 서로 다른 관람객의 문의인지 확인할 수 없습니다.</p>
+<div class="table-wrap"><table>
+<tr><th>코드(찾기 흐름 요소)</th><th>대표 원문</th><th>건수/40</th><th>채널·위치</th></tr>
+<tr><td>도판→방 연결 없음</td><td>"도록 12쪽 도판이 전시장 어느 방 작품인지 모르겠습니다."</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>현장 · 1관</td></tr>
+<tr><td>인쇄 위치≠실제 위치</td><td>"3관에 있다고 적힌 작품을 2관에서 봤습니다."</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>전화 · 3관</td></tr>
+<tr><td>도록·평면도 불일치</td><td>"전시장 평면도에 없는 작품이 도록에 있습니다."</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>SNS · 미지정</td></tr>
+<tr><td>도록 순서 기준 불명(중복 게재)</td><td>"같은 작가 도판이 두 곳에 나오는데 순서 기준이 뭔가요?"</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>이메일 · 2관</td></tr>
+<tr><td>도록 순서↔관람 동선</td><td>"도록 순서대로 보려면 어느 방부터 가야 하나요?"</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>SNS · 미지정</td></tr>
+<tr><td>캡션 정보 불일치</td><td>"캡션의 재질 표기가 실제 작품과 달라 보입니다."</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>이메일 · 2관</td></tr>
+<tr><td>캡션 교정 오류</td><td>"영문 캡션에 오타가 있습니다."</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>전화 · 3관</td></tr>
+<tr><td>찾기와 무관(운영)</td><td>"야간 개장일에 도록 판매처도 여나요?"</td><td>5<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>현장 · 1관</td></tr>
+<tr><td>도판 크기·가독성</td><td>해당 원문 없음</td><td>0<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>—</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 찾기 문의 25건 중 10건은 위치 정보가 없어서가 아니라 인쇄된 위치가 실제와 달라서 생겼습니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 따라서 '위치를 싣는다'만으로는 답이 되지 않고, 위치 정보를 언제 확정해 어디에 싣는지가 지면 구조의 쟁점입니다 <span class="badge b-int">[추론]</span>.</p>
+</div>
+
+<div class="method"><span class="tag">과업 분석</span>
+<h3>막힘은 '도록 → 전시장' 방향의 방 확인·이동 단계에 몰려 있고, '전시장 → 도록' 방향은 기록이 비어 있다</h3>
+<p class="why">의뢰 목적이 '다시 찾기' 흐름이라 그 흐름을 두 방향과 순서 맞추기로 나눠 단계별 기록을 붙였습니다. 단계 틀은 총괄이 세운 가정한 구조이며, 칸은 관람객 문의 기록이 있을 때만 채웠습니다. 문의 기록은 막힌 사람만 남기므로 성공한 경우는 보이지 않습니다.</p>
+<figure><svg viewBox="0 0 960 470" role="img" aria-label="도록과 전시장 사이 다시 찾기 과업의 단계별 기록된 막힘"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8984"/></marker></defs><text x="0" y="16" font-size="12" fill="#b0632b" font-weight="700">가정한 구조: 단계 순서는 총괄이 세운 틀이며, 칸 안의 막힘만 문의 표본(EV-04) 기록이다</text><text x="0" y="44" font-size="13" font-weight="800" fill="#16201c">A. 도록 → 전시장 (도판을 보고 작품을 찾아간다)</text><text x="0" y="204" font-size="13" font-weight="800" fill="#16201c">B. 전시장 → 도록 (작품을 보고 도판·캡션을 찾는다)</text><text x="0" y="344" font-size="13" font-weight="800" fill="#16201c">C. 도록 순서 ↔ 관람 순서</text><rect x="0" y="52" width="190" height="104" rx="8" fill="#f4f6f4" stroke="#9aa7a2" stroke-width="1.5" stroke-dasharray="5 4"/><text x="10" y="74" font-size="13" font-weight="700" fill="#7a8984">1 도판·캡션을 고른다</text><text x="10" y="94" font-size="11.5" fill="#7a8984">기록 없음</text><line x1="194" y1="104" x2="244" y2="104" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="250" y="52" width="190" height="104" rx="8" fill="#e6f0ec" stroke="#165855" stroke-width="1.5"/><text x="260" y="74" font-size="13" font-weight="700" fill="#16201c">2 어느 방 작품인지 확인</text><text x="260" y="94" font-size="11.5" fill="#16201c">막힘 5/40건</text><text x="260" y="111" font-size="11.5" fill="#16201c">"12쪽 도판이 어느 방</text><text x="260" y="128" font-size="11.5" fill="#16201c">작품인지 모르겠다"</text><a href="#fn1"><text x="430" y="148" font-size="11" font-weight="700" fill="#165855" text-anchor="end">EV-04 ↗1</text></a><line x1="444" y1="104" x2="494" y2="104" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="500" y="52" width="190" height="104" rx="8" fill="#e6f0ec" stroke="#165855" stroke-width="1.5"/><text x="510" y="74" font-size="13" font-weight="700" fill="#16201c">3 그 방에서 작품을 찾음</text><text x="510" y="94" font-size="11.5" fill="#16201c">막힘 10/40건</text><text x="510" y="111" font-size="11.5" fill="#16201c">표기 방≠실제 방 5</text><text x="510" y="128" font-size="11.5" fill="#16201c">평면도에 없는 작품 5</text><a href="#fn1"><text x="680" y="148" font-size="11" font-weight="700" fill="#165855" text-anchor="end">EV-04 ↗1</text></a><line x1="694" y1="104" x2="744" y2="104" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="750" y="52" width="190" height="104" rx="8" fill="#f8ece2" stroke="#b0632b" stroke-width="1.5"/><text x="760" y="74" font-size="13" font-weight="700" fill="#16201c">4 작품과 캡션 대조</text><text x="760" y="94" font-size="11.5" fill="#16201c">불일치 신고 10/40건</text><text x="760" y="111" font-size="11.5" fill="#16201c">재질 표기 5 · 영문 오타 5</text><text x="760" y="128" font-size="11.5" fill="#16201c">(도록 캡션인지 불명)</text><a href="#fn1"><text x="930" y="148" font-size="11" font-weight="700" fill="#165855" text-anchor="end">EV-04 ↗1</text></a><rect x="0" y="212" width="190" height="86" rx="8" fill="#f4f6f4" stroke="#9aa7a2" stroke-width="1.5" stroke-dasharray="5 4"/><text x="10" y="234" font-size="13" font-weight="700" fill="#7a8984">1 작품 앞 벽 캡션을 읽음</text><text x="10" y="254" font-size="11.5" fill="#7a8984">기록 없음</text><line x1="194" y1="255" x2="244" y2="255" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="250" y="212" width="190" height="86" rx="8" fill="#f4f6f4" stroke="#9aa7a2" stroke-width="1.5" stroke-dasharray="5 4"/><text x="260" y="234" font-size="13" font-weight="700" fill="#7a8984">2 도록에서 해당 도판 찾기</text><text x="260" y="254" font-size="11.5" fill="#7a8984">기록 없음</text><text x="260" y="271" font-size="11.5" fill="#7a8984">(번호·색인 사용 여부</text><text x="260" y="288" font-size="11.5" fill="#7a8984">기록되지 않음)</text><line x1="444" y1="255" x2="494" y2="255" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="500" y="212" width="190" height="86" rx="8" fill="#f4f6f4" stroke="#9aa7a2" stroke-width="1.5" stroke-dasharray="5 4"/><text x="510" y="234" font-size="13" font-weight="700" fill="#7a8984">3 도판·캡션 확인</text><text x="510" y="254" font-size="11.5" fill="#7a8984">기록 없음</text><rect x="0" y="352" width="190" height="104" rx="8" fill="#e6f0ec" stroke="#165855" stroke-width="1.5"/><text x="10" y="374" font-size="13" font-weight="700" fill="#16201c">1 도록 순서로 시작 방 찾기</text><text x="10" y="394" font-size="11.5" fill="#16201c">막힘 5/40건</text><text x="10" y="411" font-size="11.5" fill="#16201c">"도록 순서대로 보려면</text><text x="10" y="428" font-size="11.5" fill="#16201c">어느 방부터?"</text><a href="#fn1"><text x="180" y="448" font-size="11" font-weight="700" fill="#165855" text-anchor="end">EV-04 ↗1</text></a><rect x="250" y="352" width="190" height="104" rx="8" fill="#e6f0ec" stroke="#165855" stroke-width="1.5"/><text x="260" y="374" font-size="13" font-weight="700" fill="#16201c">2 같은 작가 도판 따라가기</text><text x="260" y="394" font-size="11.5" fill="#16201c">막힘 5/40건</text><text x="260" y="411" font-size="11.5" fill="#16201c">"같은 작가 도판이 두 곳,</text><text x="260" y="428" font-size="11.5" fill="#16201c">순서 기준이 뭔가요?"</text><a href="#fn1"><text x="430" y="448" font-size="11" font-weight="700" fill="#165855" text-anchor="end">EV-04 ↗1</text></a><line x1="194" y1="404" x2="244" y2="404" stroke="#7a8984" stroke-width="1.5" marker-end="url(#ah)"/><rect x="520" y="362" width="16" height="12" fill="#e6f0ec" stroke="#165855"/><text x="542" y="373" font-size="11.5" fill="#16201c">관람객 문의 기록 있음(B)</text><rect x="520" y="384" width="16" height="12" fill="#f8ece2" stroke="#b0632b"/><text x="542" y="395" font-size="11.5" fill="#16201c">기록 있음, 단 대상 매체(도록/벽 캡션) 불명</text><rect x="520" y="406" width="16" height="12" fill="#f4f6f4" stroke="#9aa7a2" stroke-dasharray="4 3"/><text x="542" y="417" font-size="11.5" fill="#16201c">근거 없음(관람객 기록 0건)</text><text x="520" y="445" font-size="11" fill="#7a8984">분모: 문의 표본 40건(1,140건 중 무작위 표본). 운영 시간 문의 5건은 찾기와 무관해 제외</text></svg></figure>
+<p class="reads"><b>이 그림이 말하는 것</b> 기록된 막힘 35건(찾기 25 + 캡션 10)은 모두 A·C 줄에 있고 B 줄(벽 캡션에서 도록으로)은 0건입니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. B 방향이 잘 되는지, 단지 문의로 남지 않는지는 이 자료로 구분할 수 없습니다 <span class="badge b-int">[추론]</span>.</p>
+</div>
+
+<div class="method"><span class="tag">사례 연구</span>
+<h3>지난 세 도록은 구성 축과 식별 체계가 매번 달랐고, 방 정보·평면도·도판 번호를 함께 갖춘 것은 A5인 2025년판뿐이다</h3>
+<p class="why">같은 미술관의 같은 질문(도판을 어떻게 싣고 찾게 하는가)에 대한 사례 3건이라 같은 비교 단위로 놓았습니다. 요약은 PDF 기준 지면 기록이며 관람객 반응은 없고, 어느 구조가 나았는지 판단은 자료에 없습니다<sup><a href="#fn6">6</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>비교 단위</th><th>2023 《도시의 표면》<sup><a href="#fn2">2</a></sup></th><th>2024 《겨울 정원》<sup><a href="#fn3">3</a></sup></th><th>2025 《푸른 시간》<sup><a href="#fn4">4</a></sup></th></tr>
+<tr><td>판형·면수·작품</td><td>A4 · 88면 · 8명 52점</td><td>A4 · 96면 · 5명 61점</td><td>A5 · 120면 · 11명 74점</td></tr>
+<tr><td>본문 구성 축</td><td>연대별 4장 + 도판 위주 지면</td><td>작가별 5장(작가당 12~15면)</td><td>주제별 3장</td></tr>
+<tr><td>작품 식별자</td><td>작품 번호만</td><td>도판 번호 P-01~P-61</td><td>도판 번호(캡션·목록)</td></tr>
+<tr><td>전시장 위치</td><td>없음</td><td>없음</td><td>룸 번호(본문·작품 목록)</td></tr>
+<tr><td>평면도 · 작가 색인</td><td>없음 · 없음</td><td>없음 · 있음</td><td>뒤표지 안쪽 · 있음</td></tr>
+<tr><td>캡션 위치</td><td>도판 아래 왼쪽</td><td>도판 오른쪽 아래</td><td>지면 하단 블록에 모음(대응 규칙은 번호뿐)</td></tr>
+<tr><td>도판 크기 단계</td><td>3단계: 전면 8 · 1/2 22 · 1/4 40</td><td>3단계: 전면 12 · 2/3 18 · 1/2 30</td><td>3단계: 전면 6 · 1/2 24 · 1/4 52</td></tr>
+<tr><td>도판 배치 수 − 작품 수</td><td>70 − 52 = +18</td><td>60 − 61 = −1(2점은 도판 없음)</td><td>82 − 74 = +8</td></tr>
+<tr><td>기록된 결함</td><td>캡션 누락 2곳(46·61쪽)</td><td>인터뷰 출처 없음</td><td>룸 번호가 그해 평면 기준</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 2023·2025년판은 도판 배치 수가 작품 수보다 많아(+18, +8; 단계별 점수 합 − 작품 수로 계산) 같은 작품이 두 번 이상 실렸을 가능성이 있습니다<sup><a href="#fn2">2</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-rec">[측정/기록]</span>. 이는 '같은 작가 도판이 두 곳' 문의와 같은 현상일 수 있으나, 문의가 어느 도록을 가리키는지 알 수 없어 연결은 추론입니다 <span class="badge b-int">[추론]</span>. 판형·면수가 이번과 같은 사례는 2024년판 하나이며, 그 판에는 위치 정보가 없었습니다<sup><a href="#fn3">3</a></sup> <span class="badge b-rec">[측정/기록]</span>.</p>
+</div>
+
+<div class="method"><span class="tag">콘텐츠 목록·감사</span>
+<h3>캡션 항목은 대체로 있으나 표본의 3분의 1에 빈칸이 있고, 크기 위계에 쓸 원작 크기·비율 열은 아예 없다</h3>
+<p class="why">캡션과 도판 단계는 아카이브 데이터에서 출발하므로 필드별 상태를 작품 단위로 셌습니다. 68점 중 30점 표본이며 나머지 38점은 확인하지 못했습니다<sup><a href="#fn6">6</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>필드</th><th>표본 30점 중 상태</th><th>작품 ID</th><th>지면에 미치는 것</th></tr>
+<tr><td>이미지 파일</td><td>파일 없음 5<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>W-101 · 108 · 115 · 122 · 129</td><td>도판 없이 목록에만 싣는 경우가 생길 수 있음(2024년판 2점 선례<sup><a href="#fn3">3</a></sup>) <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>소장처</td><td>누락 4<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>W-101 · 110 · 119 · 128</td><td>캡션 필수 항목 공란</td></tr>
+<tr><td>도판 번호</td><td>누락 3<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>W-101 · 112 · 123</td><td>전시장과 공유할 식별자 공란</td></tr>
+<tr><td>원작 크기 · 가로세로 비율 · 해상도 · 제목 · 전시 위치</td><td>열 없음<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>30점 전부</td><td>크기 위계와 방 정보를 데이터에서 끌어올 수 없음</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 표본 30점 중 10점에 하나 이상 빈칸이 있고 W-101은 세 필드가 모두 비었습니다<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span>. 교정 3회 안에서 캡션 정확성(문의 10건)을 지키려면 1회차 전에 68점 전수 필드 확인이 필요합니다 <span class="badge b-int">[추론]</span>.</p>
+</div>
+
+<div class="method"><span class="tag">삼각검증</span>
+<h3>'식별자 공유'와 '위치 정보 분리'는 독립 자료 두세 종이 지지하지만, '크기 위계'는 어느 자료도 직접 지지하지 않는다</h3>
+<p class="why">관람객 기록(문의)과 지면 기록(지난 도록), 작품 데이터(메타데이터)는 서로 다른 출처라 주장별로 수렴을 봤습니다. 도록을 든 관람객을 직접 관찰한 1차 연구(A)는 공개 검색 2회에서 찾지 못했고, 찾은 2건은 매체가 달라 C입니다<sup><a href="#fn7">7</a></sup><sup><a href="#fn8">8</a></sup>.</p>
+<div class="table-wrap"><table>
+<tr><th>검증할 주장</th><th>문의 EV-04</th><th>지난 도록 EV-01~03</th><th>메타데이터 EV-05</th><th>판정</th></tr>
+<tr><td>도판과 전시장 위치를 잇는 정보가 부족하다</td><td>지지(방 확인 5, 동선 5)<sup><a href="#fn1">1</a></sup></td><td>2023·2024 위치 없음<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup></td><td>전시 위치 열 없음<sup><a href="#fn5">5</a></sup></td><td>수렴 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>인쇄된 위치는 실제와 어긋날 수 있다</td><td>지지(10건)<sup><a href="#fn1">1</a></sup></td><td>2025 룸 번호는 그해 평면 기준<sup><a href="#fn4">4</a></sup></td><td>—</td><td>부분 수렴 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>도록 안 순서·중복 기준이 독자에게 안 보인다</td><td>지지(5건)<sup><a href="#fn1">1</a></sup></td><td>배치 수 &gt; 작품 수(2023·2025)<sup><a href="#fn2">2</a></sup><sup><a href="#fn4">4</a></sup></td><td>—</td><td>부분 수렴 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>캡션 정확성이 찾기의 마지막 단계를 막는다</td><td>지지(10건, 매체 불명)<sup><a href="#fn1">1</a></sup></td><td>2023 캡션 누락 2곳<sup><a href="#fn2">2</a></sup></td><td>누락 10/30점<sup><a href="#fn5">5</a></sup></td><td>수렴 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>도판 크기 위계가 찾기를 돕거나 막는다</td><td>0건<sup><a href="#fn1">1</a></sup></td><td>세 판 모두 3단계, 효과 기록 없음</td><td>크기 열 없음<sup><a href="#fn5">5</a></sup></td><td>근거 없음 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>상충: 2025년판은 룸 번호를 실었는데 2026 문의에 방 문의가 있다</td><td colspan="3">문의에 대상 도록 열이 없어 2025년판의 효과로 읽을 수도, 다른 전시 도록으로 읽을 수도 없음<sup><a href="#fn1">1</a></sup><sup><a href="#fn4">4</a></sup></td><td>풀리지 않음 <span class="badge b-int">[추론]</span></td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 지면 구조에 관한 주장은 서로 다른 자료가 같은 쪽을 가리키지만 모두 B 등급 한 미술관 자료이고, 크기 위계는 근거가 비어 있어 기준 결정이 먼저입니다 <span class="badge b-int">[추론]</span>.</p>
+</div>
+</section>
+
+<section class="part" id="insights" aria-labelledby="p3"><div class="part-head"><span class="num">03</span><h2 id="p3">핵심 인사이트</h2></div>
+<div class="insights">
+<div class="insight"><span class="i">1</span><div><h3>관람객이 막히는 곳은 도판 자체가 아니라 '도판 → 전시장 방'을 잇는 고리다</h3>
+<p>문의 표본 40건 중 "12쪽 도판이 어느 방 작품인지" 5건, "도록 순서대로 보려면 어느 방부터" 5건이 이 고리에서 나왔습니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 이번 판형과 같은 2024년판에는 도판 번호와 작가 색인은 있었지만 방 정보와 평면도가 없었습니다<sup><a href="#fn3">3</a></sup> <span class="badge b-rec">[측정/기록]</span>. 식별자가 있어도 그것이 전시장 쪽 정보와 연결되지 않으면 찾기가 끝나지 않는다고 읽습니다 <span class="badge b-int">[추론]</span>.</p>
+<p class="but">단, 각 문구가 5건씩 반복되어 실제로 다른 관람객 몇 명의 문의인지 모르고, 어느 도록에 대한 문의인지도 기록에 없습니다. 1,140건 전수에서 같은 비중인지도 확인하지 못했습니다.</p></div></div>
+<div class="insight"><span class="i">2</span><div><h3>인쇄된 위치 정보는 틀리면 없느니만 못한 문의를 만든다</h3>
+<p>"3관에 있다고 적힌 작품을 2관에서 봤다" 5건, "평면도에 없는 작품이 도록에 있다" 5건으로, 찾기 문의 25건 중 10건이 표기와 실제의 불일치입니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 2025년판의 룸 번호는 그해 평면 기준이었고<sup><a href="#fn4">4</a></sup> <span class="badge b-rec">[측정/기록]</span>, 이번에는 입고 뒤 32일 동안 배치가 바뀔 수 있습니다 <span class="badge b-user">사용자 확정</span>. 방 정보를 본문 곳곳에 흩어 싣으면 배치 변경 하나가 여러 쪽의 오류가 됩니다 <span class="badge b-int">[추론]</span>.</p>
+<p class="but">단, '적힌' 곳이 도록인지 벽 캡션·리플릿인지 문의 원문에 없습니다. 2027 배치 확정일도 아직 모릅니다(브리프 미확인).</p></div></div>
+<div class="insight"><span class="i">3</span><div><h3>도록 안의 순서와 중복 게재 기준이 지면에 드러나지 않는다</h3>
+<p>"같은 작가 도판이 두 곳에 나오는데 순서 기준이 뭔가요?" 5건<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 2023·2025년판은 도판 배치 수가 작품 수보다 각각 18, 8 많았습니다(단계별 점수 합 − 작품 수)<sup><a href="#fn2">2</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-rec">[측정/기록]</span>. 같은 작품을 장 본문과 목록형 지면에 두 번 싣는 구성이 기준 설명 없이 쓰였을 가능성이 큽니다 <span class="badge b-int">[추론]</span>.</p>
+<p class="but">단, 배치 수 초과가 중복 게재인지 부분 확대 도판인지 요약에 적혀 있지 않습니다. PDF 원본을 열어야 확인됩니다.</p></div></div>
+<div class="insight"><span class="i">4</span><div><h3>캡션은 찾기의 마지막 대조 단계이며, 그 정확성은 아카이브 데이터의 빈칸에서 이미 흔들린다</h3>
+<p>캡션 내용 문의 10건(재질 불일치 5, 영문 오타 5)은 관람객이 캡션을 실제 작품과 대조하고 있음을 보여 줍니다<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 이번 전시 메타데이터 표본 30점 중 10점에 소장처·도판 번호·이미지 파일 빈칸이 있습니다<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span>. 교정 3회가 데이터 확인과 겹치면 마지막 교정까지 캡션이 확정되지 않을 위험이 있습니다 <span class="badge b-int">[추론]</span>.</p>
+<p class="but">단, 문의의 '캡션'이 도록 캡션인지 벽 캡션인지 불명이고, 38점의 상태는 확인하지 못했습니다.</p></div></div>
+<div class="insight"><span class="i">5</span><div><h3>도판 크기 위계는 관람객 기록이 아니라 기획 기준에서 정해야 하는데, 그 입력이 아직 비어 있다</h3>
+<p>문의 표본에 크기·보기 편함 문의는 0건이고<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>, 메타데이터에는 원작 크기·이미지 비율 열이 없습니다<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span>. 지난 세 판은 모두 3단계 위계를 썼지만 단계를 무엇으로 배정했는지(대표작·원작 크기·지면 사정)는 요약에 없습니다<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-rec">[측정/기록]</span>. 지금 정할 수 있는 것은 위계의 기준을 고르는 일뿐입니다 <span class="badge b-int">[추론]</span>.</p>
+<p class="but">단, 0건은 '크기가 문제 아님'을 뜻하지 않습니다. 문의 범주 체계에 크기 범주가 없고, 문의는 불편을 말로 옮긴 관람객만 남깁니다(배제할 수 없음).</p></div></div>
+</div>
+</section>
+
+<section class="part" id="reframe" aria-labelledby="p4"><div class="part-head"><span class="num">04</span><h2 id="p4">문제 재정의와 디자인 기회</h2></div>
+<div class="method"><span class="tag">근거 기반 문제 재정의</span>
+<h3>'지면을 어떻게 나눌까'보다 '도록과 전시장이 무엇을 공유하고, 무엇을 언제 확정하나'가 먼저다</h3>
+<div class="table-wrap"><table>
+<tr><th>렌즈</th><th>문제를 이렇게 읽는다</th><th>지지·상충 근거</th><th>달라지는 결정</th></tr>
+<tr><td><b>처음 의뢰</b></td><td>지면 구조(장 나누기)와 도판 크기 위계를 정하는 문제</td><td>지지: 지난 판마다 구성 축이 달랐음<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup>. 상충: 크기 위계 관련 관람객 근거 0건<sup><a href="#fn1">1</a></sup></td><td>장 구성 축과 크기 단계 수</td></tr>
+<tr><td><b>식별자 연결</b></td><td>도록과 전시장이 같은 작품 번호를 공유하지 않는 문제</td><td>지지: 방 확인 문의 5<sup><a href="#fn1">1</a></sup>, 2024 번호는 있으나 위치 없음<sup><a href="#fn3">3</a></sup>. 상충: 전시장→도록 방향 기록 0건</td><td>번호 체계를 전시팀과 함께 정하고 모든 도판·목록·색인에 같은 표기</td></tr>
+<tr><td><b>위치 정보의 유효기간</b></td><td>인쇄 시점에 고정되는 정보가 전시 중 바뀌는 배치와 어긋나는 문제</td><td>지지: 표기 불일치 10<sup><a href="#fn1">1</a></sup>, 2025 룸 번호가 그해 평면 기준<sup><a href="#fn4">4</a></sup>. 상충: '적힌' 매체 불명</td><td>방 정보를 본문에 흩을지 한곳에 모을지, 도록 밖으로 뺄지</td></tr>
+<tr><td><b>데이터 정확성</b></td><td>캡션이 아카이브 빈칸을 그대로 옮기는 문제</td><td>지지: 캡션 문의 10<sup><a href="#fn1">1</a></sup>, 누락 10/30점<sup><a href="#fn5">5</a></sup>. 상충: 문의 캡션의 매체 불명</td><td>교정 일정 앞에 메타데이터 전수 확인을 둘지</td></tr>
+</table></div>
+<p class="reads"><b>이 표가 말하는 것</b> 근거는 '식별자 연결'과 '위치 정보의 유효기간'을 지면 구조의 핵심으로 지지하고, 크기 위계는 기준 결정이 선행되어야 하는 별도 문제로 분리하라고 말합니다 <span class="badge b-int">[추론]</span>.</p>
+</div>
+<div class="reframe"><div class="box from"><small>처음 의뢰</small>관람객이 도판과 캡션을 다시 찾을 수 있도록 지면 구조와 도판 크기 위계를 정한다</div><span class="arrow">→</span><div class="box to"><small>재정의</small>도록과 전시장이 하나의 작품 식별자를 공유하고, 바뀔 수 있는 방 정보는 확정 시점과 실을 자리를 분리해 관리하며, 크기 위계는 기획 기준을 먼저 정한 뒤 배정한다</div></div>
+<ul class="hmw">
+<li>어떻게 하면 관람객이 도록의 도판 하나에서 그 작품이 있는 방까지 다른 도움 없이 이어 갈 수 있을까?<span>인사이트 1에서</span></li>
+<li>어떻게 하면 입고 뒤 배치가 바뀌어도 도록의 위치 정보가 틀린 정보가 되지 않을까?<span>인사이트 2에서</span></li>
+<li>어떻게 하면 같은 작가·같은 작품이 여러 곳에 실릴 때 관람객이 그 순서 기준을 지면에서 알 수 있을까?<span>인사이트 3에서</span></li>
+<li>어떻게 하면 교정 3회 안에서 68점의 캡션 항목이 아카이브와 실제 작품에 맞게 확정될까?<span>인사이트 4에서</span></li>
+<li>어떻게 하면 12명·68점의 도판 크기 차이가 기획 의도를 드러내면서도 찾기 규칙(번호·캡션 대응)을 흐트러뜨리지 않을까?<span>인사이트 5에서</span></li>
+</ul>
+</section>
+
+<section class="part" id="directions" aria-labelledby="p5"><div class="part-head"><span class="num">05</span><h2 id="p5">디자인 방향</h2></div>
+<div class="method"><span class="tag">디자인 원칙 생성</span>
+<h3>원칙은 문의 표본의 다섯 가지 막힘과 지난 도록의 지면 기록에서 나왔고, 근거가 무거운 순서로 놓았다</h3>
+<div class="table-wrap"><table>
+<tr><th>원칙</th><th>조건과 행동</th><th>근거</th><th>예외·충돌</th></tr>
+<tr><td>P1 하나의 식별자</td><td>모든 도판·캡션·작품 목록·색인에 전시장 벽 캡션과 같은 작품 번호를 같은 표기로 붙인다</td><td>방 확인 문의 5<sup><a href="#fn1">1</a></sup>, 2024·2025 도판 번호 선례<sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup>, 도판 번호 누락 3/30<sup><a href="#fn5">5</a></sup> <span class="badge b-int">[추론]</span></td><td>벽 캡션 번호 체계는 전시팀 결정. 전시장→도록 방향 근거 없음</td></tr>
+<tr><td>P2 위치 정보는 한곳에</td><td>방 정보는 본문 순서와 분리해 작품 목록·평면도처럼 한곳에 모으고, 배치 확정 뒤의 값만 싣는다</td><td>표기 불일치 10<sup><a href="#fn1">1</a></sup>, 2025 룸 번호가 그해 평면 기준<sup><a href="#fn4">4</a></sup>, 입고→개막 32일 <span class="badge b-int">[추론]</span></td><td>DIR-01(동선 순서 본문)과 충돌. 배치가 입고 전에 확정되면 완화</td></tr>
+<tr><td>P3 순서 기준을 지면에 밝힌다</td><td>본문의 정렬 기준(작가·주제·방)을 장 시작이나 목차에서 밝히고, 같은 작품을 두 번 실으면 대표 자리 하나를 정해 다른 자리에서 가리킨다</td><td>순서 기준 문의 5, 동선 문의 5<sup><a href="#fn1">1</a></sup>, 배치 수 초과 +18·+8<sup><a href="#fn2">2</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td><td>중복 게재가 기획 의도(작가 장과 주제 장)일 때는 가리킴만 남김</td></tr>
+<tr><td>P4 캡션은 도판 곁에</td><td>캡션은 해당 도판과 같은 쪽 가까운 자리에 두고, 모아 둘 때는 번호 대응 규칙을 모든 쪽에서 같게 한다</td><td>2025 캡션 블록의 대응 규칙이 번호뿐<sup><a href="#fn4">4</a></sup>, 2023 캡션 누락 2곳<sup><a href="#fn2">2</a></sup> <span class="badge b-int">[추론]</span></td><td>지면 기록 근거뿐이며 관람객 기록 없음(약한 원칙, 가설에 가까움)</td></tr>
+<tr><td>P5 데이터 먼저, 교정은 대조</td><td>캡션 항목은 아카이브 메타데이터에서 가져오고, 빈칸은 1회차 교정 전에 채워 교정은 실물 대조에 쓴다</td><td>캡션 문의 10<sup><a href="#fn1">1</a></sup>, 누락 10/30점<sup><a href="#fn5">5</a></sup> <span class="badge b-int">[추론]</span></td><td>소장처 확인은 외부(개인·작가 소장) 응답에 달려 일정 지연 가능</td></tr>
+<tr><td>P6 크기 위계와 찾기 규칙의 분리</td><td>도판 크기가 어떤 단계든 번호·캡션의 자리와 순서는 같은 규칙을 따른다. 단계 배정 기준은 사람이 정한다</td><td>크기 관련 근거 0건<sup><a href="#fn1">1</a></sup><sup><a href="#fn5">5</a></sup>, 세 판 모두 3단계<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td><td>가장 작은 단계에서 캡션 줄 수가 줄어든 선례(2025 2줄 이내)<sup><a href="#fn4">4</a></sup></td></tr>
+</table></div>
+</div>
+<div class="method"><span class="tag">도판 크기 위계 기준 선택지</span>
+<h3>크기 위계의 기준은 세 가지로 열려 있고, 어느 것도 지금 자료로 고를 수 없다</h3>
+<div class="table-wrap"><table>
+<tr><th>기준</th><th>필요한 입력</th><th>현재 상태</th><th>잃는 것</th></tr>
+<tr><td>대표작 강조</td><td>학예사의 대표작 지정</td><td>자료에 없음(브리프 미확인)</td><td>작가 간 지면 불균형</td></tr>
+<tr><td>작가 간 균형</td><td>작가별 작품 수</td><td>표본 30점에서 작가당 2~3점<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span>; 68점 전수 미확인</td><td>기획 강조점이 흐려짐</td></tr>
+<tr><td>원작 크기·비율 반영</td><td>원작 크기, 이미지 비율</td><td>메타데이터에 열 없음<sup><a href="#fn5">5</a></sup> <span class="badge b-rec">[측정/기록]</span></td><td>지면 사정과 충돌, 데이터 확보 필요</td></tr>
+</table></div>
+</div>
+<div class="directions">
+<div class="direction"><span class="dn">DIR-01 · <span class="status">반려</span></span><h3>동선 순서 도록</h3>
+<p class="concept">본문을 전시장 방 순서대로 구성해 도록 순서가 곧 관람 순서가 되게 한다. <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 1·3, HMW 1·3. "도록 순서대로 보려면 어느 방부터" 문의<sup><a href="#fn1">1</a></sup>에 가장 직접 답함 <span class="badge b-int">[추론]</span></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>P1 하나의 식별자</li><li>P3 순서 기준을 지면에 밝힌다</li><li>P4 캡션은 도판 곁에</li><li>P5 데이터 먼저</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>목차·장 구분(방 단위), 도판 번호, 작품 목록</dd>
+<dt>잃는 것</dt><dd>P2와 충돌: 입고 뒤 배치가 바뀌면 본문 전체 순서가 어긋남(표기 불일치 문의 10건 유형)<sup><a href="#fn1">1</a></sup>. 2027 배치 확정일이 입고 전이어야만 성립 <span class="badge b-int">[추론]</span></dd>
+<dt>검증할 것</dt><dd>전시 기간 문의 기록에서 '관람 동선'·'작품 위치' 범주 건수(같은 범주 체계, 같은 분모로 비교). 현재 기준: 표본 40건 중 15건<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span></dd></dl>
+<p class="trace">근거 추적 · 각주 1 → 내용 분석·과업 분석 C줄 → 인사이트 1·3 → P1·P3</p></div>
+<div class="direction"><span class="dn">DIR-02 · <span class="status on">채택</span></span><h3>기획 묶음 본문 + 위치 색인 집중</h3>
+<p class="concept">본문은 기획 묶음(작가별 또는 주제별)으로 두고, 모든 도판의 번호를 전시장과 공유하며, 방 정보는 작품 목록·평면도 한곳에 모은다. <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 1·2, HMW 1·2. 방 확인 문의<sup><a href="#fn1">1</a></sup>에는 번호→목록으로 답하고, 배치 변경 위험은 한곳 수정으로 줄임 <span class="badge b-int">[추론]</span>. 2024년판(같은 판형·면수)의 작가별 구성과 2025년판의 룸 번호·평면도를 합친 구성<sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>P1 하나의 식별자</li><li>P2 위치 정보는 한곳에</li><li>P3 순서 기준을 지면에 밝힌다</li><li>P5 데이터 먼저</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>도판 번호, 뒷부분 작품 목록(번호·방·쪽), 평면도, 작가 색인</dd>
+<dt>잃는 것</dt><dd>도록 순서로 관람하려는 관람객은 목록을 거쳐야 함(동선 문의 5건 유형)<sup><a href="#fn1">1</a></sup>. 목록이 뒷부분에 있으면 왕복 넘김이 생김 <span class="badge b-int">[추론]</span></dd>
+<dt>검증할 것</dt><dd>전시 기간 문의 중 '도판 위치'·'작품 위치' 범주 건수. 현재 기준: 표본 40건 중 20건<sup><a href="#fn1">1</a></sup> <span class="badge b-rec">[측정/기록]</span>. 관람객이 목록을 실제로 쓰는지는 새 관찰이 필요하며 레벨 1 밖</dd></dl>
+<p class="trace">근거 추적 · 각주 1·3·4 → 내용 분석·사례 연구·삼각검증 → 인사이트 1·2 → P1·P2</p></div>
+<div class="direction"><span class="dn">DIR-03 · <span class="status">반려</span></span><h3>도록은 번호만, 위치는 도록 밖에서</h3>
+<p class="concept">도록에는 전시장과 공유하는 번호만 싣고 방 정보는 싣지 않으며, 방·동선 안내는 전시장 쪽 매체가 맡는다. <span class="badge b-hyp">[추측]</span></p>
+<dl><dt>왜</dt><dd>인사이트 2, HMW 2. 인쇄 위치 불일치 위험(10건 유형)<sup><a href="#fn1">1</a></sup>을 도록에서 없앰 <span class="badge b-int">[추론]</span></dd>
+<dt>설계 원칙</dt><dd><ul class="principles"><li>P1 하나의 식별자</li><li>P5 데이터 먼저</li></ul></dd>
+<dt>바뀌는 접점</dt><dd>도판 번호, 벽 캡션 번호, 전시장 안내물(이번 의뢰 범위 밖)</dd>
+<dt>잃는 것</dt><dd>도록만으로는 방을 찾지 못함 — 방 확인 문의 5건 유형<sup><a href="#fn1">1</a></sup>에 도록이 답하지 못함. 결과물 범위가 도록 밖으로 넓어짐(사람의 결정 필요)</dd>
+<dt>검증할 것</dt><dd>'도판 위치' 범주 건수와 '작품 위치' 중 표기 불일치 건수의 변화(같은 범주 체계)</dd></dl>
+<p class="trace">근거 추적 · 각주 1 → 내용 분석 → 인사이트 2 → P1</p></div>
+</div>
+<p class="reads"><b>세 방향 공통</b> P1(하나의 식별자)과 P5(데이터 먼저)는 세 방향 모두에 들어가며, 근거는 이 둘을 방향과 무관한 전제로 지지합니다 <span class="badge b-int">[추론]</span>. 크기 위계는 세 방향 어디에서나 위 기준 선택지 가운데 하나를 사람이 고른 뒤 정합니다.</p>
+</section>
+
+<section class="part" id="next" aria-labelledby="p6"><div class="part-head"><span class="num">06</span><h2 id="p6">다음 단계</h2></div>
+<ul class="next">
+<li><b>결정</b>B안이 DIR-02에 해당하는지, 그리고 DIR-02의 '방 정보는 작품 목록·평면도 한곳에' 구성까지 채택하는지 — 의뢰인(채택 절 U-01·U-02)</li>
+<li><b>결정</b>도판 크기 3단에 작품을 배정하는 기준(대표작 강조 · 작가 간 균형 · 원작 크기 반영) — 의뢰인·담당 학예사(U-03)</li>
+<li><b>결정</b>작가별 12장의 순서 기준 — 담당 학예사(U-04)</li>
+<li><b>확인</b>2027 방 구성·작품 배치와 확정일이 입고(2027-02-10) 전인지 — 전시팀(U-05)</li>
+<li><b>확인</b>메타데이터 68점 전수(이미지 파일·소장처·도판 번호)와 원작 크기·이미지 비율 — 미술관 아카이브(U-06)</li>
+<li><b>확인</b>벽 캡션 번호를 도록 도판 번호와 같게 쓸 수 있는지 — 전시팀(U-07)</li>
+<li><b>확인</b>문의 1,140건 원본의 대상 도록과 실제 문의자 수, 지난 도록 PDF의 중복 게재 여부 — 문의 기록 담당·제공 PDF(U-09)</li>
+<li><b>이어서</b>이 보고서의 채택 절을 인계서로 레벨 2(visual-design-drafting)가 장 구성·3단 크기값·캡션 배치·작품 목록 시안을 만든다</li>
+</ul>
+</section>
+
+<section class="part" id="adoption" aria-labelledby="p7"><div class="part-head"><span class="num">07</span><h2 id="p7">채택</h2></div>
+<div class="adoption">
+<p class="basis">기준 브리프: brief-v2.md</p>
+<p>채택: 사용자 발화 2 "지면 구조는 B안(작가별 묶음 + 도판 크기 3단)으로 확정" <span class="badge b-user">사용자 확정</span>. 채택일 2026-11-29, 결정자 의뢰인. 보고서에 'B안'이라는 이름은 없어, 두 번째 후보이자 작가별 묶음을 담은 유일한 후보인 DIR-02로 대응했습니다 <span class="badge b-int">[추론]</span>(확인은 U-01).</p>
+<h3>채택 방향</h3><div class="table-wrap"><table><tr><th>ID</th><th>이름·요약</th><th>상태</th><th>사유·근거</th></tr>
+<tr><td>DIR-02</td><td>기획 묶음 본문 + 위치 정보 한곳에. 본문은 <b>작가별</b> 장(사용자 확정), 모든 도판에 전시장과 공유하는 번호, 도판 크기는 <b>3단</b>(사용자 확정). 방 정보는 작품 목록·평면도 한곳에 모음 — 이 구성 요소는 사용자가 말하지 않은 DIR-02의 원래 구성이며 확인이 필요함(U-02)</td><td><span class="status on">채택</span></td><td>사용자 발화 2 <span class="badge b-user">사용자 확정</span>. 방 확인 문의 5·표기 불일치 10/40건<sup><a href="#fn1">1</a></sup>, 같은 판형 2024 작가별 구성<sup><a href="#fn3">3</a></sup>, 2025 룸 번호·평면도<sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>DIR-01</td><td>동선 순서 도록</td><td><span class="status">반려</span></td><td>B안 선택으로 채택되지 않음 <span class="badge b-user">사용자 확정</span>. 근거상 잃는 것: 입고 뒤 배치 변경 시 본문 순서 전체 어긋남<sup><a href="#fn1">1</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>DIR-03</td><td>도록은 번호만, 위치는 도록 밖</td><td><span class="status">반려</span></td><td>B안 선택으로 채택되지 않음 <span class="badge b-user">사용자 확정</span>. 도록만으로는 방을 찾지 못함<sup><a href="#fn1">1</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+</table></div>
+<h3>필요 결과물</h3><div class="table-wrap"><table><tr><th>ID</th><th>품목</th><th>매체</th><th>목적</th><th>우선순위</th><th>근거 ID</th></tr>
+<tr><td>DEL-01</td><td>작가별 본문 지면(12명 장, 68점 도판·캡션)</td><td>도록 인쇄 · A4 96면 본문</td><td>작가 묶음 안에서 도판과 캡션을 한 번에 찾게 함</td><td>1</td><td>DIR-02, EV-02, EV-04</td></tr>
+<tr><td>DEL-02</td><td>도판 번호 표기 체계(도판·캡션·목록·색인 공용)</td><td>도록 인쇄 전 지면 공통 요소, 벽 캡션과 공유</td><td>도록과 전시장이 같은 식별자를 쓰게 함(P1)</td><td>1</td><td>DIR-02, EV-04, EV-05</td></tr>
+<tr><td>DEL-03</td><td>캡션 체계(항목 순서·도판 곁 배치 규칙)</td><td>도록 인쇄 · 본문 캡션</td><td>캡션을 실물과 대조하게 함(P4·P5)</td><td>1</td><td>DIR-02, EV-03, EV-04, EV-05</td></tr>
+<tr><td>DEL-04</td><td>도판 크기 3단 배정표(68점 × 단계)</td><td>도록 조판 입력 문서</td><td>3단 위계를 작품마다 정함(P6). 배정 기준(U-03) 확정 뒤</td><td>2</td><td>DIR-02, EV-05</td></tr>
+<tr><td>DEL-05</td><td>작품 목록(번호·작가·제목·방·쪽)</td><td>도록 인쇄 · 뒷부분</td><td>방 정보를 한곳에 모아 도판에서 방까지 잇게 함(P2). U-02 확인 필요</td><td>1</td><td>DIR-02, EV-03, EV-04</td></tr>
+<tr><td>DEL-06</td><td>전시장 평면도(방 번호, 목록 번호와 대응)</td><td>도록 인쇄 · 뒷부분 또는 표지 안쪽</td><td>목록의 방 번호를 실제 공간에 대응(P2). U-02·U-05 확인 필요</td><td>2</td><td>DIR-02, EV-03, EV-04</td></tr>
+<tr><td>DEL-07</td><td>작가 색인(가나다, 장 시작 쪽)</td><td>도록 인쇄 · 뒷부분</td><td>작가 이름에서 장을 바로 찾게 함</td><td>2</td><td>DIR-02, EV-02, EV-03</td></tr>
+<tr><td>DEL-08</td><td>전시장 방·동선 안내물</td><td>전시장 게시·리플릿</td><td>제외: DIR-03 반려, 의뢰 범위 밖</td><td>제외</td><td>DIR-03</td></tr>
+</table></div>
+<h3>근거 ID</h3><div class="table-wrap"><table><tr><th>ID</th><th>원문 위치</th><th>뒷받침하는 것</th></tr>
+<tr><td>EV-01</td><td>materials/past_catalog_2023.md '도판 크기 단계'·'확인 한계'</td><td>배치 수 초과(+18)·캡션 누락 2곳 → P3·P4</td></tr>
+<tr><td>EV-02</td><td>materials/past_catalog_2024.md 전체(작가별 5장, P-01~P-61, 작가 색인)</td><td>같은 판형·면수의 작가별 구성 선례 → DEL-01·DEL-07</td></tr>
+<tr><td>EV-03</td><td>materials/past_catalog_2025.md '캡션'·'색인·찾기'·'확인 한계'</td><td>룸 번호·평면도 선례와 그해 평면 기준 한계 → DEL-05·DEL-06, P2·P4</td></tr>
+<tr><td>EV-04</td><td>materials/inquiries_sample.csv 40행</td><td>방 확인 5, 표기 불일치 10, 순서 기준 5, 동선 5, 캡션 10 → 문제 정의, P1~P5</td></tr>
+<tr><td>EV-05</td><td>materials/archive_metadata_sample.csv 30행</td><td>누락 10/30점, 크기·비율 열 없음 → DEL-02~04, P5·P6</td></tr>
+<tr><td>EV-06</td><td>materials/README.md '자료별 한계'</td><td>자료 범위(표본, 평가 없음)</td></tr>
+</table></div>
+<h3>제작 제약</h3><div class="table-wrap"><table><tr><th>ID</th><th>값</th><th>출처</th></tr>
+<tr><td>C-01</td><td>판형 A4(210×297mm), 96면, 한글 중심</td><td>사용자 발화 1 <span class="badge b-user">사용자 확정</span></td></tr>
+<tr><td>C-02</td><td>오프셋 4도, 무광 코팅, 무선철</td><td>사용자 발화 1 <span class="badge b-user">사용자 확정</span></td></tr>
+<tr><td>C-03</td><td>사진 68점, 작가 12명, 도판 파일은 미술관 아카이브 제공. 표본 30점 중 파일 없음 5점(W-101·108·115·122·129)<sup><a href="#fn5">5</a></sup></td><td>사용자 발화 1 <span class="badge b-user">사용자 확정</span>, EV-05 <span class="badge b-rec">[측정/기록]</span></td></tr>
+<tr><td>C-04</td><td>인쇄 입고 2027-02-10, 교정 3회, 전시 2027-03-14~05-30(입고→개막 32일)</td><td>사용자 발화 1 <span class="badge b-user">사용자 확정</span></td></tr>
+<tr><td>C-05</td><td>본문은 작가별 묶음, 도판 크기는 3단</td><td>사용자 발화 2 <span class="badge b-user">사용자 확정</span></td></tr>
+<tr><td>C-06</td><td>원칙 P1: 모든 도판·캡션·작품 목록·색인에 벽 캡션과 같은 작품 번호를 같은 표기로 붙인다</td><td>EV-04 방 확인 문의 5<sup><a href="#fn1">1</a></sup>, EV-02·EV-03 번호 선례 <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>C-07</td><td>원칙 P2: 방 정보는 본문에 흩지 않고 작품 목록·평면도 한곳에 두며, 배치 확정 뒤의 값만 싣는다</td><td>EV-04 표기 불일치 10<sup><a href="#fn1">1</a></sup>, EV-03 그해 평면 기준<sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>C-08</td><td>원칙 P3: 작가 장의 순서 기준을 목차·장 시작에서 밝히고, 같은 작품을 두 번 실으면 대표 자리 하나를 정해 다른 자리에서 가리킨다</td><td>EV-04 순서 기준 5<sup><a href="#fn1">1</a></sup>, EV-01·EV-03 배치 수 초과<sup><a href="#fn2">2</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>C-09</td><td>원칙 P4(약함): 캡션은 해당 도판과 같은 쪽 가까운 자리에 두고, 모아 둘 때는 번호 대응 규칙을 모든 쪽에서 같게 한다</td><td>EV-03·EV-01 지면 기록뿐, 관람객 기록 없음<sup><a href="#fn4">4</a></sup><sup><a href="#fn2">2</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>C-10</td><td>원칙 P5: 캡션 항목은 아카이브 메타데이터에서 가져오고 빈칸은 1회차 교정 전에 채운다</td><td>EV-04 캡션 문의 10<sup><a href="#fn1">1</a></sup>, EV-05 누락 10/30점<sup><a href="#fn5">5</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+<tr><td>C-11</td><td>원칙 P6: 3단 중 어느 단계든 번호·캡션의 자리와 순서는 같은 규칙을 따른다</td><td>EV-04 크기 문의 0건<sup><a href="#fn1">1</a></sup>, EV-01~03 세 판 모두 3단계<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup><sup><a href="#fn4">4</a></sup> <span class="badge b-int">[추론]</span></td></tr>
+</table></div>
+<h3>남은 쟁점</h3><div class="table-wrap"><table><tr><th>ID</th><th>쟁점</th><th>결정 주체</th><th>다음 단계 영향</th></tr>
+<tr><td>U-01</td><td>'B안'이 DIR-02인지 확인(대응은 추론)</td><td>의뢰인</td><td>다르면 채택 방향과 DEL 전체를 다시 씀</td></tr>
+<tr><td>U-02</td><td>DIR-02의 '방 정보는 작품 목록·평면도 한곳에' 구성을 채택에 포함하는지(사용자 발화에 없음)</td><td>의뢰인</td><td>DEL-05의 방 열·DEL-06 평면도 포함 여부</td></tr>
+<tr><td>U-03</td><td>3단에 작품을 배정하는 기준(대표작 강조·작가 간 균형·원작 크기 반영)</td><td>의뢰인·담당 학예사</td><td>DEL-04를 만들 수 없음. 레벨 2의 장별 지면 분량</td></tr>
+<tr><td>U-04</td><td>작가별 12장의 순서 기준</td><td>담당 학예사</td><td>목차·장 순서와 C-08 표기 내용</td></tr>
+<tr><td>U-05</td><td>2027 방 배치와 확정일이 입고 전인지</td><td>전시팀</td><td>입고 후 확정이면 DEL-05·06의 방 정보를 도록에 실을지 재결정</td></tr>
+<tr><td>U-06</td><td>메타데이터 나머지 38점 상태, 원작 크기·이미지 비율</td><td>미술관 아카이브</td><td>DEL-03 캡션 확정, DEL-04 배정, 도판 없는 작품 처리</td></tr>
+<tr><td>U-07</td><td>벽 캡션 번호를 도록 번호와 같게 쓸 수 있는지</td><td>전시팀</td><td>DEL-02가 전시장과 공유되지 않으면 P1이 도록 안에서만 성립</td></tr>
+<tr><td>U-08</td><td>영문 병기 여부와 후원·크레딧·촬영자 등 필수 표기</td><td>의뢰인</td><td>DEL-03 캡션 항목과 줄 수</td></tr>
+<tr><td>U-09</td><td>문의 원본의 대상 도록·실제 문의자 수, 2025 룸 번호 실은 뒤에도 방 문의가 있는 상충, 지난 도록 배치 수 초과의 원인</td><td>문의 기록 담당·제공 PDF</td><td>원칙 근거의 무게(시안 방향 자체는 바꾸지 않을 가능성이 큼 <span class="badge b-int">[추론]</span>)</td></tr>
+</table></div>
+</div>
+</section>
+
+<section class="appendix" id="appendix" aria-labelledby="ap"><h2 id="ap">APPENDIX</h2>
+<details><summary>각주 · 원문 위치</summary><div><ol class="fn">
+<li id="fn1">관람객 문의 기록 무작위 표본 40건(전수 1,140건, 2026-01~10), materials/inquiries_sample.csv, 40행 전부(category·body_excerpt·location·channel 열). 대상 도록 열 없음, 같은 문구 8종 × 5건. EV-04 · 등급 B</li>
+<li id="fn2">지난 도록 2023 《도시의 표면》 지면 요약, materials/past_catalog_2023.md, '지면 구성'·'도판 크기 단계'·'캡션'·'색인·찾기'·'확인 한계'. PDF 기준 기록. EV-01 · 등급 B</li>
+<li id="fn3">지난 도록 2024 《겨울 정원》 지면 요약, materials/past_catalog_2024.md, 같은 절. EV-02 · 등급 B</li>
+<li id="fn4">지난 도록 2025 《푸른 시간》 지면 요약, materials/past_catalog_2025.md, 같은 절(룸 번호·평면도·캡션 블록 한계). EV-03 · 등급 B</li>
+<li id="fn5">전시 아카이브 메타데이터 표본 30점(전수 68점), materials/archive_metadata_sample.csv, 30행 전부(image_file_status·missing_fields 열과 열 구성). EV-05 · 등급 B</li>
+<li id="fn6">제공 자료 범위 설명, materials/README.md '자료별 한계'. EV-06 · 등급 B</li>
+<li id="fn7">McIlwraith, A. (2018). Two-dimensional vs three-dimensional guide maps: which work best for museum visitors? Visible Language 52(3). https://journals.uc.edu/index.php/vl/article/view/4642 — 소개 페이지 초록만 확인, 참가자 수·수치 미확인. 매체가 안내 지도라 도록 관람객에 대해 C. EV-07 · 등급 C</li>
+<li id="fn8">Rhee, B.-A., Seo, Y.-E., Ro, Y.-U., Kim, G.-H. (2024). A Study on Visitor Engagement of the Audio Guide and Curating-bot at Museum of Modern and Contemporary Art. Journal of the Korea Society of Computer and Information 29(10), 185-195. https://koreascience.or.kr/article/JAKO202431953048382.pdf — 앱 이용자 700명 중 작품 검색 이용 61.7%(설문). 매체가 앱이라 C. EV-08 · 등급 C</li>
+</ol></div></details>
+<details><summary>방법별 상세 표</summary><div>
+<h3>문의 표본 코드 배정(T1)</h3>
+<ul><li>도판 위치 10: Q-20260001·09·17·25·33(방 연결), Q-20260006·14·22·30·38(순서 기준)</li>
+<li>작품 위치 10: Q-20260003·11·19·27·35(표기≠실제), Q-20260008·16·24·32·40(평면도 불일치)</li>
+<li>관람 동선 5: Q-20260004·12·20·28·36</li>
+<li>캡션 내용 10: Q-20260002·10·18·26·34(재질), Q-20260007·15·23·31·39(영문 오타)</li>
+<li>운영 시간 5(찾기 무관): Q-20260005·13·21·29·37. 미분류 0건</li></ul>
+<h3>도판 배치 수 계산(T3)</h3>
+<ul><li>2023: 8 + 22 + 40 = 70, 작품 52 → +18 (EV-01)</li><li>2024: 12 + 18 + 30 = 60, 작품 61(2점 도판 없음) → −1 (EV-02)</li><li>2025: 6 + 24 + 52 = 82, 작품 74 → +8 (EV-03)</li></ul>
+</div></details>
+<details><summary>완료 기준 대조</summary><div><div class="table-wrap"><table><tr><th>과제</th><th>완료 기준</th><th>충족</th><th>빠진 것·상충·공백</th></tr>
+<tr><td>T1 내용 분석</td><td>40건 전부 코드, 건수·대표 원문·미분류</td><td>충족</td><td>반복 문구의 실제 문의자 수 불명</td></tr>
+<tr><td>T2 과업 분석</td><td>두 방향 + 순서 맞추기, 칸마다 근거 또는 '근거 없음'</td><td>충족</td><td>B 방향 전 단계 근거 없음</td></tr>
+<tr><td>T3 사례 연구</td><td>같은 비교 단위 표, 계산식, 전이 주의</td><td>충족</td><td>배치 수 초과의 원인 미확인(PDF 필요)</td></tr>
+<tr><td>T4 콘텐츠 감사</td><td>필드별 누락·작품 ID, 없는 열</td><td>부분</td><td>38점 미확인</td></tr>
+<tr><td>T5 삼각검증</td><td>주장별 수렴·불일치·비교 불가 사유</td><td>충족</td><td>2025 룸 번호 vs 2026 방 문의 상충 미해결</td></tr>
+<tr><td>T6 공개 1차 연구</td><td>검색어·결과·등급, 시도 한도</td><td>부분</td><td>대상 조건 맞는 A 근거 없음</td></tr>
+<tr><td>T7 원칙·방향</td><td>원칙별 조건·근거·예외, DIR별 잃는 것·지표</td><td>충족</td><td>P4는 지면 기록 근거뿐</td></tr>
+<tr><td>T8 크기 위계 기준</td><td>기준 확정</td><td>부분</td><td>단계 수(3단)는 사용자 확정, 배정 기준 미정(U-03)</td></tr>
+</table></div></div></details>
+<details><summary>검증과 남은 한계</summary><div><ul>
+<li>A 등급(도록을 든 관람객 직접 관찰) 근거 없음. 공개 검색 2회(영문·국문), 열람 2건 모두 매체 불일치로 C. 학술 DB 직접 검색은 하지 않음.</li>
+<li>모든 B 근거가 한 미술관의 제공 자료이며 표본(문의 40/1,140, 메타데이터 30/68)입니다. 표본 비율을 전수로 확대하지 않았습니다.</li>
+<li>문의 표본은 같은 문구 8종이 정확히 5건씩, 채널별 10건씩 균등합니다. 무작위 표본에서 드문 분포라 원본 확인 전까지 '문구 8종'을 독립 관찰 수의 하한으로 봅니다.</li>
+<li>문의에 대상 전시·도록 열이 없어 지난 도록 3종의 구조와 문의를 인과로 잇지 않았습니다.</li>
+<li>크기 위계 문의 0건에서 '크기는 문제가 아니다'를 끌어내지 않았습니다(범주 체계에 없음, 배제할 수 없음).</li>
+<li>자기 점검: 문제 정의·인사이트마다 B 근거 있음 · 맞비교는 같은 40건 안에서만 · 과업 그림 채운 칸은 문의 기록만 · 재인용 수치 없음 · 원인 배제 결론 없음 · 상충(2025 룸 번호 vs 방 문의)은 남은 쟁점 · 관람객 관찰 지표는 레벨 1 밖으로 표시.</li>
+</ul></div></details>
+<details><summary>적용한 방법</summary><div><ul>
+<li>내용 분석 → 문의 본문이 텍스트 기록 → 코드별 건수표 → 총괄 순차 수행 → 완료</li>
+<li>과업 분석 → 의뢰 목적이 다시 찾기 흐름 → 단계별 막힘 그림(가정한 구조) → 총괄 순차 수행 → 완료</li>
+<li>사례 연구 → 같은 미술관의 같은 질문 사례 3건 → 비교표 → 총괄 순차 수행 → 완료</li>
+<li>콘텐츠 목록·감사 → 캡션·위계 입력이 메타데이터 → 필드별 누락표 → 총괄 순차 수행 → 부분 완료</li>
+<li>삼각검증 → 출처 세 종의 수렴 확인 → 주장별 판정표 → 총괄 순차 수행 → 완료</li>
+<li>문헌·기존자료 조사 → A 근거 탐색 → 검색 기록·C 근거 2건 → 웹 검색 2회 → 부분 완료</li>
+<li>디자인 원칙 생성 · 어떻게 하면 질문 → 인사이트를 행동 규칙과 질문으로 → 원칙 6, HMW 5, DIR 3 → 총괄 순차 수행 → 완료</li>
+</ul></div></details>
+<details><summary>과제 상태</summary><div><p>T1 완료 · T2 완료 · T3 완료 · T4 부분 완료(30/68점) · T5 완료 · T6 부분 완료(A 근거 없음) · T7 완료 · T8 부분 완료(3단 사용자 확정, 배정 기준은 대기 — U-03). 채택: DIR-02(사용자 발화 2의 B안, 대응은 추론). 실행 방식: 하위 에이전트 없이 총괄이 같은 입출력 계약으로 순차 수행.</p></div></details>
+</section>
+
+</main></body></html>
