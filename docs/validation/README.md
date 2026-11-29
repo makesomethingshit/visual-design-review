@@ -16,7 +16,7 @@
 
 | 기록 | 범위 |
 | --- | --- |
-| [level1-eval-2026-11-27.md](level1-eval-2026-11-27.md) | E1~E4 실행 평가 r1~r6 (Claude 실행·판정, 대상 모델 아님, r4~r6은 네트워크 허용) |
+| [level1-eval-2026-11-27.md](level1-eval-2026-11-27.md) | E1~E4 실행 평가 r1~r7 (Claude 실행·판정, 대상 모델 아님, r4~r7은 네트워크 허용) |
 | [brief-practice-research-2026-11-29.md](brief-practice-research-2026-11-29.md) | 실제 디자인 브리프·PRD·발주 문서 조사와 브리프 미확인 목록 형식 결정 (기획 1.5.0) |
 | [level1-html-report-2026-11-27.md](level1-html-report-2026-11-27.md) | HTML 검토 보고서와 분석 기준 확인 실행 2회, 샘플과 블라인드 비교 (분식 키오스크) |
 
