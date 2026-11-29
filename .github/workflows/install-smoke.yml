@@ -5,15 +5,31 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-latest
+    env:
+      # PDF preflight tests fail instead of skipping when Poppler is missing.
+      VDR_REQUIRE_POPPLER: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Prepare font rendering tests
-        if: ${{ hashFiles('tests/test_font_pairing_render.py') != '' }}
+      - name: Prepare font rendering and PDF tests
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pil fonts-nanum fonts-dejavu-core
+          sudo apt-get install -y python3-pil fonts-nanum fonts-dejavu-core poppler-utils
+      - name: Require Poppler tools
+        run: |
+          for tool in pdfinfo pdffonts pdftoppm; do
+            command -v "$tool" || { echo "missing: $tool" >&2; exit 1; }
+          done
       - run: bash tests/smoke-install-linux.sh
-      - run: bash tests/check-knowledge-architecture.sh
+      - name: Contract checks
+        run: |
+          python3 tests/check-drafting-contract.py
+          python3 tests/check-knowledge-contract.py
+      - name: Root unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Level 1 planning unit tests
+        run: python3 -m unittest discover -s visual-design-planning/tests -p 'test_*.py' -v
+      - name: Architecture boundaries (runs the suites above again with its own checks)
+        run: bash tests/check-knowledge-architecture.sh
       - name: Check plugin distribution
         if: ${{ hashFiles('scripts/sync-codex-plugin.py') != '' }}
         run: python3 scripts/sync-codex-plugin.py --check
@@ -22,6 +38,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: /bin/bash tests/smoke-install-macos.sh
+      - name: Contract checks
+        run: |
+          python3 tests/check-drafting-contract.py
+          python3 tests/check-knowledge-contract.py
+      - name: Level 1 planning unit tests
+        run: python3 -m unittest discover -s visual-design-planning/tests -p 'test_*.py' -v
+      - name: Check plugin distribution
+        run: python3 scripts/sync-codex-plugin.py --check
   windows-tests:
     runs-on: windows-latest
     strategy:
