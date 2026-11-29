@@ -29,10 +29,11 @@ lifecycle() {
   [[ -z "$(find "$target" \( -name tests -o -name evaluation \) -print -quit)" ]] ||
     fail "test or evaluation data installed: $name"
   if [[ -d "$root/plugins/visual-design/skills/$name" ]]; then
-    # Listed with the same tools a minimal macOS PATH provides (no diff).
-    (cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) > "$sandbox/installed.list"
-    (cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort) > "$sandbox/mirror.list"
-    cmp -s "$sandbox/installed.list" "$sandbox/mirror.list" ||
+    # Compared as strings: the same script also runs with a minimal macOS PATH
+    # that has neither diff nor cmp.
+    installed_list="$(cd "$target" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort)"
+    mirror_list="$(cd "$root/plugins/visual-design/skills/$name" && find . -type f -print | sed 's|^./||' | LC_ALL=C sort)"
+    [[ "$installed_list" == "$mirror_list" ]] ||
       fail "installed package differs from the plugin mirror: $name"
   fi
   [[ ! -e "$backups_dir" ]] || fail 'fresh install created backup'
