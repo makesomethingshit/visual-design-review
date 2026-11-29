@@ -123,6 +123,13 @@ class CheckBriefTest(unittest.TestCase):
         with_old = brief() + "<!--" + open_table(BUDGET_OPEN) + "-->\n"
         self.assertEqual(self.problems(with_old), [])
 
+    def test_fenced_examples_are_ignored(self) -> None:
+        for fence in ("```", "~~~~"):
+            example = brief() + f"\n{fence}markdown" + open_table(BUDGET_OPEN) + f"{fence}\n"
+            self.assertEqual(self.problems(example), [], fence)
+        hidden = brief(NO_JUDGE, open_list=[], open_row="없음") + "\n```" + open_table(JUDGE_OPEN) + "```\n"
+        self.assertTrue(any("없거나 비어" in p for p in self.problems(hidden)))
+
     def test_last_row_count_matches_the_list(self) -> None:
         self.assertTrue(any("맞지 않음" in p for p in self.problems(brief(open_row="2건"))))
         self.assertTrue(any("맞지 않음" in p for p in self.problems(brief(open_row="아래 참고"))))

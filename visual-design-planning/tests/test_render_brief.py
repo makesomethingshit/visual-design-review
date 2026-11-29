@@ -62,6 +62,13 @@ class RenderBriefTest(unittest.TestCase):
         self.assertIn('id="changes"', page)
         self.assertIn("200만 원(발화 2)", page)
 
+    def test_hidden_sections_are_not_shown(self) -> None:
+        page = self.page(brief() + "<!--\n## 변경\n\n- 예산: 이전 초안의 잘못된 500만 원\n-->\n")
+        self.assertNotIn("500만 원", page)
+        self.assertNotIn('id="changes"', page)
+        fenced = self.page(brief() + "\n```\n## 변경\n\n- 예시 변경\n```\n")
+        self.assertNotIn("예시 변경", fenced)
+
     def test_cli_writes_next_to_source(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp, "brief-v1.md")

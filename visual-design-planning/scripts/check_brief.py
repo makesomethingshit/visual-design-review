@@ -41,6 +41,23 @@ def cells(line: str) -> list[str]:
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line)]
 
 
+def visible_markdown(text: str) -> str:
+    """The brief as a reader sees it: no HTML comments, no fenced code blocks.
+
+    Examples inside comments or code fences are not part of the brief.
+    """
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    kept, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker and (fence is None or marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence)):
+            fence = None if fence else marker.group(1)
+            continue
+        if fence is None:
+            kept.append(line)
+    return "\n".join(kept)
+
+
 def tables(text: str) -> list[tuple[str, list[str], list[list[str]]]]:
     """Every Markdown table with the last `##` heading above it."""
     found, heading, lines = [], "", []
@@ -68,8 +85,7 @@ def statuses_in(content: str) -> list[str]:
 
 def check(text: str) -> dict:
     problems: list[str] = []
-    # Commented-out markup is not part of the brief the reader sees.
-    found = tables(re.sub(r"<!--.*?-->", "", text, flags=re.S))
+    found = tables(visible_markdown(text))
     header, rows = (found[0][1], found[0][2]) if found else ([], [])
     if tuple(header) != COLUMNS:
         problems.append(f"표의 열이 계약과 다름: 기대 {list(COLUMNS)}, 실제 {header}")

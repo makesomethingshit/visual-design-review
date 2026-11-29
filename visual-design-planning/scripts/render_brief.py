@@ -100,6 +100,8 @@ def cell(content: str) -> str:
 
 
 def parse(text: str) -> dict:
+    # Read only what the checker reads: no comments, no fenced examples.
+    text = check_brief.visible_markdown(text)
     lines = text.splitlines()
     title = next((l[2:].strip() for l in lines if l.startswith("# ")), "디자인 브리프")
     meta = []
@@ -109,7 +111,7 @@ def parse(text: str) -> dict:
         found = re.match(r"^-\s*([^:：]+)[:：]\s*(.+)$", line)
         if found:
             meta.append((found.group(1).strip(), found.group(2).strip()))
-    found = check_brief.tables(re.sub(r"<!--.*?-->", "", text, flags=re.S))
+    found = check_brief.tables(text)
     rows = found[0][2] if found else []
     open_list = next((t[2] for t in found[1:] if t[0] == check_brief.OPEN_HEADING), [])
     log = []
