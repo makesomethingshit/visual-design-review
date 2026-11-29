@@ -114,6 +114,13 @@ class CheckBriefTest(unittest.TestCase):
         joined = {"예산": ("사용자 확정: 200만 원 / 인쇄비 포함 [추론]", "[추론]")}
         self.assertTrue(any("값 조각이 상태 접두어로 시작하지 않음" in p
                             for p in self.problems(brief(joined))))
+        # An untagged guess cannot ride behind a confirmed value.
+        riding = {"예산": ("사용자 확정: 200만 원 / 아마 인쇄비는 별도", "사용자 확정")}
+        self.assertTrue(any("값 조각이 상태 접두어로 시작하지 않음" in p
+                            for p in self.problems(brief(riding))))
+        # An unspaced slash is part of the value.
+        slash = {"제약": ("사용자 확정: A3/A4 겸용, 12/12 행사", "사용자 확정")}
+        self.assertEqual(self.problems(brief(slash)), [])
 
     def test_unconfirmed_words_in_a_value_are_rejected(self) -> None:
         for phrase in ("확인 필요", "확인 예정", "확인 중", "미정", "추후", "TBD"):

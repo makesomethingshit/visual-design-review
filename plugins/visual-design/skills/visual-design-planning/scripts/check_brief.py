@@ -41,7 +41,6 @@ NO_VALUE = ("", "—", "-")
 # Every value carries the status it was written under. Values from different
 # sources are joined with `/`, each part starting with its own prefix.
 VALUE_PREFIX = re.compile(r"^(?:사용자 확정:|\[측정/기록\]:?|\[추론\]:?|\[추측\]:?)[ \t]*\S")
-SEGMENT_TAG = re.compile(r"\[(?:측정/기록|추론|추측)\]|사용자 확정:")
 # Words that mark a value as still unknown; those belong in the open list only.
 UNCONFIRMED = ("확인 필요", "확인 예정", "확인 중", "확인해야", "미정", "미확정",
                "추후", "TBD", "모름", "알 수 없")
@@ -153,10 +152,14 @@ def check(text: str) -> dict:
         # checked against the status column, the weakness order or the evidence.
         if not VALUE_PREFIX.match(content.strip()):
             problems.append(f"{name}: 내용 칸이 상태 접두어로 시작하지 않음(`사용자 확정:`·`[측정/기록]`·`[추론]`·`[추측]`): {content.strip()[:24]}")
-        for segment in re.split(r"(?<!\\)/", content.strip())[1:]:
+        # Values from different sources are joined with a spaced ` / `; every
+        # piece names its own status, so an unlabelled guess cannot ride along
+        # behind a confirmed value. An unspaced slash (A3/A4, 12/12) is part of
+        # a value.
+        for segment in re.split(r"\s+/\s+", content.strip())[1:]:
             segment = segment.strip()
-            if SEGMENT_TAG.search(segment) and not VALUE_PREFIX.match(segment):
-                problems.append(f"{name}: `/`로 나눈 값 조각이 상태 접두어로 시작하지 않음: {segment[:24]}")
+            if not VALUE_PREFIX.match(segment):
+                problems.append(f"{name}: ` / `로 나눈 값 조각이 상태 접두어로 시작하지 않음: {segment[:24]}")
         present = [st for st in statuses_in(content) if st != "미확인"]
         if status == "미확인":
             pass

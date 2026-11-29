@@ -19,7 +19,7 @@ case "$(uname -s)" in
   Linux|Darwin) ;;
   *) echo 'Unsupported OS. Use install-windows.ps1 on native Windows; otherwise Linux/WSL/macOS is required.' >&2; exit 2 ;;
 esac
-for tool in awk find cp mv mkdir mktemp; do
+for tool in awk find cp mv mkdir mktemp sed sort; do
   command -v "$tool" >/dev/null 2>&1 || { echo "Required tool is missing: $tool" >&2; exit 2; }
 done
 SKILLS=(visual-design-planning visual-design-drafting visual-design-review)
