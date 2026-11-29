@@ -178,6 +178,8 @@ function Invoke-Skill([string]$Name) {
                 Get-ChildItem -LiteralPath $stage -Recurse -Force -Directory |
                     Where-Object { $_.Name -eq '__pycache__' } |
                     Remove-Item -Recurse -Force
+                Get-ChildItem -LiteralPath $stage -Recurse -Force -File -Filter '*.pyc' |
+                    Remove-Item -Force
                 if (-not (Test-SameTree $Name $source $stage)) { throw 'Staging verification failed.' }
                 if (Test-Path -LiteralPath $target) {
                     $backup = New-BackupName $backupsRoot

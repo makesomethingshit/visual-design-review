@@ -42,8 +42,12 @@ NO_VALUE = ("", "—", "-")
 # sources are joined with `/`, each part starting with its own prefix.
 VALUE_PREFIX = re.compile(r"^(?:사용자 확정:|\[측정/기록\]:?|\[추론\]:?|\[추측\]:?)[ \t]*\S")
 # Words that mark a value as still unknown; those belong in the open list only.
-UNCONFIRMED = ("확인 필요", "확인 예정", "확인 중", "확인해야", "미정", "미확정",
-               "추후", "TBD", "모름", "알 수 없")
+# Phrases are matched as phrases; single words only as whole words, so a
+# confirmed name (김미정) or constraint (추후 수정 없음) is not taken as unknown.
+UNCONFIRMED = re.compile(
+    r"확인\s*(?:필요|예정|해야)|추후\s*(?:확인|결정|안내|협의)|\bTBD\b|알\s*수\s*없"
+    r"|(?<![가-힣])(?:미정|미확정|모름|확인\s*중)(?:이다|입니다|임|이며)?(?![가-힣])",
+    re.IGNORECASE)
 # Spellings that are not the status names. A value must use the exact names.
 VARIANTS = ("[기록]", "[측정]", "[해석]", "[가설]", "[사용자 확정]", "(기록)",
             "(해석)", "(가설)", "(추론)", "(추측)", "(측정/기록)")
@@ -142,9 +146,8 @@ def check(text: str) -> dict:
             problems.append(f"{name}: 적힌 값이 있는데 상태 칸이 미확인임: 미확인 부분은 미확인 목록에만 두고 이 행의 상태는 적힌 값의 가장 약한 상태를 따른다")
         if "미확인" in content:
             problems.append(f"{name}: 내용 칸에 미확인을 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
-        for phrase in UNCONFIRMED:
-            if phrase in content:
-                problems.append(f"{name}: 내용 칸에 미확정 표현 `{phrase}`를 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
+        for phrase in sorted({m.group(0) for m in UNCONFIRMED.finditer(content)}):
+            problems.append(f"{name}: 내용 칸에 미확정 표현 `{phrase}`를 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
         for variant in VARIANTS:
             if variant in content:
                 problems.append(f"{name}: 상태 이름의 변형 표기 `{variant}`: 정해진 이름 {list(STATUSES)}만 쓴다")

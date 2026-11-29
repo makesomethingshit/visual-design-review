@@ -151,6 +151,23 @@ if CODEX_HOME="$sandbox/bad-planning-home" bash "$sandbox/planning-repo/scripts/
   fail 'mismatched planning frontmatter name accepted'
 fi
 
+# Bytecode next to a script or in a cache is not part of the package and
+# must not break staging verification (codex review on PR #44).
+bytecode_repo="$sandbox/bytecode-repo"
+mkdir -p "$bytecode_repo/scripts"
+cp "$root/scripts/install-linux.sh" "$bytecode_repo/scripts/"
+for name in "${SKILLS[@]}"; do
+  cp -a "$root/$name" "$bytecode_repo/"
+done
+printf 'bytecode' > "$bytecode_repo/visual-design-review/scripts/local.pyc"
+mkdir -p "$bytecode_repo/visual-design-review/scripts/__pycache__"
+printf 'bytecode' > "$bytecode_repo/visual-design-review/scripts/__pycache__/x.cpython-312.pyc"
+CODEX_HOME="$sandbox/bytecode-home" bash "$bytecode_repo/scripts/install-linux.sh" install >/dev/null ||
+  fail 'stray bytecode broke install'
+CODEX_HOME="$sandbox/bytecode-home" bash "$bytecode_repo/scripts/install-linux.sh" check >/dev/null ||
+  fail 'stray bytecode broke check'
+[[ -z "$(find "$sandbox/bytecode-home/skills" -name '*.pyc' -print -quit)" ]] || fail 'bytecode installed'
+
 # F-02: remove must not depend on a valid source package.
 rm -rf "$fake_repo/visual-design-review" "$fake_repo/visual-design-planning"
 remove_home="$sandbox/remove-home"

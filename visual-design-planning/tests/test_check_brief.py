@@ -123,10 +123,17 @@ class CheckBriefTest(unittest.TestCase):
         self.assertEqual(self.problems(brief(slash)), [])
 
     def test_unconfirmed_words_in_a_value_are_rejected(self) -> None:
-        for phrase in ("확인 필요", "확인 예정", "확인 중", "미정", "추후", "TBD"):
+        for phrase in ("확인 필요", "확인 예정", "확인 중", "미정", "추후 확인", "TBD", "미정입니다"):
             with self.subTest(phrase=phrase):
                 cell = {"예산": (f"사용자 확정: 200만 원 ({phrase})", "사용자 확정")}
                 self.assertTrue(any("미확정 표현" in p for p in self.problems(brief(cell))))
+
+    def test_confirmed_text_with_marker_substrings_passes(self) -> None:
+        # Codex review: a name or a confirmed constraint is not an unknown.
+        for text in ("사용자 확정: 김미정 관장이 최종 결정, 시안 2안, 수정 2회",
+                     "사용자 확정: 관장이 최종 결정, 추후 수정 없음"):
+            with self.subTest(text=text):
+                self.assertEqual(self.problems(brief({"진행·승인": (text, "사용자 확정")})), [])
 
     def test_status_name_variants_are_rejected(self) -> None:
         for variant in ("(추론)", "[기록]", "[사용자 확정]"):

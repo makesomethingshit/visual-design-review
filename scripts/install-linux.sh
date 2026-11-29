@@ -102,6 +102,7 @@ copy_package() {
   done
   # Bytecode caches are build artefacts, not package files.
   find "$destination" -type d -name __pycache__ -prune -exec rm -rf -- {} +
+  find "$destination" -type f -name '*.pyc' -exec rm -f -- {} +
 }
 same_tree() {
   local name="$1" rel left_files right_files left_hash right_hash
