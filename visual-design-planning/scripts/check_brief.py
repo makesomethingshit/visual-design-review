@@ -2,7 +2,8 @@
 
 Checks the fixed 15-row table (item names, order, columns), the status values,
 and that each row's status is the weakest status of the values written in it
-(`미확인` only when the row has no value). It then
+(`미확인` only when the row has no value). Content cells hold known values only;
+unknowns are written once, in the open list, ordered by when they are needed. It then
 checks the open-question list under `## 미확인 목록`: one row per unconfirmed
 part, with the item it belongs to, what is unknown, how to check it and when it
 is needed. Every row with an unconfirmed part must have a list row, and the last row
@@ -89,18 +90,20 @@ def check(text: str) -> dict:
         if status not in STATUSES:
             problems.append(f"{name}: 상태 값이 정해진 이름이 아님: {status}")
             continue
-        # Unconfirmed parts live in the open list; the status column rates the
-        # values that are written, so 미확인 is only for a row with no value.
+        # Unknowns live only in the open list; the content cell holds known
+        # values, and 미확인 status is only for a row with no value.
+        if "미확인" in content:
+            problems.append(f"{name}: 내용 칸에 미확인을 적음: 모르는 것은 `{OPEN_HEADING}`에만 적는다")
         present = [st for st in statuses_in(content) if st != "미확인"]
-        if not present and "미확인" in content and status != "미확인":
-            problems.append(f"{name}: 적힌 값 없이 미확인뿐인데 상태 칸이 {status}임")
+        if not present and status != "미확인" and content.strip() in ("", "—", "-"):
+            problems.append(f"{name}: 적힌 값이 없는데 상태 칸이 {status}임")
         if present:
             weakest = min(present, key=RANK.get)
             if status == "미확인":
                 problems.append(f"{name}: 적힌 값({weakest})이 있는데 상태 칸이 미확인임: 미확인 부분은 미확인 목록에만 둔다")
             elif RANK[status] != RANK[weakest]:
                 problems.append(f"{name}: 상태 칸 {status}가 적힌 값의 가장 약한 상태 {weakest}와 다름")
-        if status == "미확인" or "미확인" in content:
+        if status == "미확인":
             open_items.append(name)
 
     lists = [t for t in found[1:] if t[0] == OPEN_HEADING]
@@ -124,6 +127,9 @@ def check(text: str) -> dict:
             problems.append(f"미확인 목록의 확인 방법이 `사람에게 질문`·`기존 자료 조사`로 시작하지 않음: {item} — {way[:30]}")
         if when not in WHEN:
             problems.append(f"미확인 목록의 언제 필요가 {list(WHEN)} 가운데 하나가 아님: {item} — {when}")
+    order = [WHEN.index(e[3]) for e in entries if len(e) == len(OPEN_COLUMNS) and e[3] in WHEN]
+    if order != sorted(order):
+        problems.append(f"미확인 목록이 `언제 필요` 순서({' → '.join(WHEN)})가 아님")
     listed = {e[0] for e in entries if e}
     for name in open_items:
         if name not in listed:
