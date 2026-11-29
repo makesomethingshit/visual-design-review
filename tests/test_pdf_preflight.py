@@ -70,6 +70,19 @@ def write_fixture(path, *, bleed=True, color=False, text=False):
     path.write_bytes(_pdf(objects))
 
 
+
+POPPLER = bool(mod._resolve_tool("pdfinfo", None) and mod._resolve_tool("pdftoppm", None))
+# CI sets VDR_REQUIRE_POPPLER=1 after installing Poppler, so a missing tool
+# fails these tests there instead of silently skipping them.
+REQUIRE_POPPLER = os.environ.get("VDR_REQUIRE_POPPLER") == "1"
+
+
+def needs_poppler(test):
+    if POPPLER or REQUIRE_POPPLER:
+        return test
+    return unittest.skip("Poppler pdfinfo and pdftoppm are optional for actual fixture execution")(test)
+
+
 class PdfPreflightTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -87,10 +100,7 @@ class PdfPreflightTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    @unittest.skipUnless(
-        mod._resolve_tool("pdfinfo", None) and mod._resolve_tool("pdftoppm", None),
-        "Poppler pdfinfo and pdftoppm are optional for actual fixture execution",
-    )
+    @needs_poppler
     def test_normal_fixture_binds_hashes_and_page_evidence(self):
         result = mod.preflight(self.good, self.profile)
         self.assertEqual(result["pdf_sha256"], mod.digest(self.good.read_bytes()))
@@ -107,10 +117,7 @@ class PdfPreflightTests(unittest.TestCase):
         self.assertEqual(checks["physical-print"]["status"], "UNVERIFIED")
         self.assertEqual(result["verification_status"], "UNVERIFIED")
 
-    @unittest.skipUnless(
-        mod._resolve_tool("pdfinfo", None) and mod._resolve_tool("pdftoppm", None),
-        "Poppler pdfinfo and pdftoppm are optional for actual fixture execution",
-    )
+    @needs_poppler
     def test_intentional_defect_fixture_fails_actual_checks(self):
         result = mod.preflight(self.bad, self.profile)
         checks = {item["id"]: item for item in result["checks"]}
@@ -286,10 +293,7 @@ class PdfPreflightTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.validate_profile(json.dumps(forged).encode())
 
-    @unittest.skipUnless(
-        mod._resolve_tool("pdfinfo", None) and mod._resolve_tool("pdftoppm", None),
-        "Poppler pdfinfo and pdftoppm are optional for actual fixture execution",
-    )
+    @needs_poppler
     def test_cli_writes_actual_report_and_returns_failure(self):
         completed = subprocess.run([
             sys.executable, str(FILE), "--pdf", str(self.bad), "--profile", str(self.profile),
