@@ -57,6 +57,15 @@ class CheckBriefTest(unittest.TestCase):
         short = brief(MIXED).replace("| 목표 | 사용자 확정: 목표 값 | 사용자 확정 | 사용자 발화 1 |", "| 목표 | 미확인 |")
         self.assertTrue(any("칸 수" in p and "목표" in p for p in self.problems(short)))
 
+    def test_handoff_terms_rows_are_required(self) -> None:
+        # 1.6.0: 제공 자료·진행·승인·납품·권리 come before 미확인.
+        self.assertEqual(ITEMS[-4:], ("제공 자료", "진행·승인", "납품·권리", "미확인"))
+        dropped = brief(MIXED).replace("| 진행·승인 | 사용자 확정: 진행·승인 값 | 사용자 확정 | 사용자 발화 1 |\n", "")
+        self.assertTrue(any("항목 행" in p for p in self.problems(dropped)))
+        approval_open = {**MIXED, "진행·승인": ("미확인: 승인자와 수정 횟수", "미확인")}
+        listed = brief(approval_open, [BUDGET_OPEN, ("진행·승인", "승인자와 수정 횟수", "사람에게 질문(의뢰인)", "레벨 2 전")])
+        self.assertEqual(self.problems(listed), [])
+
     def test_escaped_pipe_stays_in_cell(self) -> None:
         piped = {**MIXED, "메시지": ("사용자 확정: 행사명은 A \\| B", "사용자 확정")}
         self.assertEqual(self.problems(brief(piped)), [])
@@ -88,7 +97,7 @@ class CheckBriefTest(unittest.TestCase):
 
     def test_open_list_format(self) -> None:
         bad_item = brief(MIXED, [("단장", "범위", "사람에게 질문", "지금"), BUDGET_OPEN], "2건")
-        self.assertTrue(any("1~11행 이름" in p for p in self.problems(bad_item)))
+        self.assertTrue(any("1~14행 이름" in p for p in self.problems(bad_item)))
         # A check keyword inside the question does not count as a way to check it.
         bad_way = brief(MIXED, [("예산", "인쇄비 포함 여부(질문 필요)", "확인 예정", "지금")])
         self.assertTrue(any("확인 방법" in p for p in self.problems(bad_way)))

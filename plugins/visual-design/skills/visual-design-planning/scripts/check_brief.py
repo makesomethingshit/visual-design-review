@@ -1,11 +1,11 @@
 """Mechanical checks for a level 1 design brief (brief-vN.md).
 
-Checks the fixed 12-row table (item names, order, columns), the status values,
+Checks the fixed 15-row table (item names, order, columns), the status values,
 and that each row's status is the weakest status of the values written in it
 (`미확인` only when the row has no value). It then
 checks the open-question list under `## 미확인 목록`: one row per unconfirmed
 part, with the item it belongs to, what is unknown, how to check it and when it
-is needed. Every row with an unconfirmed part must have a list row, and row 12
+is needed. Every row with an unconfirmed part must have a list row, and the last row
 gives the count (`N건`) or `없음`. It does not judge the content.
 
 Prints a JSON result. Exit 0 for PASS, 1 for FAIL, 2 when the input cannot be
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ITEMS = ("목표", "배경", "대상", "메시지", "결과물", "환경", "필수조건", "제약",
-         "일정", "예산", "판단기준", "미확인")
+         "일정", "예산", "판단기준", "제공 자료", "진행·승인", "납품·권리", "미확인")
 COLUMNS = ("항목", "내용", "상태", "근거")
 STATUSES = ("미확인", "[추측]", "[추론]", "[측정/기록]", "사용자 확정")
 # Weakest first; a record and a user statement are equally strong.
@@ -117,7 +117,7 @@ def check(text: str) -> dict:
             continue
         item, what, way, when = entry
         if item not in ITEMS[:-1]:
-            problems.append(f"미확인 목록의 항목이 브리프 1~11행 이름이 아님: {item}")
+            problems.append(f"미확인 목록의 항목이 브리프 1~{len(ITEMS) - 1}행 이름이 아님: {item}")
         if not what:
             problems.append(f"미확인 목록에 무엇이 비었는지가 없음: {item}")
         if not any(way.startswith(w) for w in CHECK_WAYS):
@@ -133,11 +133,11 @@ def check(text: str) -> dict:
     if entries:
         count = re.fullmatch(r"(\d+)건(?:\s*[—-].*)?", open_row)
         if not count or int(count.group(1)) != len(entries):
-            problems.append(f"12번 미확인 행이 목록 수와 맞지 않음: `{open_row}` (목록 {len(entries)}건)")
+            problems.append(f"{len(ITEMS)}번 미확인 행이 목록 수와 맞지 않음: `{open_row}` (목록 {len(entries)}건)")
     elif open_items:
         problems.append(f"다른 행에 미확인이 있는데 `{OPEN_HEADING}`이 없거나 비어 있음")
     elif open_row not in NONE_VALUES:
-        problems.append("남은 미확인이 없으면 12번 미확인 행은 `없음`이다")
+        problems.append(f"남은 미확인이 없으면 {len(ITEMS)}번 미확인 행은 `없음`이다")
     return {"status": "FAIL" if problems else "PASS", "problems": problems,
             "counts": {"rows": len(rows), "open_entries": len(entries)}}
 
