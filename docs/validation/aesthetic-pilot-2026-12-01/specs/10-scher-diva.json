@@ -1,6 +1,13 @@
-{"id": "10-scher-diva", "title": "The Diva is Dismissed", "designer": "Paula Scher (Pentagram)", "year": 1994,
- "source": "https://www.moma.org/collection/works/8837", "label": "표현 타이포",
- "natural": [1312, 2000], "img_rect": [203.5, 0, 596.5, 600], "physical_width_mm": 765,
+{
+ "id": "10-scher-diva",
+ "title": "The Diva is Dismissed",
+ "designer": "Paula Scher (Pentagram)",
+ "year": 1994,
+ "source": "https://www.moma.org/collection/works/8837",
+ "label": "표현 타이포",
+ "natural": [1312, 2000],
+ "img_rect": [203.5, 0, 596.5, 600],
+ "physical_width_mm": 765,
  "note": "노란 전면 색면은 바탕이라 요소로 넣지 않음. 종이색은 가장자리 흰 띠에서 다시 잼(밝은 색 최빈값이 노랑을 잡음)",
  "elements": [
   ["image", "face-cutout", 255, 20, 555, 585, {"radius": "full"}],
@@ -11,4 +18,6 @@
   ["text", "public-theater", 545, 10, 590, 155, {"size": 35, "chars": 13}],
   ["text", "address", 545, 160, 590, 175, {"size": 5, "chars": 40}]
  ],
- "pixels": {"paper": "#e9e7de", "u8_fill": 0.8793, "colours": 13}}
+ "pixels": {"paper": "#e9e7de", "u8_fill": 0.8793, "colours": 13, "ground": "#e8c024", "ground_band_share": 0.91, "density": 0.6309, "symmetry": 0.8358, "offset": 0.0742, "offset_xy": [0.01, -0.104]},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjUzMDM5MCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=740e0115ee466359"
+}

@@ -30,6 +30,7 @@ RAW = ("density", "margin", "balance", "symmetry", "alignment", "scale_contrast"
 COORDS = ("u1_density", "u2_asymmetry", "u2b_offset", "u3_hierarchy", "u4_alignment",
           "u5_module", "u6_curvature", "u7a_weight", "u7b_contrast", "u8_fill")
 AXES = COORDS  # the names a 15-aesthetic.json target may use
+GROUND_BAND = (0.02, 0.04)  # form: ground is sampled this far inset from the edges (share of the short side)
 PAPER_TOL = 24        # u8: a pixel is not paper when a channel differs by more than this (0-255)
 COLOR_SHARE = 0.005   # colour count: a merged colour counts when it covers at least 0.5%
 COLOR_MERGE = 48      # colour count: quantised colours this close (per channel) are one colour
@@ -184,9 +185,12 @@ def _groups(values, relative=None, absolute=None):
     return groups
 
 
+MIN_MODULE_ITEMS = 3  # u5: a part with fewer items says nothing about a module
+
+
 def _unity(count, n):
     """1 when everything shares one value, 0 when every item has its own."""
-    return None if n < 2 else 1 - (count - 1) / (n - 1)
+    return None if n < MIN_MODULE_ITEMS else 1 - (count - 1) / (n - 1)
 
 
 def _alignment_lines(elements, tol):
@@ -252,7 +256,10 @@ def glyph_metrics(font_file: str, glyph: str = "o"):
 
 
 def pixel_measures(image_path, layout):
-    """u8 fill and colour count from the rendered image. Raises on failure."""
+    """Pixel measures from the rendered image. Raises on failure.
+
+    Returns a dict: fill (u8), colours, size, and the pixel form measures
+    density, symmetry and offset (see pixel_form)."""
     from PIL import Image  # optional dependency
     with Image.open(image_path) as img:
         img = img.convert("RGB")
@@ -270,31 +277,131 @@ def pixel_measures(image_path, layout):
     text = [(e["x"] * sx, e["y"] * sy, (e["x"] + e["w"]) * sx, (e["y"] + e["h"]) * sy)
             for e in layout["elements"] if e["kind"] == "text"]
     paper = layout["paper"]
+    ground = ground_colour(pixels, iw, ih)
     outside = filled = 0
     counts: dict = {}
+    ink = []  # per pixel: contrast to the ground (0-1) where the pixel is not ground, else 0
     for i, (r, g, b) in enumerate(pixels):
         x, y = i % iw + 0.5, i // iw + 0.5
         key = (r >> 4, g >> 4, b >> 4)
         counts[key] = counts.get(key, 0) + 1
+        diff = max(abs(r - paper[0]), abs(g - paper[1]), abs(b - paper[2]))
+        gdiff = max(abs(r - ground[0]), abs(g - ground[1]), abs(b - ground[2]))
+        ink.append(gdiff / 255 if gdiff > PAPER_TOL else 0.0)
         if any(t[0] <= x < t[2] and t[1] <= y < t[3] for t in text):
             continue
         outside += 1
-        if max(abs(r - paper[0]), abs(g - paper[1]), abs(b - paper[2])) > PAPER_TOL:
+        if diff > PAPER_TOL:
             filled += 1
     total = iw * ih
     # merge quantised colours that differ by at most COLOR_MERGE per channel
     # (most frequent first), so scan noise and gradients do not split a colour
+    colours = sum(1 for _, c, _ in _merge_keys(counts) if c / total >= COLOR_SHARE)
+    result = {"fill": (filled / outside if outside else None), "colours": colours, "size": (iw, ih),
+              "ground": "#%02x%02x%02x" % tuple(round(v) for v in ground)}
+    result.update(pixel_form(ink, iw, ih))
+    return result
+
+
+def _merge_keys(counts):
+    """Greedy merge of 4-bit quantised colours (most frequent first) within
+    COLOR_MERGE per channel. Returns [[centre, count, keys], ...] by count."""
     merged = []
     for key, count in sorted(counts.items(), key=lambda kv: -kv[1]):
         centre = tuple(v * 17 + 8 for v in key)
         for group in merged:
             if max(abs(a - b) for a, b in zip(group[0], centre)) <= COLOR_MERGE:
                 group[1] += count
+                group[2].add(key)
                 break
         else:
-            merged.append([centre, count])
-    colours = sum(1 for _, c in merged if c / total >= COLOR_SHARE)
-    return (filled / outside if outside else None), colours, (iw, ih)
+            merged.append([centre, count, {key}])
+    return sorted(merged, key=lambda g: -g[1])
+
+
+def ground_colour(pixels, iw, ih):
+    """The colour form is measured against: the mean colour of the largest
+    merged colour cluster in the band GROUND_BAND inset from the edges.
+
+    Paper (u8) is the printing stock; the ground is whatever covers the
+    edges, so a full-bleed field is ground, not ink."""
+    m = min(iw, ih)
+    i0, i1 = round(GROUND_BAND[0] * m), max(round(GROUND_BAND[1] * m), round(GROUND_BAND[0] * m) + 1)
+    band = []
+    for i, px in enumerate(pixels):
+        x, y = i % iw, i // iw
+        if i0 <= min(x, y, iw - 1 - x, ih - 1 - y) < i1:
+            band.append(px)
+    if not band:
+        band = pixels
+    counts: dict = {}
+    for r, g, b in band:
+        key = (r >> 4, g >> 4, b >> 4)
+        counts[key] = counts.get(key, 0) + 1
+    keys = _merge_keys(counts)[0][2]
+    chosen = [px for px in band if (px[0] >> 4, px[1] >> 4, px[2] >> 4) in keys]
+    return tuple(sum(c[j] for c in chosen) / len(chosen) for j in range(3))
+
+
+def pixel_form(ink, iw, ih):
+    """Density, left-right symmetry and weight offset of the non-ground pixels.
+
+    ink is a row-major list of per-pixel contrast to the ground (0 = ground).
+    density  = share of non-paper pixels,
+    symmetry = IoU of the non-paper mask and its left-right mirror,
+    offset   = sqrt((ox^2 + oy^2) / 2) of the contrast-weighted centroid,
+               ox, oy relative to the half width and half height."""
+    total = iw * ih
+    on = sum(1 for v in ink if v > 0)
+    inter = union = 0
+    for y in range(ih):
+        row = y * iw
+        for x in range(iw):
+            a, b = ink[row + x] > 0, ink[row + iw - 1 - x] > 0
+            inter += a and b
+            union += a or b
+    weight = sum(ink)
+    if weight > 0:
+        cx = sum(ink[i] * (i % iw + 0.5) for i in range(total)) / weight
+        cy = sum(ink[i] * (i // iw + 0.5) for i in range(total)) / weight
+        ox, oy = (cx - iw / 2) / (iw / 2), (cy - ih / 2) / (ih / 2)
+        offset = math.sqrt((ox * ox + oy * oy) / 2)
+    else:
+        ox = oy = offset = None
+    return {"density": on / total, "symmetry": (inter / union if union else None),
+            "offset": offset, "offset_xy": (ox, oy)}
+
+
+def mirror_kappa(density, iou):
+    """Mirror IoU corrected for chance. A mask covering share p of the canvas,
+    scattered at random, meets its own mirror with IoU p / (2 - p); without
+    this correction denser posters read as more symmetric (pilot: r = 0.82).
+    kappa = (IoU - E) / (1 - E): 1 = mirror image, 0 = chance, < 0 = avoids its mirror."""
+    if iou is None or density is None or density >= 1:
+        return None
+    expected = density / (2 - density)
+    return (iou - expected) / (1 - expected)
+
+
+def apply_pixel_form(u, detail, px):
+    """Replace the box form measures (u1, u2, u2b) with the pixel ones and set
+    u8 and the colour count. px is a pixel_measures() result, or the same keys
+    measured elsewhere (e.g. in a browser) with the same definitions."""
+    u["u8_fill"] = px["fill"]
+    detail["color_count"] = px["colours"]
+    if px.get("size"):
+        detail["image_measured_at"] = list(px["size"])
+    detail["box_form"] = {"u1_density": _r(u["u1_density"]), "u2_asymmetry": _r(u["u2_asymmetry"]),
+                          "u2b_offset": _r(u["u2b_offset"])}
+    u["u1_density"] = px["density"]
+    kappa = mirror_kappa(px["density"], px["symmetry"])
+    u["u2_asymmetry"] = None if kappa is None else max(-1.0, min(1.0, 1 - 2 * kappa))
+    detail["mirror_iou"] = _r(px["symmetry"])
+    detail["mirror_kappa"] = _r(kappa)
+    u["u2b_offset"] = px["offset"]
+    detail["form_source"] = "pixels"
+    if px.get("ground"):
+        detail["ground"] = px["ground"]
 
 
 def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol=0.01):
@@ -382,24 +489,25 @@ def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol
 
     u["u8_fill"] = None
     detail["color_count"] = None
+    detail["form_source"] = "boxes"
     if image is None:
         missing["u8_fill"] = "no rendered image given (--image)"
     else:
         try:
-            fill, colours, size = pixel_measures(image, layout)
+            px = pixel_measures(image, layout)
         except ImportError:
             missing["u8_fill"] = "Pillow is not installed"
         except (OSError, ValueError) as exc:
             missing["u8_fill"] = f"image could not be measured: {exc}"
         else:
-            u["u8_fill"] = fill
-            detail["color_count"] = colours
-            detail["image_measured_at"] = list(size)
-            if fill is None:
+            apply_pixel_form(u, detail, px)
+            if px["fill"] is None:
                 missing["u8_fill"] = "text covers the whole canvas"
     for key in COORDS:
         if u.get(key) is None and key not in missing:
             missing[key] = "not enough input"
+        elif u.get(key) is not None:
+            missing.pop(key, None)
     return {k: _r(u.get(k)) for k in COORDS}, missing, detail
 
 

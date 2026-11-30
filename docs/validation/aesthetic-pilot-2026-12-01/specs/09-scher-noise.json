@@ -1,6 +1,13 @@
-{"id": "09-scher-noise", "title": "Bring in 'Da Noise Bring in 'Da Funk", "designer": "Paula Scher (Pentagram)", "year": 1995,
- "source": "https://www.moma.org/collection/works/8838", "label": "표현 타이포",
- "natural": [1354, 2000], "img_rect": [197.3, 0, 602.7, 600], "physical_width_mm": 765,
+{
+ "id": "09-scher-noise",
+ "title": "Bring in 'Da Noise Bring in 'Da Funk",
+ "designer": "Paula Scher (Pentagram)",
+ "year": 1995,
+ "source": "https://www.moma.org/collection/works/8838",
+ "label": "표현 타이포",
+ "natural": [1354, 2000],
+ "img_rect": [197.3, 0, 602.7, 600],
+ "physical_width_mm": 765,
  "elements": [
   ["image", "dancer-cutout", 235, 20, 575, 585],
   ["text", "bring-in", 233, 20, 360, 48, {"size": 30, "chars": 7}],
@@ -19,4 +26,6 @@
   ["shape", "logo", 553, 540, 578, 565, {"radius": "full"}],
   ["text", "address", 545, 567, 600, 585, {"size": 5, "chars": 40}]
  ],
- "pixels": {"paper": "#edebeb", "u8_fill": 0.34, "colours": 7}}
+ "pixels": {"paper": "#edebeb", "u8_fill": 0.34, "colours": 7, "ground": "#edeae9", "ground_band_share": 0.99, "density": 0.438, "symmetry": 0.4956, "offset": 0.2174, "offset_xy": [0.071, -0.299]},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjUzMDM5MSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=b0914516a957de1c"
+}

@@ -5,6 +5,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3]
 import measure_render as mr
 
 ROOT = Path(__file__).parent
+ALIGN_TOL = 0.01
 def build(spec):
     rx0, ry0, rx1, ry1 = spec["img_rect"]
     W, H = spec["natural"]
@@ -34,12 +35,19 @@ for p in sorted((ROOT / "specs").glob("*.json")):
     layout = build(spec)
     (ROOT / "layouts").mkdir(exist_ok=True)
     (ROOT / "layouts" / p.name).write_text(json.dumps(layout, indent=1))
-    m = mr.measure(mr.load_layout(layout))
-    u = dict(m["u"]); u["u8_fill"] = spec["pixels"]["u8_fill"]
-    rows.append({"id": spec["id"], "label": spec["label"], "u": u,
-                 "colours": spec["pixels"]["colours"], "align_lines": m["facts"]["alignment_lines"],
-                 "margin_ratio": m["facts"]["margin_ratio"], "hier": m["coordinate_detail"].get("hierarchy"),
-                 "module": m["coordinate_detail"]["module_parts"], "missing": m["missing"]})
+    # hand annotation is off by about 1% of the width, so align at 0.01 instead of 0.005
+    m = mr.measure(mr.load_layout(layout), align_tol=ALIGN_TOL)
+    u, detail, px = dict(m["u"]), dict(m["coordinate_detail"]), spec["pixels"]
+    # pixel measures were taken in the browser with measure_render's definitions
+    mr.apply_pixel_form(u, detail, {"fill": px["u8_fill"], "colours": px["colours"],
+                                    "density": px["density"], "symmetry": px["symmetry"],
+                                    "offset": px["offset"], "ground": px["ground"]})
+    missing = {k: v for k, v in m["missing"].items() if u.get(k) is None}
+    rows.append({"id": spec["id"], "label": spec["label"], "u": {k: mr._r(v) for k, v in u.items()},
+                 "box_form": detail["box_form"], "ground": px["ground"], "paper": px["paper"],
+                 "colours": px["colours"], "align_lines": m["facts"]["alignment_lines"],
+                 "margin_ratio": m["facts"]["margin_ratio"], "hier": detail.get("hierarchy"),
+                 "module": detail["module_parts"], "missing": missing})
 (ROOT / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
 for r in rows:
     print(r["id"], r["label"], {k: v for k, v in r["u"].items() if v is not None}, "colours", r["colours"])

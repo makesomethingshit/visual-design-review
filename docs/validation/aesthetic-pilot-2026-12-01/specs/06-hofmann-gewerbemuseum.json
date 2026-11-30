@@ -1,10 +1,19 @@
-{"id": "06-hofmann-plakate", "title": "Plakate aus der Sammlung des Gewerbemuseums Basel", "designer": "Armin Hofmann", "year": 1964,
- "source": "https://www.moma.org/collection/works/7767", "label": "스위스",
- "natural": [1418, 2000], "img_rect": [187.5, 0, 612.5, 600], "physical_width_mm": 906,
+{
+ "id": "06-hofmann-plakate",
+ "title": "Plakate aus der Sammlung des Gewerbemuseums Basel",
+ "designer": "Armin Hofmann",
+ "year": 1964,
+ "source": "https://www.moma.org/collection/works/7767",
+ "label": "스위스",
+ "natural": [1418, 2000],
+ "img_rect": [187.5, 0, 612.5, 600],
+ "physical_width_mm": 906,
  "note": "빨간 유기적 형태는 캔버스의 약 3/4이라 바탕이 아닌 요소. 곡선 형태라 반경을 짧은 변 절반으로 둠",
  "elements": [
   ["shape", "red-form", 190, 0, 612, 600, {"radius": "full"}],
   ["text", "title", 200, 220, 355, 365, {"size": 18, "chars": 50}],
   ["text", "info", 343, 118, 410, 180, {"size": 6, "chars": 110}]
  ],
- "pixels": {"paper": "#f7f2e9", "u8_fill": 0.7426, "colours": 4}}
+ "pixels": {"paper": "#f7f2e9", "u8_fill": 0.7426, "colours": 4, "ground": "#c4251b", "ground_band_share": 0.63, "density": 0.2943, "symmetry": 0.122, "offset": 0.1778, "offset_xy": [0.082, -0.238]},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjIxMTcxNyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=08fd4951f87c93fb"
+}

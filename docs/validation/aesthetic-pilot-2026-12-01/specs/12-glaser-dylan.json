@@ -1,10 +1,19 @@
-{"id": "12-glaser-dylan", "title": "Dylan", "designer": "Milton Glaser", "year": 1966,
- "source": "https://www.moma.org/collection/works/8108", "label": "일러스트·팝",
- "natural": [1326, 2000], "img_rect": [201.2, 0, 598.8, 600], "physical_width_mm": 559,
+{
+ "id": "12-glaser-dylan",
+ "title": "Dylan",
+ "designer": "Milton Glaser",
+ "year": 1966,
+ "source": "https://www.moma.org/collection/works/8108",
+ "label": "일러스트·팝",
+ "natural": [1326, 2000],
+ "img_rect": [201.2, 0, 598.8, 600],
+ "physical_width_mm": 559,
  "note": "검정 실루엣은 캔버스의 약 60%라 바탕이 아닌 요소. 머리카락 일러스트는 곡선 형태",
  "elements": [
   ["shape", "silhouette", 205, 0, 597, 600, {"radius": "full"}],
   ["image", "hair-illustration", 205, 5, 590, 370, {"radius": "full"}],
   ["text", "dylan", 408, 545, 572, 585, {"size": 45, "chars": 5}]
  ],
- "pixels": {"paper": "#e1e1db", "u8_fill": 0.6745, "colours": 14}}
+ "pixels": {"paper": "#e1e1db", "u8_fill": 0.6745, "colours": 14, "ground": "#34322f", "ground_band_share": 0.5, "density": 0.6252, "symmetry": 0.4691, "offset": 0.1428, "offset_xy": [-0.2, -0.03]},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjIxMTg4OCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=f3e81d8841f121af"
+}

@@ -5,154 +5,25 @@
  "year": 1981,
  "source": "https://www.moma.org/collection/works/7848",
  "label": "일본 기하",
- "natural": [
-  1411,
-  2000
- ],
- "img_rect": [
-  189,
-  0,
-  611,
-  600
- ],
+ "natural": [1411, 2000],
+ "img_rect": [189, 0, 611, 600],
  "physical_width_mm": 728,
  "elements": [
-  [
-   "text",
-   "title",
-   193,
-   9,
-   282,
-   27,
-   {
-    "size": 16,
-    "chars": 9
-   }
-  ],
-  [
-   "text",
-   "info",
-   193,
-   34,
-   326,
-   107,
-   {
-    "size": 10.5,
-    "chars": 70
-   }
-  ],
-  [
-   "shape",
-   "black-top",
-   331,
-   0,
-   470,
-   150
-  ],
-  [
-   "shape",
-   "cyan-sun",
-   471,
-   25,
-   598,
-   150,
-   {
-    "radius": "full"
-   }
-  ],
-  [
-   "shape",
-   "black-left",
-   189,
-   150,
-   331,
-   450
-  ],
-  [
-   "shape",
-   "black-right",
-   470,
-   150,
-   611,
-   450
-  ],
-  [
-   "shape",
-   "purple-band",
-   331,
-   150,
-   470,
-   226
-  ],
-  [
-   "shape",
-   "eye-left",
-   331,
-   226,
-   362,
-   262,
-   {
-    "radius": "full"
-   }
-  ],
-  [
-   "shape",
-   "eye-right",
-   437,
-   226,
-   470,
-   262,
-   {
-    "radius": "full"
-   }
-  ],
-  [
-   "shape",
-   "blush",
-   331,
-   258,
-   470,
-   292
-  ],
-  [
-   "shape",
-   "mouth",
-   387,
-   370,
-   413,
-   400,
-   {
-    "radius": "full"
-   }
-  ],
-  [
-   "shape",
-   "blue-tri",
-   189,
-   450,
-   331,
-   600
-  ],
-  [
-   "shape",
-   "green-tri",
-   331,
-   455,
-   470,
-   600
-  ],
-  [
-   "shape",
-   "red-block",
-   470,
-   448,
-   611,
-   597
-  ]
+  ["text", "title", 193, 9, 282, 27, {"size": 16, "chars": 9}],
+  ["text", "info", 193, 34, 326, 107, {"size": 10.5, "chars": 70}],
+  ["shape", "black-top", 331, 0, 470, 150],
+  ["shape", "cyan-sun", 471, 25, 598, 150, {"radius": "full"}],
+  ["shape", "black-left", 189, 150, 331, 450],
+  ["shape", "black-right", 470, 150, 611, 450],
+  ["shape", "purple-band", 331, 150, 470, 226],
+  ["shape", "eye-left", 331, 226, 362, 262, {"radius": "full"}],
+  ["shape", "eye-right", 437, 226, 470, 262, {"radius": "full"}],
+  ["shape", "blush", 331, 258, 470, 292],
+  ["shape", "mouth", 387, 370, 413, 400, {"radius": "full"}],
+  ["shape", "blue-tri", 189, 450, 331, 600],
+  ["shape", "green-tri", 331, 455, 470, 600],
+  ["shape", "red-block", 470, 448, 611, 597]
  ],
- "pixels": {
-  "paper": "#d3d5c8",
-  "u8_fill": 0.793,
-  "colours": 10
- }
+ "pixels": {"paper": "#d3d5c8", "u8_fill": 0.793, "colours": 10, "ground": "#cdd0c4", "ground_band_share": 0.45, "density": 0.7793, "symmetry": 0.7861, "offset": 0.0688, "offset_xy": [0.096, 0.018]},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjIxMTc0OSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=2ed987fe50ac30b3"
 }

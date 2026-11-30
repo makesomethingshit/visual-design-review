@@ -21,17 +21,28 @@ def corr(a, b):
 print("\n|r| ≥ 0.6 인 쌍")
 for i, a in enumerate(C):
     for b in C[i+1:]:
-        va = [r['u'][a] for r in rows]; vb = [r['u'][b] for r in rows]
-        rr = corr(va, vb)
-        if abs(rr) >= 0.6: print(f"{a} ~ {b}: r = {rr:.2f}")
+        pairs = [(r['u'][a], r['u'][b]) for r in rows if r['u'][a] is not None and r['u'][b] is not None]
+        rr = corr([x for x, _ in pairs], [y for _, y in pairs])
+        if abs(rr) >= 0.6: print(f"{a} ~ {b}: r = {rr:.2f} (n={len(pairs)})")
+u18 = [(r['u']['u1_density'], r['u']['u8_fill']) for r in rows]
+print("u1_density ~ u8_fill: r = %.2f (픽셀 밀도는 바탕 기준, u8은 종이 기준)" % corr([x for x, _ in u18], [y for _, y in u18]))
+# box form vs pixel form
+print("\n상자 형식 → 픽셀 형식 (u1, u2, u2b)")
+for c in ("u1_density", "u2_asymmetry", "u2b_offset"):
+    bx = [r['box_form'][c] for r in rows]; px = [r['u'][c] for r in rows]
+    ok = [(x, y) for x, y in zip(bx, px) if x is not None and y is not None]
+    print("  %-13s 상자 sd %.2f → 픽셀 sd %.2f, 두 정의 사이 r = %.2f" % (
+        c, st.pstdev([x for x, _ in ok]), st.pstdev([y for _, y in ok]),
+        corr([x for x, _ in ok], [y for _, y in ok])))
 # label separation: standardized distance within vs between labels (group Swiss incl. Crouwel)
 for r in rows:
     r['g'] = ("스위스" if "스위스" in r['label'] else "일본" if "일본" in r['label']
               else "한국" if "한국" in r['label'] else "기타")
 z = {}
 for c in C:
-    v = [r['u'][c] for r in rows]; m, s = st.mean(v), st.pstdev(v) or 1
-    for r in rows: z.setdefault(r['id'], []).append((r['u'][c]-m)/s)
+    # null (u5 with fewer than three items) counts as the corpus mean: z = 0
+    v = [r['u'][c] for r in rows if r['u'][c] is not None]; m, s = st.mean(v), st.pstdev(v) or 1
+    for r in rows: z.setdefault(r['id'], []).append(0.0 if r['u'][c] is None else (r['u'][c]-m)/s)
 def dist(a, b): return math.sqrt(sum((x-y)**2 for x, y in zip(z[a], z[b])))
 within, between = [], []
 for i, a in enumerate(rows):

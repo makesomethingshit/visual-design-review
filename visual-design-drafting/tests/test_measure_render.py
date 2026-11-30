@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -223,6 +224,49 @@ class CoordinateTests(unittest.TestCase):
             cream = dict(layout, canvas=dict(layout["canvas"], paper="#c81e1e"))
             m2 = measure_render.measure(measure_render.load_layout(cream), image=path)
             self.assertAlmostEqual(m2["u"]["u8_fill"], round(4700 / 9700, 4))
+
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_form_measures_come_from_pixels_when_an_image_is_given(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.png"
+            img = Image.new("RGB", (100, 100), "white")
+            ImageDraw.Draw(img).rectangle([10, 10, 49, 89], fill=(0, 0, 0))   # black block, left
+            img.save(path)
+            # one big box over the whole canvas: the box form says dense and symmetric
+            layout = boxes((0, 0, 100, 100, "image"), (10, 10, 20, 10, "text"))
+            m = measure_render.measure(measure_render.load_layout(layout), image=path)
+            self.assertEqual(m["coordinate_detail"]["form_source"], "pixels")
+            self.assertEqual(m["coordinate_detail"]["box_form"]["u2_asymmetry"], -1.0)
+            self.assertAlmostEqual(m["u"]["u1_density"], 0.32)
+            self.assertEqual(m["u"]["u2_asymmetry"], 1.0)               # no overlap with its mirror
+            self.assertAlmostEqual(m["u"]["u2b_offset"], round(math.sqrt(0.16 / 2), 4))
+
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_full_bleed_field_is_ground_not_ink(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.png"
+            img = Image.new("RGB", (100, 100), (200, 30, 30))            # red to the edges
+            ImageDraw.Draw(img).rectangle([30, 30, 69, 69], fill=(255, 255, 255))
+            img.save(path)
+            layout = boxes((30, 30, 40, 40, "shape", {"radius": 0}))
+            m = measure_render.measure(measure_render.load_layout(layout), image=path)
+            self.assertEqual(m["coordinate_detail"]["ground"], "#c81e1e")
+            self.assertAlmostEqual(m["u"]["u1_density"], 0.16)          # the white square, not the red
+            self.assertEqual(m["u"]["u2_asymmetry"], -1.0)              # kappa 1: a mirror image
+            self.assertAlmostEqual(m["u"]["u8_fill"], 0.84)             # u8 still counts the red against white paper
+
+    def test_mirror_symmetry_is_corrected_for_chance(self):
+        self.assertAlmostEqual(measure_render.mirror_kappa(0.5, 1.0), 1.0)
+        # a random half-covered mask meets its mirror with IoU 1/3: that is chance, not symmetry
+        self.assertAlmostEqual(measure_render.mirror_kappa(0.5, 1 / 3), 0.0)
+        self.assertLess(measure_render.mirror_kappa(0.5, 0.1), 0)
+        self.assertIsNone(measure_render.mirror_kappa(1.0, 1.0))
+
+    def test_module_parts_need_three_items(self):
+        two = boxes((10, 10, 30, 10, "shape"), (10, 40, 50, 10, "shape"))
+        self.assertIsNone(measured(two)["coordinate_detail"]["module_parts"]["width"])
 
     def test_missing_image_is_reported(self):
         m = measured()

@@ -85,6 +85,7 @@ A/B 시안이 어느 축에서 어떻게 다른지, 지켜야 할 제약이 무�
 - 좌표·크기·`font_size`는 모두 캔버스와 같은 단위다. `physical_width_mm`이 있으면 그 비율로 mm·pt를 계산한다.
 - `kind`는 `text`·`image`·`shape`, `text`는 `font_size`가 필요하다. `ink`(0~1, 기본 1)는 균형 가중치다.
 - 선택 필드: 텍스트의 `chars`(글자 수, u3), `font_file`(서체 파일 경로, u7), 이미지·도형의 `radius`(모서리 반경, u6), 캔버스의 `paper`(종이색 `#rrggbb`, 기본 흰색, u8). 없으면 그 좌표는 `null`과 이유가 남는다.
+- `--image`로 렌더 이미지를 주면 u1·u2·u2b는 픽셀(가장자리 띠로 잡은 바탕색 기준)에서, u8·색 수는 종이색 기준으로 잰다. 이미지가 없으면 u1·u2·u2b는 상자로 재고 u8·색 수는 `null`이다. 두 시안을 비교할 때는 둘 다 이미지로 재야 한다.
 - HTML 시안은 아트보드에 `data-canvas`(실제 폭이 있으면 `data-width-mm`, 종이색은 `data-paper`), 요소에 `data-role`(텍스트에 서체 파일이 있으면 `data-font-file`)을 달고 `extract_layout.js`를 페이지에서 실행해 얻는다. 텍스트 상자는 조판된 줄의 범위이고, 글자 수와 CSS 모서리 반경은 자동으로 적힌다.
 
 ## 명령

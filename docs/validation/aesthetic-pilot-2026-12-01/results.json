@@ -3,19 +3,26 @@
   "id": "01-tanaka",
   "label": "일본 기하",
   "u": {
-   "u1_density": 0.8421,
-   "u2_asymmetry": -0.8288,
-   "u2b_offset": 0.0228,
+   "u1_density": 0.7793,
+   "u2_asymmetry": 0.1831,
+   "u2b_offset": 0.0688,
    "u3_hierarchy": 0.3433,
-   "u4_alignment": 0.6923,
-   "u5_module": 0.3788,
+   "u4_alignment": 0.7692,
+   "u5_module": 0.5682,
    "u6_curvature": -0.8128,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.793
   },
+  "box_form": {
+   "u1_density": 0.8421,
+   "u2_asymmetry": -0.8288,
+   "u2b_offset": 0.0228
+  },
+  "ground": "#cdd0c4",
+  "paper": "#d3d5c8",
   "colours": 10,
-  "align_lines": 5,
+  "align_lines": 4,
   "margin_ratio": 0.0,
   "hier": {
    "head": 53.3,
@@ -23,23 +30,22 @@
    "ratio": 1.5229
   },
   "module": {
-   "size": 0.0,
+   "size": null,
    "width": 0.6364,
    "gap": 0.5
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "02-yokoo",
   "label": "일본 회화·콜라주",
   "u": {
-   "u1_density": 0.9598,
-   "u2_asymmetry": -0.9964,
-   "u2b_offset": 0.0078,
+   "u1_density": 0.8202,
+   "u2_asymmetry": 0.8261,
+   "u2b_offset": 0.0944,
    "u3_hierarchy": 0.0,
    "u4_alignment": 0.75,
    "u5_module": 0.3333,
@@ -48,6 +54,13 @@
    "u7b_contrast": null,
    "u8_fill": 0.9647
   },
+  "box_form": {
+   "u1_density": 0.9598,
+   "u2_asymmetry": -0.9964,
+   "u2b_offset": 0.0078
+  },
+  "ground": "#cd7d6c",
+  "paper": "#ededea",
   "colours": 13,
   "align_lines": 2,
   "margin_ratio": 0.01,
@@ -63,17 +76,16 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "03-mb-musica-viva",
   "label": "스위스",
   "u": {
-   "u1_density": 0.6971,
-   "u2_asymmetry": -0.5745,
-   "u2b_offset": 0.1819,
+   "u1_density": 0.6794,
+   "u2_asymmetry": -0.2639,
+   "u2b_offset": 0.1129,
    "u3_hierarchy": 0.0,
    "u4_alignment": 0.4737,
    "u5_module": 0.7937,
@@ -82,6 +94,13 @@
    "u7b_contrast": null,
    "u8_fill": 0.3028
   },
+  "box_form": {
+   "u1_density": 0.6971,
+   "u2_asymmetry": -0.5745,
+   "u2b_offset": 0.1819
+  },
+  "ground": "#9f9eaa",
+  "paper": "#e8e6dd",
   "colours": 4,
   "align_lines": 11,
   "margin_ratio": 0.0,
@@ -97,27 +116,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "04-mb-tonhalle",
   "label": "스위스",
   "u": {
-   "u1_density": 0.4526,
-   "u2_asymmetry": 0.3706,
-   "u2b_offset": 0.1921,
+   "u1_density": 0.2575,
+   "u2_asymmetry": 0.6988,
+   "u2b_offset": 0.0938,
    "u3_hierarchy": 0.667,
-   "u4_alignment": 0.65,
+   "u4_alignment": 0.7,
    "u5_module": 0.4899,
    "u6_curvature": -0.9028,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.9438
   },
+  "box_form": {
+   "u1_density": 0.4526,
+   "u2_asymmetry": 0.3706,
+   "u2b_offset": 0.1921
+  },
+  "ground": "#848091",
+  "paper": "#eae9e9",
   "colours": 6,
-  "align_lines": 8,
+  "align_lines": 7,
   "margin_ratio": 0.0162,
   "hier": {
    "head": 100.0,
@@ -131,25 +156,31 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "05-hofmann-giselle",
   "label": "스위스",
   "u": {
-   "u1_density": 0.8709,
-   "u2_asymmetry": -0.6519,
-   "u2b_offset": 0.0706,
+   "u1_density": 0.3464,
+   "u2_asymmetry": 0.8666,
+   "u2b_offset": 0.1243,
    "u3_hierarchy": 0.9286,
    "u4_alignment": 0.5,
-   "u5_module": 0.0,
+   "u5_module": null,
    "u6_curvature": -1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.9909
   },
+  "box_form": {
+   "u1_density": 0.8709,
+   "u2_asymmetry": -0.6519,
+   "u2b_offset": 0.0706
+  },
+  "ground": "#131210",
+  "paper": "#f5f5e4",
   "colours": 6,
   "align_lines": 2,
   "margin_ratio": 0.0,
@@ -159,31 +190,38 @@
    "ratio": 14.015
   },
   "module": {
-   "size": 0.0,
+   "size": null,
    "width": null,
    "gap": null
   },
   "missing": {
+   "u5_module": "not enough repeated sizes, widths or gaps",
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "06-hofmann-plakate",
   "label": "스위스",
   "u": {
-   "u1_density": 0.9929,
-   "u2_asymmetry": -0.9813,
-   "u2b_offset": 0.0316,
+   "u1_density": 0.2943,
+   "u2_asymmetry": 1.0,
+   "u2b_offset": 0.1778,
    "u3_hierarchy": 0.6667,
    "u4_alignment": 0.0,
-   "u5_module": 0.0,
+   "u5_module": null,
    "u6_curvature": 1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.7426
   },
+  "box_form": {
+   "u1_density": 0.9929,
+   "u2_asymmetry": -0.9813,
+   "u2b_offset": 0.0316
+  },
+  "ground": "#c4251b",
+  "paper": "#f7f2e9",
   "colours": 4,
   "align_lines": 3,
   "margin_ratio": 0.0,
@@ -193,33 +231,40 @@
    "ratio": 3.0
   },
   "module": {
-   "size": 0.0,
+   "size": null,
    "width": null,
    "gap": null
   },
   "missing": {
+   "u5_module": "not enough repeated sizes, widths or gaps",
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "07-crouwel-vormgevers",
   "label": "스위스·네덜란드 그리드",
   "u": {
-   "u1_density": 0.7161,
-   "u2_asymmetry": -0.7334,
-   "u2b_offset": 0.2066,
+   "u1_density": 0.5391,
+   "u2_asymmetry": 0.1373,
+   "u2b_offset": 0.2863,
    "u3_hierarchy": 0.7499,
-   "u4_alignment": 0.5,
-   "u5_module": 0.0,
+   "u4_alignment": 1.0,
+   "u5_module": null,
    "u6_curvature": -1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.6419
   },
+  "box_form": {
+   "u1_density": 0.7161,
+   "u2_asymmetry": -0.7334,
+   "u2b_offset": 0.2066
+  },
+  "ground": "#1d201d",
+  "paper": "#d9dcd2",
   "colours": 5,
-  "align_lines": 2,
+  "align_lines": 1,
   "margin_ratio": 0.0035,
   "hier": {
    "head": 266.7,
@@ -227,33 +272,40 @@
    "ratio": 3.9985
   },
   "module": {
-   "size": 0.0,
+   "size": null,
    "width": null,
    "gap": null
   },
   "missing": {
+   "u5_module": "not enough repeated sizes, widths or gaps",
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "08-weingart-kunstkredit",
   "label": "뉴웨이브·콜라주",
   "u": {
-   "u1_density": 0.9619,
-   "u2_asymmetry": -0.8661,
-   "u2b_offset": 0.0194,
+   "u1_density": 0.6712,
+   "u2_asymmetry": 0.7709,
+   "u2b_offset": 0.0674,
    "u3_hierarchy": 0.8503,
-   "u4_alignment": 0.5,
-   "u5_module": 0.1032,
+   "u4_alignment": 0.6429,
+   "u5_module": 0.1548,
    "u6_curvature": -1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.8516
   },
+  "box_form": {
+   "u1_density": 0.9619,
+   "u2_asymmetry": -0.8661,
+   "u2b_offset": 0.0194
+  },
+  "ground": "#31342f",
+  "paper": "#f5f6f5",
   "colours": 6,
-  "align_lines": 8,
+  "align_lines": 6,
   "margin_ratio": 0.0,
   "hier": {
    "head": 120.9,
@@ -263,31 +315,37 @@
   "module": {
    "size": 0.1429,
    "width": 0.1667,
-   "gap": 0.0
+   "gap": null
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "09-scher-noise",
   "label": "표현 타이포",
   "u": {
-   "u1_density": 0.8241,
-   "u2_asymmetry": -0.7574,
-   "u2b_offset": 0.0686,
+   "u1_density": 0.438,
+   "u2_asymmetry": 0.4019,
+   "u2b_offset": 0.2174,
    "u3_hierarchy": 0.9625,
-   "u4_alignment": 0.6667,
-   "u5_module": 0.2991,
+   "u4_alignment": 0.7333,
+   "u5_module": 0.4487,
    "u6_curvature": -0.9935,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.34
   },
+  "box_form": {
+   "u1_density": 0.8241,
+   "u2_asymmetry": -0.7574,
+   "u2b_offset": 0.0686
+  },
+  "ground": "#edeae9",
+  "paper": "#edebeb",
   "colours": 7,
-  "align_lines": 6,
+  "align_lines": 5,
   "margin_ratio": 0.0066,
   "hier": {
    "head": 533.3,
@@ -296,22 +354,21 @@
   },
   "module": {
    "size": 0.2308,
-   "width": 0.0,
+   "width": null,
    "gap": 0.6667
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "10-scher-diva",
   "label": "표현 타이포",
   "u": {
-   "u1_density": 0.8009,
-   "u2_asymmetry": -0.7916,
-   "u2b_offset": 0.1176,
+   "u1_density": 0.6309,
+   "u2_asymmetry": -0.3909,
+   "u2b_offset": 0.0742,
    "u3_hierarchy": 0.5499,
    "u4_alignment": 0.5,
    "u5_module": 0.2,
@@ -320,6 +377,13 @@
    "u7b_contrast": null,
    "u8_fill": 0.8793
   },
+  "box_form": {
+   "u1_density": 0.8009,
+   "u2_asymmetry": -0.7916,
+   "u2b_offset": 0.1176
+  },
+  "ground": "#e8c024",
+  "paper": "#e9e7de",
   "colours": 13,
   "align_lines": 4,
   "margin_ratio": 0.0165,
@@ -335,27 +399,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "11-kamekura-tokyo",
   "label": "일본 모던",
   "u": {
-   "u1_density": 0.8127,
-   "u2_asymmetry": -0.9867,
-   "u2b_offset": 0.0365,
+   "u1_density": 0.5551,
+   "u2_asymmetry": -0.6759,
+   "u2b_offset": 0.1703,
    "u3_hierarchy": 0.0,
-   "u4_alignment": 0.5,
-   "u5_module": 0.4,
+   "u4_alignment": 0.6667,
+   "u5_module": 0.8,
    "u6_curvature": 0.9998,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.5461
   },
+  "box_form": {
+   "u1_density": 0.8127,
+   "u2_asymmetry": -0.9867,
+   "u2b_offset": 0.0365
+  },
+  "ground": "#e8e2db",
+  "paper": "#e4e1dd",
   "colours": 5,
-  "align_lines": 4,
+  "align_lines": 3,
   "margin_ratio": 0.0157,
   "hier": {
    "head": 283.3,
@@ -365,29 +435,35 @@
   "module": {
    "size": null,
    "width": 0.8,
-   "gap": 0.0
+   "gap": null
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "12-glaser-dylan",
   "label": "일러스트·팝",
   "u": {
-   "u1_density": 0.9859,
-   "u2_asymmetry": -0.9796,
-   "u2b_offset": 0.0869,
+   "u1_density": 0.6252,
+   "u2_asymmetry": 0.9474,
+   "u2b_offset": 0.1428,
    "u3_hierarchy": 0.0,
    "u4_alignment": 0.5,
-   "u5_module": 1.0,
+   "u5_module": null,
    "u6_curvature": 0.9999,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.6745
   },
+  "box_form": {
+   "u1_density": 0.9859,
+   "u2_asymmetry": -0.9796,
+   "u2b_offset": 0.0869
+  },
+  "ground": "#34322f",
+  "paper": "#e1e1db",
   "colours": 14,
   "align_lines": 2,
   "margin_ratio": 0.0,
@@ -398,32 +474,39 @@
   },
   "module": {
    "size": null,
-   "width": 1.0,
+   "width": null,
    "gap": null
   },
   "missing": {
+   "u5_module": "not enough repeated sizes, widths or gaps",
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "13-sm-mmca2018",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.8987,
-   "u2_asymmetry": -0.9558,
-   "u2b_offset": 0.1009,
+   "u1_density": 0.4974,
+   "u2_asymmetry": 0.7588,
+   "u2b_offset": 0.038,
    "u3_hierarchy": 0.0,
-   "u4_alignment": 0.25,
+   "u4_alignment": 0.75,
    "u5_module": 0.4167,
    "u6_curvature": 1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.5929
   },
+  "box_form": {
+   "u1_density": 0.8987,
+   "u2_asymmetry": -0.9558,
+   "u2b_offset": 0.1009
+  },
+  "ground": "#009c8d",
+  "paper": "#feffff",
   "colours": 6,
-  "align_lines": 4,
+  "align_lines": 2,
   "margin_ratio": 0.0049,
   "hier": {
    "head": 166.7,
@@ -437,27 +520,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "14-sm-ungmang",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.8179,
-   "u2_asymmetry": -0.8796,
-   "u2b_offset": 0.0187,
+   "u1_density": 0.3452,
+   "u2_asymmetry": 0.373,
+   "u2b_offset": 0.0277,
    "u3_hierarchy": 0.8462,
-   "u4_alignment": 0.0,
-   "u5_module": 0.0,
+   "u4_alignment": 0.3333,
+   "u5_module": null,
    "u6_curvature": -0.0917,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.0618
   },
+  "box_form": {
+   "u1_density": 0.8179,
+   "u2_asymmetry": -0.8796,
+   "u2b_offset": 0.0187
+  },
+  "ground": "#fefefe",
+  "paper": "#ffffff",
   "colours": 4,
-  "align_lines": 4,
+  "align_lines": 3,
   "margin_ratio": 0.0189,
   "hier": {
    "head": 1031.8,
@@ -465,23 +554,23 @@
    "ratio": 6.5016
   },
   "module": {
-   "size": 0.0,
-   "width": 0.0,
+   "size": null,
+   "width": null,
    "gap": null
   },
   "missing": {
+   "u5_module": "not enough repeated sizes, widths or gaps",
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "15-sm-kap2023",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.6141,
-   "u2_asymmetry": -0.4287,
-   "u2b_offset": 0.0846,
+   "u1_density": 0.1066,
+   "u2_asymmetry": 0.893,
+   "u2b_offset": 0.1947,
    "u3_hierarchy": 0.0,
    "u4_alignment": 0.625,
    "u5_module": 0.4107,
@@ -490,6 +579,13 @@
    "u7b_contrast": null,
    "u8_fill": 0.0115
   },
+  "box_form": {
+   "u1_density": 0.6141,
+   "u2_asymmetry": -0.4287,
+   "u2b_offset": 0.0846
+  },
+  "ground": "#fefefe",
+  "paper": "#ffffff",
   "colours": 4,
   "align_lines": 4,
   "margin_ratio": 0.0159,
@@ -505,27 +601,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "16-ep-kkotgil",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.996,
-   "u2_asymmetry": -0.984,
-   "u2b_offset": 0.0868,
+   "u1_density": 0.6344,
+   "u2_asymmetry": 0.9132,
+   "u2b_offset": 0.0782,
    "u3_hierarchy": 0.8284,
-   "u4_alignment": 0.3913,
+   "u4_alignment": 0.5217,
    "u5_module": 0.6288,
    "u6_curvature": -1.0,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.6028
   },
+  "box_form": {
+   "u1_density": 0.996,
+   "u2_asymmetry": -0.984,
+   "u2b_offset": 0.0868
+  },
+  "ground": "#f2f2f2",
+  "paper": "#efefef",
   "colours": 7,
-  "align_lines": 15,
+  "align_lines": 12,
   "margin_ratio": 0.0,
   "hier": {
    "head": 238.9,
@@ -539,27 +641,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "17-ep-sap2021",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.8158,
-   "u2_asymmetry": -0.6668,
-   "u2b_offset": 0.0308,
+   "u1_density": 0.5387,
+   "u2_asymmetry": 0.0184,
+   "u2b_offset": 0.0118,
    "u3_hierarchy": 0.8925,
-   "u4_alignment": 0.1667,
+   "u4_alignment": 0.4167,
    "u5_module": 0.3542,
    "u6_curvature": 0.2099,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.9983
   },
+  "box_form": {
+   "u1_density": 0.8158,
+   "u2_asymmetry": -0.6668,
+   "u2b_offset": 0.0308
+  },
+  "ground": "#89a9d7",
+  "paper": "#ffffff",
   "colours": 5,
-  "align_lines": 11,
+  "align_lines": 8,
   "margin_ratio": 0.0087,
   "hier": {
    "head": 245.5,
@@ -573,27 +681,33 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  },
  {
   "id": "18-ep-pac-pcmf",
   "label": "한국 동시대",
   "u": {
-   "u1_density": 0.8701,
-   "u2_asymmetry": -0.7355,
-   "u2b_offset": 0.0927,
+   "u1_density": 0.726,
+   "u2_asymmetry": 0.1661,
+   "u2b_offset": 0.0776,
    "u3_hierarchy": 0.8913,
-   "u4_alignment": 0.3333,
+   "u4_alignment": 0.5,
    "u5_module": 0.2679,
    "u6_curvature": 0.9992,
    "u7a_weight": null,
    "u7b_contrast": null,
    "u8_fill": 0.9954
   },
+  "box_form": {
+   "u1_density": 0.8701,
+   "u2_asymmetry": -0.7355,
+   "u2b_offset": 0.0927
+  },
+  "ground": "#040303",
+  "paper": "#ffffff",
   "colours": 24,
-  "align_lines": 9,
+  "align_lines": 7,
   "margin_ratio": 0.0051,
   "hier": {
    "head": 93.8,
@@ -607,8 +721,7 @@
   },
   "missing": {
    "u7a_weight": "font_file not recorded for every text element",
-   "u7b_contrast": "font_file not recorded for every text element",
-   "u8_fill": "no rendered image given (--image)"
+   "u7b_contrast": "font_file not recorded for every text element"
   }
  }
 ]
