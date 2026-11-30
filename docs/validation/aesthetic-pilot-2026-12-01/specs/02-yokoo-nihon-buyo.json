@@ -1,0 +1,11 @@
+{"id": "02-yokoo", "title": "Nihon Buyo", "designer": "Tadanori Yokoo", "year": 1981,
+ "source": "https://www.moma.org/collection/works/7862", "label": "일본 회화·콜라주",
+ "natural": [1424, 2000], "img_rect": [186.7, 0, 613.3, 600], "physical_width_mm": 727,
+ "elements": [
+  ["image", "painting", 192, 5, 608, 595],
+  ["text", "title", 196, 8, 330, 18, {"size": 6, "chars": 9}],
+  ["text", "info-vertical", 594, 85, 609, 300, {"size": 6, "chars": 40}],
+  ["text", "info-vertical-2", 592, 390, 606, 470, {"size": 5, "chars": 20}],
+  ["text", "signature", 196, 525, 240, 545, {"size": 5, "chars": 10}]
+ ],
+ "pixels": {"paper": "#ededea", "u8_fill": 0.9647, "colours": 13}}

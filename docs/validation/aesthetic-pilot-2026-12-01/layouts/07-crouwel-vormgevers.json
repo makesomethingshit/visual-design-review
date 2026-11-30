@@ -1,0 +1,42 @@
+{
+ "canvas": {
+  "width": 1324,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 634
+ },
+ "elements": [
+  {
+   "id": "black-panel-0",
+   "kind": "shape",
+   "role": "black-panel",
+   "x": 11.3,
+   "y": 16.7,
+   "w": 1308.0,
+   "h": 983.3,
+   "radius": 0.0
+  },
+  {
+   "id": "info-1",
+   "kind": "text",
+   "role": "info",
+   "x": 21.4,
+   "y": 50.0,
+   "w": 964.3,
+   "h": 166.7,
+   "font_size": 66.7,
+   "chars": 45
+  },
+  {
+   "id": "title-2",
+   "kind": "text",
+   "role": "title",
+   "x": 21.4,
+   "y": 1016.7,
+   "w": 1057.7,
+   "h": 576.7,
+   "font_size": 266.7,
+   "chars": 10
+  }
+ ]
+}

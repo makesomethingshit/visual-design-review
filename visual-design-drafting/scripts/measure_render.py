@@ -31,7 +31,8 @@ COORDS = ("u1_density", "u2_asymmetry", "u2b_offset", "u3_hierarchy", "u4_alignm
           "u5_module", "u6_curvature", "u7a_weight", "u7b_contrast", "u8_fill")
 AXES = COORDS  # the names a 15-aesthetic.json target may use
 PAPER_TOL = 24        # u8: a pixel is not paper when a channel differs by more than this (0-255)
-COLOR_SHARE = 0.005   # colour count: a quantised colour counts when it covers at least 0.5%
+COLOR_SHARE = 0.005   # colour count: a merged colour counts when it covers at least 0.5%
+COLOR_MERGE = 48      # colour count: quantised colours this close (per channel) are one colour
 GLYPH_SIZE = 400      # u7: render size of the probe glyph in pixels
 KINDS = ("text", "image", "shape")
 PT_PER_MM = 72 / 25.4
@@ -281,7 +282,18 @@ def pixel_measures(image_path, layout):
         if max(abs(r - paper[0]), abs(g - paper[1]), abs(b - paper[2])) > PAPER_TOL:
             filled += 1
     total = iw * ih
-    colours = sum(1 for c in counts.values() if c / total >= COLOR_SHARE)
+    # merge quantised colours that differ by at most COLOR_MERGE per channel
+    # (most frequent first), so scan noise and gradients do not split a colour
+    merged = []
+    for key, count in sorted(counts.items(), key=lambda kv: -kv[1]):
+        centre = tuple(v * 17 + 8 for v in key)
+        for group in merged:
+            if max(abs(a - b) for a, b in zip(group[0], centre)) <= COLOR_MERGE:
+                group[1] += count
+                break
+        else:
+            merged.append([centre, count])
+    colours = sum(1 for _, c in merged if c / total >= COLOR_SHARE)
     return (filled / outside if outside else None), colours, (iw, ih)
 
 

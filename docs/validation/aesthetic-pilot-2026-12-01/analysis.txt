@@ -1,0 +1,59 @@
+| 포스터 | 분류 | u1 | u2 | u2b | u3 | u4 | u5 | u6 | u8 | 색 수 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 01-tanaka | 일본 기하 | 0.84 | -0.83 | 0.02 | 0.34 | 0.69 | 0.38 | -0.81 | 0.79 | 10 |
+| 02-yokoo | 일본 회화·콜라주 | 0.96 | -1.00 | 0.01 | 0.00 | 0.75 | 0.33 | -1.00 | 0.96 | 13 |
+| 03-mb-musica-viva | 스위스 | 0.70 | -0.57 | 0.18 | 0.00 | 0.47 | 0.79 | -1.00 | 0.30 | 4 |
+| 04-mb-tonhalle | 스위스 | 0.45 | 0.37 | 0.19 | 0.67 | 0.65 | 0.49 | -0.90 | 0.94 | 6 |
+| 05-hofmann-giselle | 스위스 | 0.87 | -0.65 | 0.07 | 0.93 | 0.50 | 0.00 | -1.00 | 0.99 | 6 |
+| 06-hofmann-plakate | 스위스 | 0.99 | -0.98 | 0.03 | 0.67 | 0.00 | 0.00 | 1.00 | 0.74 | 4 |
+| 07-crouwel-vormgevers | 스위스·네덜란드 그리드 | 0.72 | -0.73 | 0.21 | 0.75 | 0.50 | 0.00 | -1.00 | 0.64 | 5 |
+| 08-weingart-kunstkredit | 뉴웨이브·콜라주 | 0.96 | -0.87 | 0.02 | 0.85 | 0.50 | 0.10 | -1.00 | 0.85 | 6 |
+| 09-scher-noise | 표현 타이포 | 0.82 | -0.76 | 0.07 | 0.96 | 0.67 | 0.30 | -0.99 | 0.34 | 7 |
+| 10-scher-diva | 표현 타이포 | 0.80 | -0.79 | 0.12 | 0.55 | 0.50 | 0.20 | 1.00 | 0.88 | 13 |
+| 11-kamekura-tokyo | 일본 모던 | 0.81 | -0.99 | 0.04 | 0.00 | 0.50 | 0.40 | 1.00 | 0.55 | 5 |
+| 12-glaser-dylan | 일러스트·팝 | 0.99 | -0.98 | 0.09 | 0.00 | 0.50 | 1.00 | 1.00 | 0.67 | 14 |
+
+범위·표준편차
+u1_density min 0.45 max 0.99 sd 0.15 distinct 10
+u2_asymmetry min -1.00 max 0.37 sd 0.36 distinct 11
+u2b_offset min 0.01 max 0.21 sd 0.07 distinct 10
+u3_hierarchy min 0.00 max 0.96 sd 0.37 distinct 8
+u4_alignment min 0.00 max 0.75 sd 0.18 distinct 7
+u5_module min 0.00 max 1.00 sd 0.30 distinct 10
+u6_curvature min -1.00 max 1.00 sd 0.93 distinct 5
+u8_fill min 0.30 max 0.99 sd 0.22 distinct 12
+
+|r| ≥ 0.6 인 쌍
+u1_density ~ u2_asymmetry: r = -0.88
+u1_density ~ u2b_offset: r = -0.79
+u2_asymmetry ~ u2b_offset: r = 0.65
+u3_hierarchy ~ u5_module: r = -0.72
+
+표준화 거리: 같은 분류 평균 4.07 (n=19), 다른 분류 평균 3.99 (n=47)
+  01-tanaka → 최근접 02-yokoo
+  02-yokoo → 최근접 01-tanaka
+  03-mb-musica-viva → 최근접 07-crouwel-vormgevers
+  04-mb-tonhalle → 최근접 07-crouwel-vormgevers
+  05-hofmann-giselle → 최근접 08-weingart-kunstkredit
+  06-hofmann-plakate → 최근접 10-scher-diva
+  07-crouwel-vormgevers → 최근접 05-hofmann-giselle
+  08-weingart-kunstkredit → 최근접 05-hofmann-giselle
+  09-scher-noise → 최근접 01-tanaka
+  10-scher-diva → 최근접 11-kamekura-tokyo
+  11-kamekura-tokyo → 최근접 12-glaser-dylan
+  12-glaser-dylan → 최근접 11-kamekura-tokyo
+최근접 이웃이 같은 분류인 비율 5/12
+
+u4 허용 오차 민감도 (0.5% / 1% / 2%)
+01-tanaka-nihon-buyo [0.6923, 0.7692, 0.7692]
+02-yokoo-nihon-buyo [0.75, 0.75, 0.75]
+03-mueller-brockmann-musica-viva [0.4737, 0.4737, 0.6842]
+04-mueller-brockmann-tonhalle [0.65, 0.7, 0.8]
+05-hofmann-giselle [0.5, 0.5, 0.5]
+06-hofmann-gewerbemuseum [0.0, 0.0, 0.0]
+07-crouwel-vormgevers [0.5, 1.0, 1.0]
+08-weingart-kunstkredit [0.5, 0.6429, 0.7857]
+09-scher-noise [0.6667, 0.7333, 0.7333]
+10-scher-diva [0.5, 0.5, 0.8333]
+11-kamekura-tokyo [0.5, 0.6667, 0.6667]
+12-glaser-dylan [0.5, 0.5, 1.0]

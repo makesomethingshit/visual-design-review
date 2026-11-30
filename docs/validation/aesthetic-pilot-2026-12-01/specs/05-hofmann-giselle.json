@@ -1,0 +1,10 @@
+{"id": "05-hofmann-giselle", "title": "Giselle, Basler Freilichtspiele", "designer": "Armin Hofmann", "year": 1959,
+ "source": "https://www.moma.org/collection/works/6775", "label": "스위스",
+ "natural": [1418, 2000], "img_rect": [187.5, 0, 612.5, 600], "physical_width_mm": 901,
+ "note": "검정 전면 바탕은 요소로 넣지 않음. 세로로 세운 제목의 글자 크기는 가로 방향 대문자 폭으로 추정",
+ "elements": [
+  ["image", "dancer-photo", 330, 40, 612, 600],
+  ["text", "title-vertical", 200, 150, 345, 595, {"size": 140, "chars": 7}],
+  ["text", "info", 262, 5, 345, 90, {"size": 10, "chars": 70}]
+ ],
+ "pixels": {"paper": "#f5f5e4", "u8_fill": 0.9909, "colours": 6}}

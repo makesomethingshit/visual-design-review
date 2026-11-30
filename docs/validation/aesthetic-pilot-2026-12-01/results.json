@@ -1,0 +1,410 @@
+[
+ {
+  "id": "01-tanaka",
+  "label": "일본 기하",
+  "u": {
+   "u1_density": 0.8421,
+   "u2_asymmetry": -0.8288,
+   "u2b_offset": 0.0228,
+   "u3_hierarchy": 0.3433,
+   "u4_alignment": 0.6923,
+   "u5_module": 0.3788,
+   "u6_curvature": -0.8128,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.793
+  },
+  "colours": 10,
+  "align_lines": 5,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 53.3,
+   "body": 35.0,
+   "ratio": 1.5229
+  },
+  "module": {
+   "size": 0.0,
+   "width": 0.6364,
+   "gap": 0.5
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "02-yokoo",
+  "label": "일본 회화·콜라주",
+  "u": {
+   "u1_density": 0.9598,
+   "u2_asymmetry": -0.9964,
+   "u2b_offset": 0.0078,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.75,
+   "u5_module": 0.3333,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.9647
+  },
+  "colours": 13,
+  "align_lines": 2,
+  "margin_ratio": 0.01,
+  "hier": {
+   "head": 20.0,
+   "body": 20.0,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": 0.6667,
+   "width": null,
+   "gap": 0.0
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "03-mb-musica-viva",
+  "label": "스위스",
+  "u": {
+   "u1_density": 0.6971,
+   "u2_asymmetry": -0.5745,
+   "u2b_offset": 0.1819,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.4737,
+   "u5_module": 0.7937,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.3028
+  },
+  "colours": 4,
+  "align_lines": 11,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 26.7,
+   "body": 26.7,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": 1.0,
+   "width": 0.6667,
+   "gap": 0.7143
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "04-mb-tonhalle",
+  "label": "스위스",
+  "u": {
+   "u1_density": 0.4526,
+   "u2_asymmetry": 0.3706,
+   "u2b_offset": 0.1921,
+   "u3_hierarchy": 0.667,
+   "u4_alignment": 0.65,
+   "u5_module": 0.4899,
+   "u6_curvature": -0.9028,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.9438
+  },
+  "colours": 6,
+  "align_lines": 8,
+  "margin_ratio": 0.0162,
+  "hier": {
+   "head": 100.0,
+   "body": 33.3,
+   "ratio": 3.003
+  },
+  "module": {
+   "size": 0.5556,
+   "width": 0.2,
+   "gap": 0.7143
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "05-hofmann-giselle",
+  "label": "스위스",
+  "u": {
+   "u1_density": 0.8709,
+   "u2_asymmetry": -0.6519,
+   "u2b_offset": 0.0706,
+   "u3_hierarchy": 0.9286,
+   "u4_alignment": 0.5,
+   "u5_module": 0.0,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.9909
+  },
+  "colours": 6,
+  "align_lines": 2,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 466.7,
+   "body": 33.3,
+   "ratio": 14.015
+  },
+  "module": {
+   "size": 0.0,
+   "width": null,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "06-hofmann-plakate",
+  "label": "스위스",
+  "u": {
+   "u1_density": 0.9929,
+   "u2_asymmetry": -0.9813,
+   "u2b_offset": 0.0316,
+   "u3_hierarchy": 0.6667,
+   "u4_alignment": 0.0,
+   "u5_module": 0.0,
+   "u6_curvature": 1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.7426
+  },
+  "colours": 4,
+  "align_lines": 3,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 60.0,
+   "body": 20.0,
+   "ratio": 3.0
+  },
+  "module": {
+   "size": 0.0,
+   "width": null,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "07-crouwel-vormgevers",
+  "label": "스위스·네덜란드 그리드",
+  "u": {
+   "u1_density": 0.7161,
+   "u2_asymmetry": -0.7334,
+   "u2b_offset": 0.2066,
+   "u3_hierarchy": 0.7499,
+   "u4_alignment": 0.5,
+   "u5_module": 0.0,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.6419
+  },
+  "colours": 5,
+  "align_lines": 2,
+  "margin_ratio": 0.0035,
+  "hier": {
+   "head": 266.7,
+   "body": 66.7,
+   "ratio": 3.9985
+  },
+  "module": {
+   "size": 0.0,
+   "width": null,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "08-weingart-kunstkredit",
+  "label": "뉴웨이브·콜라주",
+  "u": {
+   "u1_density": 0.9619,
+   "u2_asymmetry": -0.8661,
+   "u2b_offset": 0.0194,
+   "u3_hierarchy": 0.8503,
+   "u4_alignment": 0.5,
+   "u5_module": 0.1032,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.8516
+  },
+  "colours": 6,
+  "align_lines": 8,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 120.9,
+   "body": 18.1,
+   "ratio": 6.6796
+  },
+  "module": {
+   "size": 0.1429,
+   "width": 0.1667,
+   "gap": 0.0
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "09-scher-noise",
+  "label": "표현 타이포",
+  "u": {
+   "u1_density": 0.8241,
+   "u2_asymmetry": -0.7574,
+   "u2b_offset": 0.0686,
+   "u3_hierarchy": 0.9625,
+   "u4_alignment": 0.6667,
+   "u5_module": 0.2991,
+   "u6_curvature": -0.9935,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.34
+  },
+  "colours": 7,
+  "align_lines": 6,
+  "margin_ratio": 0.0066,
+  "hier": {
+   "head": 533.3,
+   "body": 20.0,
+   "ratio": 26.665
+  },
+  "module": {
+   "size": 0.2308,
+   "width": 0.0,
+   "gap": 0.6667
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "10-scher-diva",
+  "label": "표현 타이포",
+  "u": {
+   "u1_density": 0.8009,
+   "u2_asymmetry": -0.7916,
+   "u2b_offset": 0.1176,
+   "u3_hierarchy": 0.5499,
+   "u4_alignment": 0.5,
+   "u5_module": 0.2,
+   "u6_curvature": 1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.8793
+  },
+  "colours": 13,
+  "align_lines": 4,
+  "margin_ratio": 0.0165,
+  "hier": {
+   "head": 133.3,
+   "body": 60.0,
+   "ratio": 2.2217
+  },
+  "module": {
+   "size": 0.2,
+   "width": null,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "11-kamekura-tokyo",
+  "label": "일본 모던",
+  "u": {
+   "u1_density": 0.8127,
+   "u2_asymmetry": -0.9867,
+   "u2b_offset": 0.0365,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.5,
+   "u5_module": 0.4,
+   "u6_curvature": 0.9998,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.5461
+  },
+  "colours": 5,
+  "align_lines": 4,
+  "margin_ratio": 0.0157,
+  "hier": {
+   "head": 283.3,
+   "body": 283.3,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": null,
+   "width": 0.8,
+   "gap": 0.0
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "12-glaser-dylan",
+  "label": "일러스트·팝",
+  "u": {
+   "u1_density": 0.9859,
+   "u2_asymmetry": -0.9796,
+   "u2b_offset": 0.0869,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.5,
+   "u5_module": 1.0,
+   "u6_curvature": 0.9999,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.6745
+  },
+  "colours": 14,
+  "align_lines": 2,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 150.0,
+   "body": 150.0,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": null,
+   "width": 1.0,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ }
+]

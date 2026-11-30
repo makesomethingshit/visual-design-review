@@ -1,0 +1,64 @@
+{
+ "canvas": {
+  "width": 1424,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 727
+ },
+ "elements": [
+  {
+   "id": "painting-0",
+   "kind": "image",
+   "role": "painting",
+   "x": 17.7,
+   "y": 16.7,
+   "w": 1388.6,
+   "h": 1966.7,
+   "radius": 0.0
+  },
+  {
+   "id": "title-1",
+   "kind": "text",
+   "role": "title",
+   "x": 31.0,
+   "y": 26.7,
+   "w": 447.3,
+   "h": 33.3,
+   "font_size": 20.0,
+   "chars": 9
+  },
+  {
+   "id": "info-vertical-2",
+   "kind": "text",
+   "role": "info-vertical",
+   "x": 1359.6,
+   "y": 283.3,
+   "w": 50.1,
+   "h": 716.7,
+   "font_size": 20.0,
+   "chars": 40
+  },
+  {
+   "id": "info-vertical-2-3",
+   "kind": "text",
+   "role": "info-vertical-2",
+   "x": 1352.9,
+   "y": 1300.0,
+   "w": 46.7,
+   "h": 266.7,
+   "font_size": 16.7,
+   "chars": 20
+  },
+  {
+   "id": "signature-4",
+   "kind": "text",
+   "role": "signature",
+   "x": 31.0,
+   "y": 1750.0,
+   "w": 146.9,
+   "h": 66.7,
+   "font_size": 16.7,
+   "chars": 10
+  }
+ ]
+}

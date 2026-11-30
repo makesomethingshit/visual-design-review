@@ -1,0 +1,12 @@
+{"id": "11-kamekura-tokyo", "title": "Tokyo 1964", "designer": "Yusaku Kamekura", "year": 1962,
+ "source": "https://www.moma.org/collection/works/8780", "label": "일본 모던",
+ "natural": [1082, 2000], "img_rect": [237.9, 0, 562.1, 600], "physical_width_mm": 550,
+ "note": "u8은 해와 오륜만이면 약 0.44로 예상되나 0.55가 나옴. 스캔의 종이 얼룩이 허용 24를 넘는 것으로 보임",
+ "elements": [
+  ["shape", "sun", 246, 10, 553, 315, {"radius": "full"}],
+  ["shape", "ring", 243, 318, 345, 410, {"radius": "full"}], ["shape", "ring", 350, 318, 450, 410, {"radius": "full"}],
+  ["shape", "ring", 455, 318, 557, 410, {"radius": "full"}], ["shape", "ring", 296, 368, 398, 460, {"radius": "full"}],
+  ["shape", "ring", 402, 368, 503, 460, {"radius": "full"}],
+  ["text", "title", 243, 505, 555, 588, {"size": 85, "chars": 9}]
+ ],
+ "pixels": {"paper": "#e4e1dd", "u8_fill": 0.5461, "colours": 5}}

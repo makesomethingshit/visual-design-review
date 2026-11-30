@@ -1,0 +1,22 @@
+{"id": "09-scher-noise", "title": "Bring in 'Da Noise Bring in 'Da Funk", "designer": "Paula Scher (Pentagram)", "year": 1995,
+ "source": "https://www.moma.org/collection/works/8838", "label": "표현 타이포",
+ "natural": [1354, 2000], "img_rect": [197.3, 0, 602.7, 600], "physical_width_mm": 765,
+ "elements": [
+  ["image", "dancer-cutout", 235, 20, 575, 585],
+  ["text", "bring-in", 233, 20, 360, 48, {"size": 30, "chars": 7}],
+  ["text", "da", 233, 95, 268, 140, {"size": 30, "chars": 3}],
+  ["text", "N", 268, 58, 360, 145, {"size": 110, "chars": 1}],
+  ["text", "oise", 360, 90, 460, 145, {"size": 50, "chars": 4}],
+  ["text", "bring-in-2", 233, 148, 410, 178, {"size": 30, "chars": 7}],
+  ["text", "starts", 413, 150, 460, 185, {"size": 12, "chars": 14}],
+  ["text", "da-2", 233, 185, 268, 215, {"size": 25, "chars": 3}],
+  ["text", "F", 233, 215, 300, 345, {"size": 160, "chars": 1}],
+  ["text", "unk", 300, 190, 400, 280, {"size": 80, "chars": 3}],
+  ["text", "3rd", 400, 185, 450, 225, {"size": 35, "chars": 3}],
+  ["text", "tagline", 440, 15, 598, 120, {"size": 18, "chars": 45}],
+  ["text", "credits", 545, 355, 600, 445, {"size": 6, "chars": 150}],
+  ["text", "public-theater", 545, 440, 598, 530, {"size": 30, "chars": 13}],
+  ["shape", "logo", 553, 540, 578, 565, {"radius": "full"}],
+  ["text", "address", 545, 567, 600, 585, {"size": 5, "chars": 40}]
+ ],
+ "pixels": {"paper": "#edebeb", "u8_fill": 0.34, "colours": 7}}

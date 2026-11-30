@@ -1,0 +1,152 @@
+{
+ "canvas": {
+  "width": 1411,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 728
+ },
+ "elements": [
+  {
+   "id": "title-0",
+   "kind": "text",
+   "role": "title",
+   "x": 13.4,
+   "y": 30.0,
+   "w": 297.6,
+   "h": 60.0,
+   "font_size": 53.3,
+   "chars": 9
+  },
+  {
+   "id": "info-1",
+   "kind": "text",
+   "role": "info",
+   "x": 13.4,
+   "y": 113.3,
+   "w": 444.7,
+   "h": 243.3,
+   "font_size": 35.0,
+   "chars": 70
+  },
+  {
+   "id": "black-top-2",
+   "kind": "shape",
+   "role": "black-top",
+   "x": 474.8,
+   "y": 0.0,
+   "w": 464.8,
+   "h": 500.0,
+   "radius": 0.0
+  },
+  {
+   "id": "cyan-sun-3",
+   "kind": "shape",
+   "role": "cyan-sun",
+   "x": 942.9,
+   "y": 83.3,
+   "w": 424.6,
+   "h": 416.7,
+   "radius": 208.3
+  },
+  {
+   "id": "black-left-4",
+   "kind": "shape",
+   "role": "black-left",
+   "x": 0.0,
+   "y": 500.0,
+   "w": 474.8,
+   "h": 1000.0,
+   "radius": 0.0
+  },
+  {
+   "id": "black-right-5",
+   "kind": "shape",
+   "role": "black-right",
+   "x": 939.6,
+   "y": 500.0,
+   "w": 471.4,
+   "h": 1000.0,
+   "radius": 0.0
+  },
+  {
+   "id": "purple-band-6",
+   "kind": "shape",
+   "role": "purple-band",
+   "x": 474.8,
+   "y": 500.0,
+   "w": 464.8,
+   "h": 253.3,
+   "radius": 0.0
+  },
+  {
+   "id": "eye-left-7",
+   "kind": "shape",
+   "role": "eye-left",
+   "x": 474.8,
+   "y": 753.3,
+   "w": 103.7,
+   "h": 120.0,
+   "radius": 51.9
+  },
+  {
+   "id": "eye-right-8",
+   "kind": "shape",
+   "role": "eye-right",
+   "x": 829.2,
+   "y": 753.3,
+   "w": 110.3,
+   "h": 120.0,
+   "radius": 55.1
+  },
+  {
+   "id": "blush-9",
+   "kind": "shape",
+   "role": "blush",
+   "x": 474.8,
+   "y": 860.0,
+   "w": 464.8,
+   "h": 113.3,
+   "radius": 0.0
+  },
+  {
+   "id": "mouth-10",
+   "kind": "shape",
+   "role": "mouth",
+   "x": 662.0,
+   "y": 1233.3,
+   "w": 86.9,
+   "h": 100.0,
+   "radius": 43.5
+  },
+  {
+   "id": "blue-tri-11",
+   "kind": "shape",
+   "role": "blue-tri",
+   "x": 0.0,
+   "y": 1500.0,
+   "w": 474.8,
+   "h": 500.0,
+   "radius": 0.0
+  },
+  {
+   "id": "green-tri-12",
+   "kind": "shape",
+   "role": "green-tri",
+   "x": 474.8,
+   "y": 1516.7,
+   "w": 464.8,
+   "h": 483.3,
+   "radius": 0.0
+  },
+  {
+   "id": "red-block-13",
+   "kind": "shape",
+   "role": "red-block",
+   "x": 939.6,
+   "y": 1493.3,
+   "w": 471.4,
+   "h": 496.7,
+   "radius": 0.0
+  }
+ ]
+}

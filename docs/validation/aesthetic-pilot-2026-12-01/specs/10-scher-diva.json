@@ -1,0 +1,14 @@
+{"id": "10-scher-diva", "title": "The Diva is Dismissed", "designer": "Paula Scher (Pentagram)", "year": 1994,
+ "source": "https://www.moma.org/collection/works/8837", "label": "표현 타이포",
+ "natural": [1312, 2000], "img_rect": [203.5, 0, 596.5, 600], "physical_width_mm": 765,
+ "note": "노란 전면 색면은 바탕이라 요소로 넣지 않음. 종이색은 가장자리 흰 띠에서 다시 잼(밝은 색 최빈값이 노랑을 잡음)",
+ "elements": [
+  ["image", "face-cutout", 255, 20, 555, 585, {"radius": "full"}],
+  ["text", "the-diva", 232, 300, 375, 450, {"size": 40, "chars": 18}],
+  ["text", "credit-band", 380, 320, 560, 440, {"size": 18, "chars": 50}],
+  ["text", "now-playing", 215, 455, 375, 580, {"size": 18, "chars": 30}],
+  ["text", "jenifer-lewis", 380, 430, 585, 585, {"size": 30, "chars": 40}],
+  ["text", "public-theater", 545, 10, 590, 155, {"size": 35, "chars": 13}],
+  ["text", "address", 545, 160, 590, 175, {"size": 5, "chars": 40}]
+ ],
+ "pixels": {"paper": "#e9e7de", "u8_fill": 0.8793, "colours": 13}}

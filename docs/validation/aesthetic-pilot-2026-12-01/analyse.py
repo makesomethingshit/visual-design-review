@@ -1,0 +1,54 @@
+import json, math, os, statistics as st, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "visual-design-drafting/scripts"))
+import measure_render as mr
+from pathlib import Path
+rows = json.load(open("results.json"))
+C = ["u1_density","u2_asymmetry","u2b_offset","u3_hierarchy","u4_alignment","u5_module","u6_curvature","u8_fill"]
+print("| 포스터 | 분류 | " + " | ".join(c.split("_")[0] for c in C) + " | 색 수 |")
+print("|" + " --- |" * (len(C) + 3))
+for r in rows:
+    print(f"| {r['id']} | {r['label']} | " + " | ".join(f"{r['u'][c]:.2f}" if r['u'][c] is not None else "—" for c in C) + f" | {r['colours']} |")
+# spread per coordinate
+print("\n범위·표준편차")
+for c in C:
+    v = [r['u'][c] for r in rows if r['u'][c] is not None]
+    print(c, "min %.2f max %.2f sd %.2f distinct %d" % (min(v), max(v), st.pstdev(v), len(set(round(x,2) for x in v))))
+# correlations
+def corr(a, b):
+    ma, mb = st.mean(a), st.mean(b); sa = math.sqrt(sum((x-ma)**2 for x in a)); sb = math.sqrt(sum((y-mb)**2 for y in b))
+    return sum((x-ma)*(y-mb) for x, y in zip(a, b)) / (sa*sb) if sa and sb else float('nan')
+print("\n|r| ≥ 0.6 인 쌍")
+for i, a in enumerate(C):
+    for b in C[i+1:]:
+        va = [r['u'][a] for r in rows]; vb = [r['u'][b] for r in rows]
+        rr = corr(va, vb)
+        if abs(rr) >= 0.6: print(f"{a} ~ {b}: r = {rr:.2f}")
+# label separation: standardized distance within vs between labels (group Swiss incl. Crouwel)
+groups = {"스위스": [], "일본": [], "기타": []}
+for r in rows:
+    g = "스위스" if "스위스" in r['label'] else "일본" if "일본" in r['label'] else "기타"
+    r['g'] = g
+z = {}
+for c in C:
+    v = [r['u'][c] for r in rows]; m, s = st.mean(v), st.pstdev(v) or 1
+    for r in rows: z.setdefault(r['id'], []).append((r['u'][c]-m)/s)
+def dist(a, b): return math.sqrt(sum((x-y)**2 for x, y in zip(z[a], z[b])))
+within, between = [], []
+for i, a in enumerate(rows):
+    for b in rows[i+1:]:
+        (within if a['g'] == b['g'] else between).append(dist(a['id'], b['id']))
+print("\n표준화 거리: 같은 분류 평균 %.2f (n=%d), 다른 분류 평균 %.2f (n=%d)" % (st.mean(within), len(within), st.mean(between), len(between)))
+# nearest neighbour label agreement
+hit = 0
+for a in rows:
+    nb = min((b for b in rows if b is not a), key=lambda b: dist(a['id'], b['id']))
+    hit += nb['g'] == a['g']
+    print(f"  {a['id']} → 최근접 {nb['id']}")
+print("최근접 이웃이 같은 분류인 비율 %d/12" % hit)
+# tolerance sensitivity for u4
+print("\nu4 허용 오차 민감도 (0.5% / 1% / 2%)")
+for p in sorted(Path("layouts").glob("*.json")):
+    lay = mr.load_layout(json.load(open(p)))
+    vals = [mr.measure(lay, align_tol=t)["u"]["u4_alignment"] for t in (0.005, 0.01, 0.02)]
+    print(p.stem, vals)

@@ -1,0 +1,184 @@
+{
+ "canvas": {
+  "width": 1354,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 765
+ },
+ "elements": [
+  {
+   "id": "dancer-cutout-0",
+   "kind": "image",
+   "role": "dancer-cutout",
+   "x": 125.9,
+   "y": 66.7,
+   "w": 1135.6,
+   "h": 1883.3,
+   "radius": 0.0
+  },
+  {
+   "id": "bring-in-1",
+   "kind": "text",
+   "role": "bring-in",
+   "x": 119.2,
+   "y": 66.7,
+   "w": 424.2,
+   "h": 93.3,
+   "font_size": 100.0,
+   "chars": 7
+  },
+  {
+   "id": "da-2",
+   "kind": "text",
+   "role": "da",
+   "x": 119.2,
+   "y": 316.7,
+   "w": 116.9,
+   "h": 150.0,
+   "font_size": 100.0,
+   "chars": 3
+  },
+  {
+   "id": "N-3",
+   "kind": "text",
+   "role": "N",
+   "x": 236.1,
+   "y": 193.3,
+   "w": 307.3,
+   "h": 290.0,
+   "font_size": 366.7,
+   "chars": 1
+  },
+  {
+   "id": "oise-4",
+   "kind": "text",
+   "role": "oise",
+   "x": 543.4,
+   "y": 300.0,
+   "w": 334.0,
+   "h": 183.3,
+   "font_size": 166.7,
+   "chars": 4
+  },
+  {
+   "id": "bring-in-2-5",
+   "kind": "text",
+   "role": "bring-in-2",
+   "x": 119.2,
+   "y": 493.3,
+   "w": 591.2,
+   "h": 100.0,
+   "font_size": 100.0,
+   "chars": 7
+  },
+  {
+   "id": "starts-6",
+   "kind": "text",
+   "role": "starts",
+   "x": 720.4,
+   "y": 500.0,
+   "w": 157.0,
+   "h": 116.7,
+   "font_size": 40.0,
+   "chars": 14
+  },
+  {
+   "id": "da-2-7",
+   "kind": "text",
+   "role": "da-2",
+   "x": 119.2,
+   "y": 616.7,
+   "w": 116.9,
+   "h": 100.0,
+   "font_size": 83.3,
+   "chars": 3
+  },
+  {
+   "id": "F-8",
+   "kind": "text",
+   "role": "F",
+   "x": 119.2,
+   "y": 716.7,
+   "w": 223.8,
+   "h": 433.3,
+   "font_size": 533.3,
+   "chars": 1
+  },
+  {
+   "id": "unk-9",
+   "kind": "text",
+   "role": "unk",
+   "x": 343.0,
+   "y": 633.3,
+   "w": 334.0,
+   "h": 300.0,
+   "font_size": 266.7,
+   "chars": 3
+  },
+  {
+   "id": "3rd-10",
+   "kind": "text",
+   "role": "3rd",
+   "x": 677.0,
+   "y": 616.7,
+   "w": 167.0,
+   "h": 133.3,
+   "font_size": 116.7,
+   "chars": 3
+  },
+  {
+   "id": "tagline-11",
+   "kind": "text",
+   "role": "tagline",
+   "x": 810.6,
+   "y": 50.0,
+   "w": 527.7,
+   "h": 350.0,
+   "font_size": 60.0,
+   "chars": 45
+  },
+  {
+   "id": "credits-12",
+   "kind": "text",
+   "role": "credits",
+   "x": 1161.3,
+   "y": 1183.3,
+   "w": 183.7,
+   "h": 300.0,
+   "font_size": 20.0,
+   "chars": 150
+  },
+  {
+   "id": "public-theater-13",
+   "kind": "text",
+   "role": "public-theater",
+   "x": 1161.3,
+   "y": 1466.7,
+   "w": 177.0,
+   "h": 300.0,
+   "font_size": 100.0,
+   "chars": 13
+  },
+  {
+   "id": "logo-14",
+   "kind": "shape",
+   "role": "logo",
+   "x": 1188.0,
+   "y": 1800.0,
+   "w": 83.5,
+   "h": 83.3,
+   "radius": 41.6
+  },
+  {
+   "id": "address-15",
+   "kind": "text",
+   "role": "address",
+   "x": 1161.3,
+   "y": 1890.0,
+   "w": 183.7,
+   "h": 60.0,
+   "font_size": 16.7,
+   "chars": 40
+  }
+ ]
+}

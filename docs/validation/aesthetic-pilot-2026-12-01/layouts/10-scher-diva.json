@@ -1,0 +1,86 @@
+{
+ "canvas": {
+  "width": 1312,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 765
+ },
+ "elements": [
+  {
+   "id": "face-cutout-0",
+   "kind": "image",
+   "role": "face-cutout",
+   "x": 171.9,
+   "y": 66.7,
+   "w": 1001.5,
+   "h": 1883.3,
+   "radius": 500.8
+  },
+  {
+   "id": "the-diva-1",
+   "kind": "text",
+   "role": "the-diva",
+   "x": 95.1,
+   "y": 1000.0,
+   "w": 477.4,
+   "h": 500.0,
+   "font_size": 133.3,
+   "chars": 18
+  },
+  {
+   "id": "credit-band-2",
+   "kind": "text",
+   "role": "credit-band",
+   "x": 589.2,
+   "y": 1066.7,
+   "w": 600.9,
+   "h": 400.0,
+   "font_size": 60.0,
+   "chars": 50
+  },
+  {
+   "id": "now-playing-3",
+   "kind": "text",
+   "role": "now-playing",
+   "x": 38.4,
+   "y": 1516.7,
+   "w": 534.1,
+   "h": 416.7,
+   "font_size": 60.0,
+   "chars": 30
+  },
+  {
+   "id": "jenifer-lewis-4",
+   "kind": "text",
+   "role": "jenifer-lewis",
+   "x": 589.2,
+   "y": 1433.3,
+   "w": 684.4,
+   "h": 516.7,
+   "font_size": 100.0,
+   "chars": 40
+  },
+  {
+   "id": "public-theater-5",
+   "kind": "text",
+   "role": "public-theater",
+   "x": 1140.1,
+   "y": 33.3,
+   "w": 150.2,
+   "h": 483.3,
+   "font_size": 116.7,
+   "chars": 13
+  },
+  {
+   "id": "address-6",
+   "kind": "text",
+   "role": "address",
+   "x": 1140.1,
+   "y": 533.3,
+   "w": 150.2,
+   "h": 50.0,
+   "font_size": 16.7,
+   "chars": 40
+  }
+ ]
+}

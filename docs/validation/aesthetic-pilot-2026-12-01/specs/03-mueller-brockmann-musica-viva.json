@@ -1,0 +1,16 @@
+{"id": "03-mb-musica-viva", "title": "Musica Viva (MoMA 7233; 인쇄 문구는 1959년 5월 공연)", "designer": "Josef Müller-Brockmann", "year": 1958,
+ "source": "https://www.moma.org/collection/works/7233", "label": "스위스",
+ "natural": [1423, 2000], "img_rect": [186.7, 0, 613.3, 600], "physical_width_mm": 905,
+ "elements": [
+  ["shape", "grey-tl", 190, 0, 305, 190], ["shape", "grey-tr", 490, 0, 612, 330],
+  ["shape", "grey-bl", 190, 315, 420, 600], ["shape", "grey-br", 430, 330, 612, 600],
+  ["shape", "sq", 589, 143, 603, 157], ["shape", "sq", 522, 203, 542, 222], ["shape", "sq", 410, 232, 424, 246],
+  ["shape", "sq", 366, 268, 386, 289], ["shape", "sq", 469, 262, 483, 275], ["shape", "sq", 477, 299, 491, 312],
+  ["shape", "sq", 329, 314, 343, 327], ["shape", "sq", 403, 328, 417, 342], ["shape", "sq", 432, 336, 453, 356],
+  ["shape", "sq", 366, 357, 387, 378], ["shape", "sq", 395, 380, 409, 393], ["shape", "sq", 336, 395, 350, 409],
+  ["text", "date", 200, 405, 290, 470, {"size": 8, "chars": 90}],
+  ["text", "credits", 205, 455, 340, 540, {"size": 8, "chars": 55}],
+  ["text", "programme", 255, 475, 385, 590, {"size": 8, "chars": 140}],
+  ["text", "tickets", 330, 535, 430, 600, {"size": 8, "chars": 80}]
+ ],
+ "pixels": {"paper": "#e8e6dd", "u8_fill": 0.3028, "colours": 4}}
