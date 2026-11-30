@@ -1,0 +1,40 @@
+id	style	title	ground	density	iou	kappa	offset	colours	colorfulness	saturation	hues	lum_contrast	edge_density	texture
+6423	사진 몽타주	Herbert Matter. Winterferien - Doppelte Ferien, Schweiz. 1936	#aeb1ac	0.6788	0.5564	0.0876	0.0798	7	0.08	0.1381	3	0.2255	0.1633	0.0165
+6775	사진 몽타주	Armin Hofmann. Giselle, Basler Freilichtspiele. 1959	#141210	0.3458	0.2602	0.0647	0.124	6	0.0398	0.1715	0	0.3198	0.1055	0.0176
+5323	사진 몽타주	Herbert Matter. Pontresina Engadin. 1935	#dcdfcd	0.8853	0.8335	0.1906	0.0846	10	0.1184	0.2016	2	0.2586	0.1441	0.0204
+5462	사진 몽타주	Herbert Matter. Für schöne Autofahrten die Schweiz. 1935	#e1e3d4	0.8076	0.7621	0.2628	0.0773	10	0.2317	0.2144	3	0.2686	0.175	0.0404
+8808	사진 몽타주	Josef Müller-Brockmann. Werner Bischof. 1957	#bdaf9b	0.777	0.8262	0.5233	0.2001	5	0.0814	0.161	0	0.3045	0.093	0.0041
+4853	사진 몽타주	Karl Gerstner. Auch Du bist Liberal. 1959	#bc6007	0.259	0.2058	0.067	0.1272	7	0.3457	0.9285	3	0.1022	0.0278	0.0136
+5969	사진 몽타주	Karl Gerstner. Gegen Siebenschläfer National Zeitung. 1959	#151517	0.3374	0.7674	0.7082	0.156	5	0.0464	0.1168	1	0.2307	0.1528	0.0483
+7848	기하 추상	Ikko Tanaka. Nihon Buyo. 1981	#ced1c5	0.7787	0.7866	0.4112	0.0688	10	0.3279	0.3323	5	0.341	0.0638	0.0018
+8782	기하 추상	Yusaku Kamekura. Peacefully Use Atomic Energy. 1956	#24404e	0.3059	0.3282	0.1802	0.0569	9	0.2691	0.5344	3	0.1479	0.1709	0.0856
+7233	기하 추상	Josef Müller-Brockmann. Musica Viva. 1958	#9f9eaa	0.6772	0.8209	0.633	0.1122	4	0.0607	0.0605	0	0.1459	0.0446	0.0016
+7722	기하 추상	Armin Hofmann. Ohr + Auge, Stadttheater Basel. 1952	#23221e	0.1207	0.1424	0.0835	0.148	6	0.0647	0.1033	0	0.1362	0.1345	0.1146
+8829	기하 추상	Emil Ruder. Joan Miró. 1956	#01626d	0.15	0.1711	0.098	0.1727	5	0.2934	0.9059	1	0.1298	0.0478	0.0028
+6313	기하 추상	Josef Müller-Brockmann. Frühjahrskonzert der Tonhalle-Gesellschaft. 1955	#1d1d1a	0.1475	0.2264	0.1595	0.1032	4	0.0157	0.0846	0	0.2122	0.0918	0.0063
+7767	기하 추상	Armin Hofmann. Plakate aus der Sammlung des Gewerbemuseums Basel. 1964	#c5251b	0.2943	0.1251	-0.0573	0.1779	4	0.4668	0.6579	1	0.2619	0.0691	0.0015
+8780	기하 추상	Yusaku Kamekura. Tokyo 1964. 1962	#e8e2db	0.5543	0.901	0.8394	0.1708	6	0.6466	0.4862	3	0.28	0.098	0.0003
+5253	기하 추상	Ikko Tanaka. 3rd International Biennial Exhibition of Prints in Tokyo. 1962	#202225	0.2666	0.4254	0.321	0.1313	7	0.1034	0.1797	2	0.2418	0.1147	0.0088
+6239	기하 추상	Josef Müller-Brockmann. Concert poster. 1953	#494949	0.1855	0.3202	0.2428	0.0258	4	0.0126	0.0074	0	0.2058	0.1016	0.0039
+4885	국제주의 타이포그래피	Josef Müller-Brockmann. Musica Viva. 1957	#887764	0.1221	0.2178	0.1635	0.0237	3	0.067	0.2595	2	0.0995	0.0784	0.0394
+6937	국제주의 타이포그래피	Wim Crouwel. Étienne Martin, Stedelijk Museum. 1963	#30281c	0.4041	0.8504	0.7996	0.0604	5	0.1806	0.4331	2	0.2431	0.0547	0.003
+5650	국제주의 타이포그래피	Josef Müller-Brockmann. Bauen in Unserer Zeit. 1955	#6d2f26	0.6288	0.6251	0.3075	0.1952	6	0.3037	0.6951	1	0.1375	0.0697	0.0284
+6257	국제주의 타이포그래피	Josef Müller-Brockmann. Poster for a concert at Tonhalle Zürich. 1953	#847f90	0.2581	0.2794	0.154	0.0944	6	0.0871	0.1472	0	0.1425	0.1187	0.0111
+8735	국제주의 타이포그래피	Wim Crouwel. Vorm Gevers, Stedelijk Museum. 1968	#1d1f1d	0.5414	0.6318	0.4144	0.2839	5	0.0236	0.0707	0	0.3516	0.14	0.0117
+8604	국제주의 타이포그래피	Wim Crouwel. Visuele Communicatie Nederland. 1969	#514847	0.4437	0.5616	0.3868	0.0957	10	0.3446	0.2184	2	0.1859	0.4117	0.0547
+6930	국제주의 타이포그래피	Wim Crouwel. Henri Michaux, Stedelijk Museum. 1964	#e6e1d2	0.1048	0.1859	0.1382	0.2507	5	0.0425	0.0885	0	0.175	0.0876	0.117
+8896	일러스트·사이키델릭	Wes Wilson. The Sound. 1966	#fc120d	0.6883	0.7482	0.4703	0.0425	12	0.5893	0.6643	5	0.2016	0.2231	0.0577
+8108	일러스트·사이키델릭	Milton Glaser. Dylan. 1966	#353330	0.6248	0.4687	0.0263	0.1423	15	0.1732	0.1777	4	0.3071	0.1151	0.0052
+8858	일러스트·사이키델릭	Wes Wilson. Jefferson Airplane, Grateful Dead. 1966	#210b3d	0.6155	0.7761	0.597	0.0259	7	0.4866	0.6529	3	0.2893	0.2985	0.0514
+8739	일러스트·사이키델릭	Victor Moscoso. Quick Silver Messenger Service. 1967	#f4d77d	0.8453	0.9339	0.7532	0.0216	10	0.4579	0.6465	3	0.2888	0.2257	0.0375
+7862	일러스트·사이키델릭	Tadanori Yokoo. Nihon Buyo. 1981	#ce7d6e	0.8229	0.7259	0.0889	0.0941	13	0.2895	0.4159	7	0.1926	0.0807	0.016
+5393	일러스트·사이키델릭	Victor Moscoso. Junior Wells and His Chicago Blues Band. 1966	#e36101	0.5315	0.6879	0.511	0.0667	8	0.5979	0.7485	4	0.0938	0.0248	0.0097
+8838	표현·포스트모던 타이포그래피	Paula Scher. Bring in 'Da Noise Bring in 'Da Funk. 1995	#eeebea	0.4378	0.4981	0.3027	0.2175	8	0.2062	0.2229	2	0.2871	0.1655	0.0108
+7085	표현·포스트모던 타이포그래피	Wolfgang Weingart. Das Schweizer Plakat. 1984	#a82c1a	0.9029	0.8617	0.2188	0.0203	10	0.2614	0.4567	2	0.208	0.1026	0.0362
+101455	표현·포스트모던 타이포그래피	Wolfgang Weingart. Kunsthalle Basel Kunstkredit 76-77. 1977	#31342f	0.6676	0.5582	0.1145	0.067	6	0.0127	0.0495	0	0.2867	0.1963	0.0353
+7177	표현·포스트모던 타이포그래피	April Greiman. Snow White + the Seven Pixels. 1986	#e7efeb	0.7026	0.5558	0.031	0.0695	17	0.5024	0.4701	3	0.1942	0.1392	0.0348
+451610	표현·포스트모던 타이포그래피	April Greiman. Workspace. 1987	#f7331f	0.8796	0.8062	0.0982	0.0432	24	0.473	0.4269	6	0.2804	0.1384	0.006
+8839	표현·포스트모던 타이포그래피	Paula Scher. Some People. 1994	#151514	0.4752	0.5191	0.3014	0.0801	9	0.3964	0.3215	3	0.2368	0.1816	0.0037
+8781	표현·포스트모던 타이포그래피	Yusaku Kamekura. SP A Great New '35'. 1957	#171a1b	0.4319	0.439	0.2257	0.0946	10	0.402	0.3541	4	0.265	0.1482	0.0023
+8837	표현·포스트모던 타이포그래피	Paula Scher. The Diva is Dismissed. 1994	#ebc42c	0.6449	0.8331	0.6816	0.0738	12	0.5677	0.7087	4	0.2779	0.1526	0.0049
+101351	표현·포스트모던 타이포그래피	Wolfgang Weingart. Didacta Eurodidac. 1980-81	#efe6e1	0.6828	0.5897	0.1481	0.0634	12	0.1912	0.1126	2	0.213	0.1944	0.0368
