@@ -1,0 +1,15 @@
+{"id": "15-sm-kap2023", "title": "Korea Artist Prize 2023 (올해의 작가상 2023)", "designer": "Sulki & Min (슬기와 민)", "year": 2023,
+ "source": "https://www.sulki-min.com/wp/korea-artist-prize-2023-poster/", "image_kind": "스튜디오 인쇄용 디지털 파일", "label": "한국 동시대",
+ "natural": [1684, 2384], "img_rect": [188.3, 0.4, 611.7, 599.6],
+ "elements": [
+  ["text", "artist-1", 205, 18, 580, 75, {"size": 32, "chars": 15}],
+  ["text", "artist-2", 205, 80, 500, 175, {"size": 32, "chars": 20}],
+  ["text", "artist-3", 205, 190, 595, 250, {"size": 32, "chars": 15}],
+  ["text", "artist-4", 205, 252, 515, 305, {"size": 32, "chars": 12}],
+  ["text", "title", 205, 360, 545, 540, {"size": 32, "chars": 30}],
+  ["text", "logo", 198, 570, 215, 592, {"size": 6, "chars": 4}],
+  ["text", "programme-note", 225, 572, 265, 592, {"size": 5, "chars": 25}],
+  ["text", "date-venue", 300, 570, 415, 592, {"size": 10, "chars": 40}],
+  ["shape", "sponsor-logos", 495, 573, 605, 588]
+ ],
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.0115, "colours": 4}}

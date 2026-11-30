@@ -12,37 +12,57 @@
 | 10-scher-diva | 표현 타이포 | 0.80 | -0.79 | 0.12 | 0.55 | 0.50 | 0.20 | 1.00 | 0.88 | 13 |
 | 11-kamekura-tokyo | 일본 모던 | 0.81 | -0.99 | 0.04 | 0.00 | 0.50 | 0.40 | 1.00 | 0.55 | 5 |
 | 12-glaser-dylan | 일러스트·팝 | 0.99 | -0.98 | 0.09 | 0.00 | 0.50 | 1.00 | 1.00 | 0.67 | 14 |
+| 13-sm-mmca2018 | 한국 동시대 | 0.90 | -0.96 | 0.10 | 0.00 | 0.25 | 0.42 | 1.00 | 0.59 | 6 |
+| 14-sm-ungmang | 한국 동시대 | 0.82 | -0.88 | 0.02 | 0.85 | 0.00 | 0.00 | -0.09 | 0.06 | 4 |
+| 15-sm-kap2023 | 한국 동시대 | 0.61 | -0.43 | 0.08 | 0.00 | 0.62 | 0.41 | -1.00 | 0.01 | 4 |
+| 16-ep-kkotgil | 한국 동시대 | 1.00 | -0.98 | 0.09 | 0.83 | 0.39 | 0.63 | -1.00 | 0.60 | 7 |
+| 17-ep-sap2021 | 한국 동시대 | 0.82 | -0.67 | 0.03 | 0.89 | 0.17 | 0.35 | 0.21 | 1.00 | 5 |
+| 18-ep-pac-pcmf | 한국 동시대 | 0.87 | -0.74 | 0.09 | 0.89 | 0.33 | 0.27 | 1.00 | 1.00 | 24 |
 
 범위·표준편차
-u1_density min 0.45 max 0.99 sd 0.15 distinct 10
-u2_asymmetry min -1.00 max 0.37 sd 0.36 distinct 11
-u2b_offset min 0.01 max 0.21 sd 0.07 distinct 10
-u3_hierarchy min 0.00 max 0.96 sd 0.37 distinct 8
-u4_alignment min 0.00 max 0.75 sd 0.18 distinct 7
-u5_module min 0.00 max 1.00 sd 0.30 distinct 10
-u6_curvature min -1.00 max 1.00 sd 0.93 distinct 5
-u8_fill min 0.30 max 0.99 sd 0.22 distinct 12
+u1_density min 0.45 max 1.00 sd 0.14 distinct 13
+u2_asymmetry min -1.00 max 0.37 sd 0.31 distinct 16
+u2b_offset min 0.01 max 0.21 sd 0.06 distinct 12
+u3_hierarchy min 0.00 max 0.96 sd 0.39 distinct 10
+u4_alignment min 0.00 max 0.75 sd 0.21 distinct 12
+u5_module min 0.00 max 1.00 sd 0.27 distinct 15
+u6_curvature min -1.00 max 1.00 sd 0.91 distinct 7
+u8_fill min 0.01 max 1.00 sd 0.30 distinct 17
 
 |r| ≥ 0.6 인 쌍
 u1_density ~ u2_asymmetry: r = -0.88
-u1_density ~ u2b_offset: r = -0.79
-u2_asymmetry ~ u2b_offset: r = 0.65
-u3_hierarchy ~ u5_module: r = -0.72
+u1_density ~ u2b_offset: r = -0.62
 
-표준화 거리: 같은 분류 평균 4.07 (n=19), 다른 분류 평균 3.99 (n=47)
+표준화 거리: 같은 분류 평균 3.95 (n=34), 다른 분류 평균 3.94 (n=119)
   01-tanaka → 최근접 02-yokoo
   02-yokoo → 최근접 01-tanaka
-  03-mb-musica-viva → 최근접 07-crouwel-vormgevers
+  03-mb-musica-viva → 최근접 15-sm-kap2023
   04-mb-tonhalle → 최근접 07-crouwel-vormgevers
   05-hofmann-giselle → 최근접 08-weingart-kunstkredit
-  06-hofmann-plakate → 최근접 10-scher-diva
+  06-hofmann-plakate → 최근접 17-ep-sap2021
   07-crouwel-vormgevers → 최근접 05-hofmann-giselle
   08-weingart-kunstkredit → 최근접 05-hofmann-giselle
   09-scher-noise → 최근접 01-tanaka
-  10-scher-diva → 최근접 11-kamekura-tokyo
-  11-kamekura-tokyo → 최근접 12-glaser-dylan
-  12-glaser-dylan → 최근접 11-kamekura-tokyo
-최근접 이웃이 같은 분류인 비율 5/12
+  10-scher-diva → 최근접 18-ep-pac-pcmf
+  11-kamekura-tokyo → 최근접 13-sm-mmca2018
+  12-glaser-dylan → 최근접 13-sm-mmca2018
+  13-sm-mmca2018 → 최근접 11-kamekura-tokyo
+  14-sm-ungmang → 최근접 06-hofmann-plakate
+  15-sm-kap2023 → 최근접 03-mb-musica-viva
+  16-ep-kkotgil → 최근접 09-scher-noise
+  17-ep-sap2021 → 최근접 18-ep-pac-pcmf
+  18-ep-pac-pcmf → 최근접 10-scher-diva
+최근접 이웃이 같은 분류인 비율 5/18
+계열 크기 {'일본': 3, '스위스': 5, '기타': 4, '한국': 6} 무작위 기대값 약 4.0/18
+슬기와 민 내부 4.32, 일상의실천 내부 2.62, 두 스튜디오 사이 3.99
+  u1_density     슬기와 민 [0.8987, 0.8179, 0.6141] | 일상의실천 [0.996, 0.8158, 0.8701]
+  u2_asymmetry   슬기와 민 [-0.9558, -0.8796, -0.4287] | 일상의실천 [-0.984, -0.6668, -0.7355]
+  u2b_offset     슬기와 민 [0.1009, 0.0187, 0.0846] | 일상의실천 [0.0868, 0.0308, 0.0927]
+  u3_hierarchy   슬기와 민 [0.0, 0.8462, 0.0] | 일상의실천 [0.8284, 0.8925, 0.8913]
+  u4_alignment   슬기와 민 [0.25, 0.0, 0.625] | 일상의실천 [0.3913, 0.1667, 0.3333]
+  u5_module      슬기와 민 [0.4167, 0.0, 0.4107] | 일상의실천 [0.6288, 0.3542, 0.2679]
+  u6_curvature   슬기와 민 [1.0, -0.0917, -1.0] | 일상의실천 [-1.0, 0.2099, 0.9992]
+  u8_fill        슬기와 민 [0.5929, 0.0618, 0.0115] | 일상의실천 [0.6028, 0.9983, 0.9954]
 
 u4 허용 오차 민감도 (0.5% / 1% / 2%)
 01-tanaka-nihon-buyo [0.6923, 0.7692, 0.7692]
@@ -57,3 +77,9 @@ u4 허용 오차 민감도 (0.5% / 1% / 2%)
 10-scher-diva [0.5, 0.5, 0.8333]
 11-kamekura-tokyo [0.5, 0.6667, 0.6667]
 12-glaser-dylan [0.5, 0.5, 1.0]
+13-sulki-min-mmca-2018 [0.25, 0.75, 1.0]
+14-sulki-min-ungmang [0.0, 0.3333, 0.3333]
+15-sulki-min-kap2023 [0.625, 0.625, 0.625]
+16-ep-kkotgil [0.3913, 0.5217, 0.7391]
+17-ep-sap2021 [0.1667, 0.4167, 0.6667]
+18-ep-pac-pcmf [0.3333, 0.5, 0.6667]

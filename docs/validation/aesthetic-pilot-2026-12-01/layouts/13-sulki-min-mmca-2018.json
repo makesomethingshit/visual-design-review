@@ -1,0 +1,63 @@
+{
+ "canvas": {
+  "width": 1684,
+  "height": 2381,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "distorted-letterforms-0",
+   "kind": "shape",
+   "role": "distorted-letterforms",
+   "x": 8.3,
+   "y": 337.3,
+   "w": 1647.5,
+   "h": 2023.8,
+   "radius": 823.8
+  },
+  {
+   "id": "institution-1",
+   "kind": "text",
+   "role": "institution",
+   "x": 87.7,
+   "y": 99.2,
+   "w": 1508.5,
+   "h": 178.6,
+   "font_size": 150.8,
+   "chars": 9
+  },
+  {
+   "id": "programme-kr-2",
+   "kind": "text",
+   "role": "programme-kr",
+   "x": 445.0,
+   "y": 349.2,
+   "w": 754.3,
+   "h": 166.7,
+   "font_size": 138.9,
+   "chars": 4
+  },
+  {
+   "id": "year-3",
+   "kind": "text",
+   "role": "year",
+   "x": 564.1,
+   "y": 555.6,
+   "w": 575.6,
+   "h": 158.7,
+   "font_size": 150.8,
+   "chars": 4
+  },
+  {
+   "id": "programme-en-4",
+   "kind": "text",
+   "role": "programme-en",
+   "x": 107.6,
+   "y": 1666.7,
+   "w": 1488.7,
+   "h": 595.2,
+   "font_size": 166.7,
+   "chars": 18
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{"id": "14-sm-ungmang", "title": "Ungmang (엉망)", "designer": "Sulki & Min (슬기와 민)", "year": 2018,
+ "source": "https://www.sulki-min.com/wp/ungmang-poster/", "image_kind": "스튜디오 인쇄용 디지털 파일", "label": "한국 동시대",
+ "natural": [1684, 2381], "img_rect": [187.9, 0, 612.1, 600],
+ "note": "대형 '엉망' 두 음절이 화면의 대부분. 텍스트 상자 밖만 재는 u8 정의상 0.06(여백과 로고만 남음)",
+ "elements": [
+  ["text", "title", 218, 20, 592, 540, {"size": 260, "chars": 2}],
+  ["text", "date", 282, 555, 602, 592, {"size": 40, "chars": 13}],
+  ["shape", "logo-circle", 198, 560, 228, 588, {"radius": "full"}],
+  ["shape", "logo-square", 232, 560, 268, 588]
+ ],
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.0618, "colours": 4}}

@@ -25,10 +25,9 @@ for i, a in enumerate(C):
         rr = corr(va, vb)
         if abs(rr) >= 0.6: print(f"{a} ~ {b}: r = {rr:.2f}")
 # label separation: standardized distance within vs between labels (group Swiss incl. Crouwel)
-groups = {"스위스": [], "일본": [], "기타": []}
 for r in rows:
-    g = "스위스" if "스위스" in r['label'] else "일본" if "일본" in r['label'] else "기타"
-    r['g'] = g
+    r['g'] = ("스위스" if "스위스" in r['label'] else "일본" if "일본" in r['label']
+              else "한국" if "한국" in r['label'] else "기타")
 z = {}
 for c in C:
     v = [r['u'][c] for r in rows]; m, s = st.mean(v), st.pstdev(v) or 1
@@ -45,7 +44,20 @@ for a in rows:
     nb = min((b for b in rows if b is not a), key=lambda b: dist(a['id'], b['id']))
     hit += nb['g'] == a['g']
     print(f"  {a['id']} → 최근접 {nb['id']}")
-print("최근접 이웃이 같은 분류인 비율 %d/12" % hit)
+print("최근접 이웃이 같은 분류인 비율 %d/%d" % (hit, len(rows)))
+sizes = {}
+for r in rows: sizes[r['g']] = sizes.get(r['g'], 0) + 1
+expect = sum(k * (k - 1) for k in sizes.values()) / (len(rows) - 1)
+print("계열 크기", sizes, "무작위 기대값 약 %.1f/%d" % (expect, len(rows)))
+# Korean studios: Sulki & Min vs Everyday Practice
+sm = [r for r in rows if r['id'].split('-')[1] == 'sm']; ep = [r for r in rows if r['id'].split('-')[1] == 'ep']
+if sm and ep:
+    w_sm = [dist(a['id'], b['id']) for i, a in enumerate(sm) for b in sm[i+1:]]
+    w_ep = [dist(a['id'], b['id']) for i, a in enumerate(ep) for b in ep[i+1:]]
+    btw = [dist(a['id'], b['id']) for a in sm for b in ep]
+    print("슬기와 민 내부 %.2f, 일상의실천 내부 %.2f, 두 스튜디오 사이 %.2f" % (st.mean(w_sm), st.mean(w_ep), st.mean(btw)))
+    for c in C:
+        print("  %-14s 슬기와 민 %s | 일상의실천 %s" % (c, [r['u'][c] for r in sm], [r['u'][c] for r in ep]))
 # tolerance sensitivity for u4
 print("\nu4 허용 오차 민감도 (0.5% / 1% / 2%)")
 for p in sorted(Path("layouts").glob("*.json")):

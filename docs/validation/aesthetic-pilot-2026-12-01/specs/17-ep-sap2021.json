@@ -1,0 +1,18 @@
+{"id": "17-ep-sap2021", "title": "SAP (Seoul Artists' Platform) 2021 쇼케이스 포스터", "designer": "Everyday Practice (일상의실천, 김어진)", "year": 2021,
+ "source": "https://a-g-i.org/design/sapseoul-artists-platform", "image_kind": "AGI 회원 페이지 이미지(평면 파일)", "label": "한국 동시대",
+ "natural": [1600, 2266], "img_rect": [188.3, 0, 611.7, 600],
+ "note": "파란 전면 바탕은 요소로 넣지 않음. 종이가 보이지 않아 종이색은 흰색으로 둠(그래서 u8이 거의 1)",
+ "elements": [
+  ["image", "panel-left", 225, 88, 350, 545], ["image", "panel-right", 445, 58, 565, 530],
+  ["shape", "curve-line", 205, 70, 555, 560, {"radius": "full"}],
+  ["shape", "sphere", 550, 228, 602, 280, {"radius": "full"}],
+  ["text", "S", 195, 8, 245, 60, {"size": 65, "chars": 1}], ["text", "A", 283, 8, 335, 60, {"size": 65, "chars": 1}],
+  ["text", "P", 420, 8, 470, 60, {"size": 65, "chars": 1}],
+  ["text", "programme", 250, 10, 295, 60, {"size": 11, "chars": 15}],
+  ["text", "dates", 315, 8, 425, 48, {"size": 20, "chars": 21}],
+  ["text", "title-kr", 470, 8, 602, 50, {"size": 20, "chars": 16}],
+  ["text", "artists", 568, 68, 608, 180, {"size": 7, "chars": 90}],
+  ["text", "platform-en", 440, 570, 605, 592, {"size": 18, "chars": 22}],
+  ["text", "logo", 198, 555, 235, 592, {"size": 10, "chars": 8}]
+ ],
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.9983, "colours": 5}}

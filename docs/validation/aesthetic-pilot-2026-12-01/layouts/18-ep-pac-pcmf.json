@@ -1,0 +1,147 @@
+{
+ "canvas": {
+  "width": 672,
+  "height": 952,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "forms-left-0",
+   "kind": "shape",
+   "role": "forms-left",
+   "x": 49.5,
+   "y": 153.5,
+   "w": 167.1,
+   "h": 528.9,
+   "radius": 83.5
+  },
+  {
+   "id": "forms-centre-1",
+   "kind": "shape",
+   "role": "forms-centre",
+   "x": 165.4,
+   "y": 85.3,
+   "w": 204.7,
+   "h": 861.6,
+   "radius": 102.3
+  },
+  {
+   "id": "forms-right-2",
+   "kind": "shape",
+   "role": "forms-right",
+   "x": 370.1,
+   "y": 255.9,
+   "w": 272.9,
+   "h": 691.0,
+   "radius": 136.4
+  },
+  {
+   "id": "forms-bottom-left-3",
+   "kind": "shape",
+   "role": "forms-bottom-left",
+   "x": 3.4,
+   "y": 614.2,
+   "w": 162.0,
+   "h": 324.2,
+   "radius": 81.0
+  },
+  {
+   "id": "capsules-4",
+   "kind": "shape",
+   "role": "capsules",
+   "x": 387.2,
+   "y": 85.3,
+   "w": 221.7,
+   "h": 179.1,
+   "radius": 89.5
+  },
+  {
+   "id": "PAC-5",
+   "kind": "text",
+   "role": "PAC",
+   "x": 11.9,
+   "y": 8.5,
+   "w": 98.9,
+   "h": 187.7,
+   "font_size": 93.8,
+   "chars": 3
+  },
+  {
+   "id": "presenter-kr-6",
+   "kind": "text",
+   "role": "presenter-kr",
+   "x": 139.9,
+   "y": 13.6,
+   "w": 102.3,
+   "h": 46.1,
+   "font_size": 20.5,
+   "chars": 10
+  },
+  {
+   "id": "season-en-7",
+   "kind": "text",
+   "role": "season-en",
+   "x": 250.7,
+   "y": 17.1,
+   "w": 230.3,
+   "h": 42.7,
+   "font_size": 20.5,
+   "chars": 45
+  },
+  {
+   "id": "tagline-en-8",
+   "kind": "text",
+   "role": "tagline-en",
+   "x": 557.7,
+   "y": 17.1,
+   "w": 105.7,
+   "h": 102.4,
+   "font_size": 17.1,
+   "chars": 55
+  },
+  {
+   "id": "vertical-name-9",
+   "kind": "text",
+   "role": "vertical-name",
+   "x": 617.4,
+   "y": 196.2,
+   "w": 42.6,
+   "h": 366.8,
+   "font_size": 20.5,
+   "chars": 25
+  },
+  {
+   "id": "title-10",
+   "kind": "text",
+   "role": "title",
+   "x": 165.4,
+   "y": 673.9,
+   "w": 349.6,
+   "h": 145.0,
+   "font_size": 51.2,
+   "chars": 12
+  },
+  {
+   "id": "dates-11",
+   "kind": "text",
+   "role": "dates",
+   "x": 131.3,
+   "y": 844.5,
+   "w": 494.6,
+   "h": 76.8,
+   "font_size": 37.5,
+   "chars": 40
+  },
+  {
+   "id": "info-12",
+   "kind": "text",
+   "role": "info",
+   "x": 8.5,
+   "y": 793.3,
+   "w": 71.6,
+   "h": 153.5,
+   "font_size": 10.2,
+   "chars": 80
+  }
+ ]
+}

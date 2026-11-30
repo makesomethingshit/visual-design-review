@@ -406,5 +406,209 @@
    "u7b_contrast": "font_file not recorded for every text element",
    "u8_fill": "no rendered image given (--image)"
   }
+ },
+ {
+  "id": "13-sm-mmca2018",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.8987,
+   "u2_asymmetry": -0.9558,
+   "u2b_offset": 0.1009,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.25,
+   "u5_module": 0.4167,
+   "u6_curvature": 1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.5929
+  },
+  "colours": 6,
+  "align_lines": 4,
+  "margin_ratio": 0.0049,
+  "hier": {
+   "head": 166.7,
+   "body": 166.7,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": 0.3333,
+   "width": null,
+   "gap": 0.5
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "14-sm-ungmang",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.8179,
+   "u2_asymmetry": -0.8796,
+   "u2b_offset": 0.0187,
+   "u3_hierarchy": 0.8462,
+   "u4_alignment": 0.0,
+   "u5_module": 0.0,
+   "u6_curvature": -0.0917,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.0618
+  },
+  "colours": 4,
+  "align_lines": 4,
+  "margin_ratio": 0.0189,
+  "hier": {
+   "head": 1031.8,
+   "body": 158.7,
+   "ratio": 6.5016
+  },
+  "module": {
+   "size": 0.0,
+   "width": 0.0,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "15-sm-kap2023",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.6141,
+   "u2_asymmetry": -0.4287,
+   "u2b_offset": 0.0846,
+   "u3_hierarchy": 0.0,
+   "u4_alignment": 0.625,
+   "u5_module": 0.4107,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.0115
+  },
+  "colours": 4,
+  "align_lines": 4,
+  "margin_ratio": 0.0159,
+  "hier": {
+   "head": 127.3,
+   "body": 127.3,
+   "ratio": 1.0
+  },
+  "module": {
+   "size": 0.5714,
+   "width": null,
+   "gap": 0.25
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "16-ep-kkotgil",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.996,
+   "u2_asymmetry": -0.984,
+   "u2b_offset": 0.0868,
+   "u3_hierarchy": 0.8284,
+   "u4_alignment": 0.3913,
+   "u5_module": 0.6288,
+   "u6_curvature": -1.0,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.6028
+  },
+  "colours": 7,
+  "align_lines": 15,
+  "margin_ratio": 0.0,
+  "hier": {
+   "head": 238.9,
+   "body": 41.0,
+   "ratio": 5.8268
+  },
+  "module": {
+   "size": 0.5909,
+   "width": null,
+   "gap": 0.6667
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "17-ep-sap2021",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.8158,
+   "u2_asymmetry": -0.6668,
+   "u2b_offset": 0.0308,
+   "u3_hierarchy": 0.8925,
+   "u4_alignment": 0.1667,
+   "u5_module": 0.3542,
+   "u6_curvature": 0.2099,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.9983
+  },
+  "colours": 5,
+  "align_lines": 11,
+  "margin_ratio": 0.0087,
+  "hier": {
+   "head": 245.5,
+   "body": 26.4,
+   "ratio": 9.2992
+  },
+  "module": {
+   "size": 0.375,
+   "width": 0.3333,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
+ },
+ {
+  "id": "18-ep-pac-pcmf",
+  "label": "한국 동시대",
+  "u": {
+   "u1_density": 0.8701,
+   "u2_asymmetry": -0.7355,
+   "u2b_offset": 0.0927,
+   "u3_hierarchy": 0.8913,
+   "u4_alignment": 0.3333,
+   "u5_module": 0.2679,
+   "u6_curvature": 0.9992,
+   "u7a_weight": null,
+   "u7b_contrast": null,
+   "u8_fill": 0.9954
+  },
+  "colours": 24,
+  "align_lines": 9,
+  "margin_ratio": 0.0051,
+  "hier": {
+   "head": 93.8,
+   "body": 10.2,
+   "ratio": 9.1961
+  },
+  "module": {
+   "size": 0.2857,
+   "width": 0.25,
+   "gap": null
+  },
+  "missing": {
+   "u7a_weight": "font_file not recorded for every text element",
+   "u7b_contrast": "font_file not recorded for every text element",
+   "u8_fill": "no rendered image given (--image)"
+  }
  }
 ]
