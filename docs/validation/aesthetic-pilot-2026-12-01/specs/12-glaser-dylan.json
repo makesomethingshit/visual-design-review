@@ -14,6 +14,6 @@
   ["image", "hair-illustration", 205, 5, 590, 370, {"radius": "full"}],
   ["text", "dylan", 408, 545, 572, 585, {"size": 45, "chars": 5}]
  ],
- "pixels": {"paper": "#e1e1db", "u8_fill": 0.6745, "colours": 14, "ground": "#34322f", "ground_band_share": 0.5, "density": 0.6252, "symmetry": 0.4691, "offset": 0.1428, "offset_xy": [-0.2, -0.03]},
+ "pixels": {"paper": "#e1e1db", "u8_fill": 0.6745, "colours": 14, "ground": "#34322f", "ground_band_share": 0.5, "density": 0.6252, "symmetry": 0.4691, "offset": 0.1428, "offset_xy": [-0.2, -0.03], "material": {"colorfulness": 0.1726, "saturation": 0.1791, "hues": 4, "lum_contrast": 0.3073, "edge_density": 0.117, "texture": 0.0048, "figure_interior": 0.5761, "stroke_weight": 0.1367, "stroke_contrast": 0.5122, "stroke_boxes": 1}},
  "image_url": "https://www.moma.org/media/W1siZiIsIjIxMTg4OCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=f3e81d8841f121af"
 }

@@ -185,6 +185,11 @@ def _groups(values, relative=None, absolute=None):
     return groups
 
 
+MATERIAL_SIZE = 400   # material: colour and texture are measured at this long side
+HUE_SAT, HUE_VAL, HUE_SHARE = 0.25, 0.2, 0.02  # hue families: S >= .25, V >= .2, a 30-degree bin with >= 2%
+EDGE_STEP = 48        # edge density: Sobel magnitude / 4 above this (0-255)
+MIN_FIGURE_SHARE = 0.01  # texture: fewer figure-interior pixels than this means flat (0)
+MIN_STROKE_PX = 16    # stroke: text boxes set smaller than this (image px) are skipped
 MIN_MODULE_ITEMS = 3  # u5: a part with fewer items says nothing about a module
 
 
@@ -263,6 +268,7 @@ def pixel_measures(image_path, layout):
     from PIL import Image  # optional dependency
     with Image.open(image_path) as img:
         img = img.convert("RGB")
+        full = img.copy()
         scale = 600 / max(img.size)
         if scale < 1:
             img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))),
@@ -300,6 +306,7 @@ def pixel_measures(image_path, layout):
     result = {"fill": (filled / outside if outside else None), "colours": colours, "size": (iw, ih),
               "ground": "#%02x%02x%02x" % tuple(round(v) for v in ground)}
     result.update(pixel_form(ink, iw, ih))
+    result["material"] = pixel_material(full, layout, ground)
     return result
 
 
@@ -383,6 +390,137 @@ def mirror_kappa(density, iou):
     return (iou - expected) / (1 - expected)
 
 
+def _median(values):
+    if not values:
+        return None
+    v = sorted(values)
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+def _runs(mask, w, h, horizontal):
+    out = []
+    outer, inner = (h, w) if horizontal else (w, h)
+    for o in range(outer):
+        n = 0
+        for i in range(inner):
+            if mask[o * w + i if horizontal else i * w + o]:
+                n += 1
+            elif n:
+                out.append(n)
+                n = 0
+        if n:
+            out.append(n)
+    return out
+
+
+def pixel_material(img, layout, ground):
+    """Material measures: colour, texture and stroke. img is the full-size RGB
+    PIL image, ground the form ground colour (r, g, b).
+
+    Not coordinates yet: they are recorded in coordinate_detail.material so the
+    pilot can test whether they separate styles (aesthetic-coordinates.md)."""
+    from PIL import Image
+    W, H = img.size
+    sx, sy = W / layout["width"], H / layout["height"]
+    scale = MATERIAL_SIZE / max(W, H)
+    small = img.resize((max(1, round(W * scale)), max(1, round(H * scale))), Image.LANCZOS) if scale < 1 else img
+    w, h = small.size
+    flat = getattr(small, "get_flattened_data", None)
+    d = list(flat() if flat else small.getdata())
+    n = w * h
+    texts = [(e["x"] * sx, e["y"] * sy, e["w"] * sx, e["h"] * sy, e["font_size"] * sy)
+             for e in layout["elements"] if e["kind"] == "text"]
+    k = w / W
+    text = bytearray(n)
+    for tx, ty, tw, th, _ in texts:
+        for y in range(max(0, math.floor(ty * k)), min(h, math.ceil((ty + th) * k))):
+            for x in range(max(0, math.floor(tx * k)), min(w, math.ceil((tx + tw) * k))):
+                text[y * w + x] = 1
+    # colour over all pixels (Hasler & Suesstrunk colourfulness, HSV saturation, hue families)
+    lum = [0.299 * r + 0.587 * g + 0.114 * b for r, g, b in d]
+    rg = [r - g for r, g, _ in d]
+    yb = [0.5 * (r + g) - b for r, g, b in d]
+    mrg, myb = sum(rg) / n, sum(yb) / n
+    vrg = sum(v * v for v in rg) / n - mrg * mrg
+    vyb = sum(v * v for v in yb) / n - myb * myb
+    colourfulness = (math.sqrt(max(0.0, vrg + vyb)) + 0.3 * math.sqrt(mrg * mrg + myb * myb)) / 255
+    sat_sum, bins = 0.0, [0] * 12
+    for r, g, b in d:
+        mx, mn = max(r, g, b), min(r, g, b)
+        sv = (mx - mn) / mx if mx else 0.0
+        sat_sum += sv
+        if sv >= HUE_SAT and mx / 255 >= HUE_VAL:
+            if mx == r:
+                hue = ((g - b) / (mx - mn) + 6) % 6
+            elif mx == g:
+                hue = (b - r) / (mx - mn) + 2
+            else:
+                hue = (r - g) / (mx - mn) + 4
+            bins[int(hue * 2) % 12] += 1
+    mean_l = sum(lum) / n
+    lum_contrast = math.sqrt(max(0.0, sum(v * v for v in lum) / n - mean_l * mean_l)) / 255
+    # edges outside text boxes; texture inside figures (pixel and 8 neighbours off the ground)
+    off = [max(abs(r - ground[0]), abs(g - ground[1]), abs(b - ground[2])) > PAPER_TOL for r, g, b in d]
+    local, edges, counted = [], 0, 0
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            p = y * w + x
+            if text[p]:
+                continue
+            counted += 1
+            gx = lum[p - w + 1] + 2 * lum[p + 1] + lum[p + w + 1] - lum[p - w - 1] - 2 * lum[p - 1] - lum[p + w - 1]
+            gy = lum[p + w - 1] + 2 * lum[p + w] + lum[p + w + 1] - lum[p - w - 1] - 2 * lum[p - w] - lum[p - w + 1]
+            if math.hypot(gx, gy) / 4 > EDGE_STEP:
+                edges += 1
+            near = [p + dy * w + dx for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+            if not all(off[q] for q in near):
+                continue
+            vals = [lum[q] for q in near]
+            m = sum(vals) / 9
+            local.append(math.sqrt(max(0.0, sum(v * v for v in vals) / 9 - m * m)) / 255)
+    interior = len(local) / n
+    texture = _median(local) if interior >= MIN_FIGURE_SHARE else 0.0
+    # stroke: horizontal ink runs ~ stem width, vertical runs ~ bar thickness, per text box at full size
+    fd = list(getattr(img, "get_flattened_data", img.getdata)())
+    sw = sc = sa = 0.0
+    boxes = 0
+    for tx, ty, tw, th, fpx in texts:
+        if fpx < MIN_STROKE_PX:
+            continue
+        x0, y0 = max(0, round(tx)), max(0, round(ty))
+        x1, y1 = min(W, round(tx + tw)), min(H, round(ty + th))
+        bw, bh = x1 - x0, y1 - y0
+        if bw < 4 or bh < 4:
+            continue
+        counts: dict = {}
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                r, g, b = fd[y * W + x]
+                key = (r >> 4, g >> 4, b >> 4)
+                counts[key] = counts.get(key, 0) + 1
+        bg = tuple(v * 17 + 8 for v in max(counts, key=counts.get))
+        mask = bytearray(bw * bh)
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                r, g, b = fd[y * W + x]
+                mask[(y - y0) * bw + x - x0] = max(abs(r - bg[0]), abs(g - bg[1]), abs(b - bg[2])) > COLOR_MERGE
+        stem, bar = _median(_runs(mask, bw, bh, True)), _median(_runs(mask, bw, bh, False))
+        if not stem or not bar:
+            continue
+        area = bw * bh
+        sw += area * stem / fpx
+        sc += area * min(1.0, max(0.0, 1 - bar / stem))
+        sa += area
+        boxes += 1
+    return {"colorfulness": _r(colourfulness), "saturation": _r(sat_sum / n),
+            "hues": sum(1 for v in bins if v / n >= HUE_SHARE), "lum_contrast": _r(lum_contrast),
+            "edge_density": _r(edges / counted if counted else 0.0), "texture": _r(texture),
+            "figure_interior": _r(interior),
+            "stroke_weight": _r(sw / sa) if sa else None, "stroke_contrast": _r(sc / sa) if sa else None,
+            "stroke_boxes": boxes}
+
+
 def apply_pixel_form(u, detail, px):
     """Replace the box form measures (u1, u2, u2b) with the pixel ones and set
     u8 and the colour count. px is a pixel_measures() result, or the same keys
@@ -402,6 +540,8 @@ def apply_pixel_form(u, detail, px):
     detail["form_source"] = "pixels"
     if px.get("ground"):
         detail["ground"] = px["ground"]
+    if px.get("material"):
+        detail["material"] = px["material"]
 
 
 def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol=0.01):

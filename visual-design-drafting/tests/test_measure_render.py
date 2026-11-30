@@ -257,6 +257,40 @@ class CoordinateTests(unittest.TestCase):
             self.assertEqual(m["u"]["u2_asymmetry"], -1.0)              # kappa 1: a mirror image
             self.assertAlmostEqual(m["u"]["u8_fill"], 0.84)             # u8 still counts the red against white paper
 
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_material_measures(self):
+        import random
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.png"
+            img = Image.new("RGB", (200, 200), "white")
+            draw = ImageDraw.Draw(img)
+            draw.rectangle([20, 20, 79, 79], fill=(220, 20, 20))           # flat red square
+            rnd = random.Random(1)
+            for y in range(100, 190):                                       # grey noise patch, larger than the square
+                for x in range(20, 80):
+                    v = rnd.randrange(60, 200)
+                    img.putpixel((x, y), (v, v, v))
+            for x in range(110, 190, 16):                                   # "text": 6px stems, 40px tall
+                draw.rectangle([x, 120, x + 5, 159], fill=(0, 0, 0))
+            img.save(path)
+            layout = boxes((110, 120, 80, 40, "text", {"font_size": 40}),
+                           (20, 20, 60, 60, "shape", {"radius": 0}), (20, 100, 60, 90, "image", {"radius": 0}), width=200, height=200)
+            mat = measure_render.measure(measure_render.load_layout(layout), image=path)["coordinate_detail"]["material"]
+            self.assertEqual(mat["hues"], 1)                                # only the red is saturated
+            self.assertGreater(mat["colorfulness"], 0.1)
+            self.assertGreater(mat["texture"], 0.05)                        # the noise patch
+            self.assertAlmostEqual(mat["stroke_weight"], 6 / 40, places=3)
+            self.assertEqual(mat["stroke_boxes"], 1)
+            flat = Image.new("RGB", (200, 200), "white")
+            ImageDraw.Draw(flat).rectangle([20, 20, 179, 179], fill=(0, 0, 0))
+            flat.save(path)
+            mat = measure_render.measure(measure_render.load_layout(boxes((20, 20, 160, 160, "shape", {"radius": 0}), width=200, height=200)),
+                                         image=path)["coordinate_detail"]["material"]
+            self.assertEqual(mat["texture"], 0.0)
+            self.assertEqual(mat["colorfulness"], 0.0)
+            self.assertEqual(mat["hues"], 0)
+
     def test_mirror_symmetry_is_corrected_for_chance(self):
         self.assertAlmostEqual(measure_render.mirror_kappa(0.5, 1.0), 1.0)
         # a random half-covered mask meets its mirror with IoU 1/3: that is chance, not symmetry

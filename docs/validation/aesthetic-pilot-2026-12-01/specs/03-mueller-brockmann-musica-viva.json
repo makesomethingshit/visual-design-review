@@ -30,6 +30,6 @@
   ["text", "programme", 255, 475, 385, 590, {"size": 8, "chars": 140}],
   ["text", "tickets", 330, 535, 430, 600, {"size": 8, "chars": 80}]
  ],
- "pixels": {"paper": "#e8e6dd", "u8_fill": 0.3028, "colours": 4, "ground": "#9f9eaa", "ground_band_share": 0.69, "density": 0.6794, "symmetry": 0.8213, "offset": 0.1129, "offset_xy": [-0.004, -0.16]},
+ "pixels": {"paper": "#e8e6dd", "u8_fill": 0.3028, "colours": 4, "ground": "#9f9eaa", "ground_band_share": 0.69, "density": 0.6794, "symmetry": 0.8213, "offset": 0.1129, "offset_xy": [-0.004, -0.16], "material": {"colorfulness": 0.0609, "saturation": 0.0607, "hues": 0, "lum_contrast": 0.1454, "edge_density": 0.0241, "texture": 0.0016, "figure_interior": 0.6217, "stroke_weight": 0.1873, "stroke_contrast": 0, "stroke_boxes": 4}},
  "image_url": "https://www.moma.org/media/W1siZiIsIjIxMTU0MSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=ac33d16e2224cdc8"
 }

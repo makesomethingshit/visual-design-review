@@ -19,6 +19,6 @@
   ["text", "date-venue", 300, 570, 415, 592, {"size": 10, "chars": 40}],
   ["shape", "sponsor-logos", 495, 573, 605, 588]
  ],
- "pixels": {"paper": "#ffffff", "u8_fill": 0.0115, "colours": 4, "ground": "#fefefe", "ground_band_share": 0.94, "density": 0.1066, "symmetry": 0.1068, "offset": 0.1947, "offset_xy": [-0.219, -0.167]},
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.0115, "colours": 4, "ground": "#fefefe", "ground_band_share": 0.94, "density": 0.1066, "symmetry": 0.1068, "offset": 0.1947, "offset_xy": [-0.219, -0.167], "material": {"colorfulness": 0, "saturation": 0, "hues": 0, "lum_contrast": 0.2307, "edge_density": 0.0173, "texture": 0.0, "figure_interior": 0.0012, "stroke_weight": 0.1175, "stroke_contrast": 0.022, "stroke_boxes": 8}},
  "image_url": "https://www.sulki-min.com/wp/wp-content/uploads/2024/08/KAP-poster-A1.png"
 }

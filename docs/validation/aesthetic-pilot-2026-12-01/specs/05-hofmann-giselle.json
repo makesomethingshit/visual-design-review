@@ -14,6 +14,6 @@
   ["text", "title-vertical", 200, 150, 345, 595, {"size": 140, "chars": 7}],
   ["text", "info", 262, 5, 345, 90, {"size": 10, "chars": 70}]
  ],
- "pixels": {"paper": "#f5f5e4", "u8_fill": 0.9909, "colours": 6, "ground": "#131210", "ground_band_share": 0.77, "density": 0.3464, "symmetry": 0.2622, "offset": 0.1243, "offset_xy": [-0.163, 0.065]},
+ "pixels": {"paper": "#f5f5e4", "u8_fill": 0.9909, "colours": 6, "ground": "#131210", "ground_band_share": 0.77, "density": 0.3464, "symmetry": 0.2622, "offset": 0.1243, "offset_xy": [-0.163, 0.065], "material": {"colorfulness": 0.0392, "saturation": 0.1708, "hues": 0, "lum_contrast": 0.3193, "edge_density": 0.0758, "texture": 0.0279, "figure_interior": 0.1675, "stroke_weight": 0.1433, "stroke_contrast": 0, "stroke_boxes": 2}},
  "image_url": "https://www.moma.org/media/W1siZiIsIjIyMTY3OSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=d03aeb219cafd9b2"
 }

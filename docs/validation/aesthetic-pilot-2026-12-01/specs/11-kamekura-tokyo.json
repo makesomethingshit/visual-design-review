@@ -18,6 +18,6 @@
   ["shape", "ring", 402, 368, 503, 460, {"radius": "full"}],
   ["text", "title", 243, 505, 555, 588, {"size": 85, "chars": 9}]
  ],
- "pixels": {"paper": "#e4e1dd", "u8_fill": 0.5461, "colours": 5, "ground": "#e8e2db", "ground_band_share": 0.83, "density": 0.5551, "symmetry": 0.9002, "offset": 0.1703, "offset_xy": [-0.001, -0.241]},
+ "pixels": {"paper": "#e4e1dd", "u8_fill": 0.5461, "colours": 5, "ground": "#e8e2db", "ground_band_share": 0.83, "density": 0.5551, "symmetry": 0.9002, "offset": 0.1703, "offset_xy": [-0.001, -0.241], "material": {"colorfulness": 0.6461, "saturation": 0.4856, "hues": 3, "lum_contrast": 0.2797, "edge_density": 0.0729, "texture": 0.0004, "figure_interior": 0.4406, "stroke_weight": 0.1518, "stroke_contrast": 0, "stroke_boxes": 1}},
  "image_url": "https://www.moma.org/media/W1siZiIsIjUzMDMyNCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=af37269b801fd4c6"
 }

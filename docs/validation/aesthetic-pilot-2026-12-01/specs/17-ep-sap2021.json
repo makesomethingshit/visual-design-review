@@ -24,6 +24,6 @@
   ["text", "platform-en", 440, 570, 605, 592, {"size": 18, "chars": 22}],
   ["text", "logo", 198, 555, 235, 592, {"size": 10, "chars": 8}]
  ],
- "pixels": {"paper": "#ffffff", "u8_fill": 0.9983, "colours": 5, "ground": "#89a9d7", "ground_band_share": 0.8, "density": 0.5387, "symmetry": 0.6785, "offset": 0.0118, "offset_xy": [0.008, -0.015]},
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.9983, "colours": 5, "ground": "#89a9d7", "ground_band_share": 0.8, "density": 0.5387, "symmetry": 0.6785, "offset": 0.0118, "offset_xy": [0.008, -0.015], "material": {"colorfulness": 0.173, "saturation": 0.2232, "hues": 1, "lum_contrast": 0.1518, "edge_density": 0.043, "texture": 0.0148, "figure_interior": 0.4688, "stroke_weight": 0.1857, "stroke_contrast": 0.1036, "stroke_boxes": 9}},
  "image_url": "https://a-g-i.s3.eu-west-3.amazonaws.com/KimEojin/_1600xAUTO_crop_center-center_75_none/SAP_Poster_1.jpg"
 }

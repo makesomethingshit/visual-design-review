@@ -35,6 +35,6 @@
   ["text", "syllable-ha", 530, 525, 570, 565, {"size": 40, "chars": 1}],
   ["text", "scattered-small", 200, 380, 600, 590, {"size": 12, "chars": 60}]
  ],
- "pixels": {"paper": "#efefef", "u8_fill": 0.6028, "colours": 7, "ground": "#f2f2f2", "ground_band_share": 0.36, "density": 0.6344, "symmetry": 0.4878, "offset": 0.0782, "offset_xy": [-0.006, -0.11]},
+ "pixels": {"paper": "#efefef", "u8_fill": 0.6028, "colours": 7, "ground": "#f2f2f2", "ground_band_share": 0.36, "density": 0.6344, "symmetry": 0.4878, "offset": 0.0782, "offset_xy": [-0.006, -0.11], "material": {"colorfulness": 0.1318, "saturation": 0.0252, "hues": 1, "lum_contrast": 0.3033, "edge_density": 0.2366, "texture": 0.0511, "figure_interior": 0.2773, "stroke_weight": 0.0752, "stroke_contrast": 0.0298, "stroke_boxes": 23}},
  "image_url": "https://everyday-practice.com/wp-content/uploads/2026/08/Kkotgil_001.jpg"
 }

@@ -18,6 +18,6 @@
   ["text", "public-theater", 545, 10, 590, 155, {"size": 35, "chars": 13}],
   ["text", "address", 545, 160, 590, 175, {"size": 5, "chars": 40}]
  ],
- "pixels": {"paper": "#e9e7de", "u8_fill": 0.8793, "colours": 13, "ground": "#e8c024", "ground_band_share": 0.91, "density": 0.6309, "symmetry": 0.8358, "offset": 0.0742, "offset_xy": [0.01, -0.104]},
+ "pixels": {"paper": "#e9e7de", "u8_fill": 0.8793, "colours": 13, "ground": "#e8c024", "ground_band_share": 0.91, "density": 0.6309, "symmetry": 0.8358, "offset": 0.0742, "offset_xy": [0.01, -0.104], "material": {"colorfulness": 0.5644, "saturation": 0.7058, "hues": 4, "lum_contrast": 0.2764, "edge_density": 0.0661, "texture": 0.0032, "figure_interior": 0.3435, "stroke_weight": 0.3433, "stroke_contrast": 0.1825, "stroke_boxes": 6}},
  "image_url": "https://www.moma.org/media/W1siZiIsIjUzMDM5MCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=740e0115ee466359"
 }
