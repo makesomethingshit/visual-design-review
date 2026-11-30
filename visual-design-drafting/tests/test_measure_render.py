@@ -179,6 +179,15 @@ class CoordinateTests(unittest.TestCase):
         centred = boxes((40, 0, 20, 10, "shape"), (30, 20, 40, 10, "shape"), (45, 40, 10, 10, "shape"))
         self.assertEqual(measured(centred)["u"]["u4_alignment"], 1.0)
 
+    def test_alignment_is_graded(self):
+        def jittered(dx):
+            return boxes((10, 10, 30, 10, "shape"), (10 + dx, 30, 30, 10, "shape"), (10, 50, 30, 10, "shape"))
+        vals = [measured(jittered(dx))["u"]["u4_alignment"] for dx in (0, 1, 2, 3, 6)]
+        self.assertEqual(vals[0], 1.0)
+        self.assertTrue(all(a > b for a, b in zip(vals, vals[1:-1])), vals)   # falls step by step
+        self.assertAlmostEqual(vals[-1], round(2 / 3, 4))                     # beyond 5% one element is unaligned
+        self.assertEqual(measured(jittered(6))["coordinate_detail"]["alignment_line_score"], 0.5)
+
     def test_module_counts_distinct_values(self):
         regular = boxes(*[(10, 10 + 20 * i, 30, 10, "shape") for i in range(4)])
         m = measured(regular)

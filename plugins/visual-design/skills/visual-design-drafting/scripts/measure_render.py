@@ -185,6 +185,7 @@ def _groups(values, relative=None, absolute=None):
     return groups
 
 
+ALIGN_SCALE = 0.05    # u4: an edge this far (share of width) from its nearest partner counts as unaligned
 MATERIAL_SIZE = 400   # material: colour and texture are measured at this long side
 HUE_SAT, HUE_VAL, HUE_SHARE = 0.25, 0.2, 0.02  # hue families: S >= .25, V >= .2, a 30-degree bin with >= 2%
 EDGE_STEP = 48        # edge density: Sobel magnitude / 4 above this (0-255)
@@ -579,9 +580,19 @@ def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol
     if len(elements) < 2:
         u["u4_alignment"], missing["u4_alignment"] = None, "fewer than two elements"
     else:
+        # graded: how far each element's left, centre or right edge is from the
+        # nearest same-kind edge of another element, against ALIGN_SCALE of the width.
+        # The line count K stays for H-ALIGN-LINES; as a coordinate it saturates
+        # at the first misalignment (axis validity test, 2026-12-01).
+        anchors = [(e["x"], e["x"] + e["w"] / 2, e["x"] + e["w"]) for e in elements]
+        gaps = []
+        for i, a in enumerate(anchors):
+            d = min(abs(a[k] - b[k]) for j, b in enumerate(anchors) if j != i for k in range(3))
+            gaps.append(min(1.0, max(0.0, d - align_tol * width) / (ALIGN_SCALE * width)))
+        u["u4_alignment"] = 1 - sum(gaps) / len(gaps)
         lines = _alignment_lines(elements, align_tol * width)
-        u["u4_alignment"] = 1 - (len(lines) - 1) / (len(elements) - 1)
         detail["alignment_lines"] = [_r(v) for v in lines]
+        detail["alignment_line_score"] = _r(1 - (len(lines) - 1) / (len(elements) - 1))
 
     parts = {}
     sizes = [e["font_size"] for e in texts]
