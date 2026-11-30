@@ -1,23 +1,45 @@
 # 미학 축의 원문 확보와 12축 분류 가설 (2026-12-01)
 
-레벨 2의 계산 축(`visual-design-drafting/references/aesthetic-axes.md`, `scripts/measure_render.py`)이 기대는 원문을 확보해 식을 대조하고, 아키텍처 문서(2026-11-30)의 12축을 어떻게 나눌지에 대한 경쟁 가설을 정리한다. 원문은 저장소에 복사하지 않고 위치와 확인한 내용만 적는다.
+레벨 2의 계산 축(`visual-design-drafting/references/aesthetic-axes.md`, `scripts/measure_render.py`)이 기대는 원문과 사용자 참고문헌 15편의 원문 상태를 등록하고 식을 대조하며, 아키텍처 문서(2026-11-30)의 12축을 어떻게 나눌지에 대한 경쟁 가설을 정리한다. 원문은 저장소에 복사하지 않고 위치와 확인한 내용만 적는다.
 
 ## 1부. 원문 확보
 
-### 1.1 확보 상태
+### 1.1 원문 등록부
 
-| 문헌 | 접근 | 위치 | 확인한 것 |
+상태 어휘: **열람** = 이 작업에서 전문을 열어 내용을 확인함. **공개·미열람** = 공개 전문이 있으나 이 작업 환경에서 열지 못함(봇 차단·승인 대기). **대체본** = 논문은 유료이고 같은 내용의 공개 문서(특허 등)로 확인함. **유료** = 공개 전문을 찾지 못함, 기관 접근이나 저자 요청이 필요함. 작업 공간 셸은 외부 사이트에 닿지 않아 PDF 파일 자체는 저장하지 않았다. 저장소에도 원문을 복사하지 않는다.
+
+#### 사용자 참고문헌 15편
+
+| 문헌 | 상태 | 위치 | 확인한 것 |
 | --- | --- | --- | --- |
-| Schölgens, Müller, Bauer, Tilly, Schoder 2016, DocEng, pp. 21–30 | 저자 공개 accepted version | chbeu.github.io/publications/schoelgens-2016-aesthetics/ | 식은 싣지 않고 Ngo·Harrington을 가리킴. 브로슈어 37권 744쪽에 36개 척도 적용. 운영화 교훈(아래 1.3) |
-| Ngo, Byrne 2001, Int. J. Appl. Math. Comput. Sci. 11(2), 515–535 | 공개 PDF | zbc.uz.zgora.pl 저장소 | Balance, Equilibrium, Unity, Proportion, Simplicity, Density, Economy의 식(1)~(21) |
-| Ngo, Teo, Byrne 2000, Visual Mathematics 2(4) | 공개 HTML(식은 그림) | mi.sanu.ac.rs/vismath/ngo/ | 14개 척도의 변수 정의와 식 번호. Symmetry·Sequence·Cohesion·Regularity·Homogeneity·Rhythm의 식 본문은 그림이라 텍스트로 대조하지 못함 |
-| Ngo, Teo, Byrne 2003, Information Sciences 152, 25–46 | 출판사 유료, 기관 저장소는 직원 전용 | doi:10.1016/S0020-0255(02)00404-8 | 미확보. 2000·2001 논문과 같은 척도군 |
-| Harrington, Naveda, Jones, Roetling, Thakkar 2004, DocEng | 논문은 유료. 같은 내용의 Xerox 특허 공개 | US 7,092,552 등 | balance(VOB·VLR), uniformity, white-space fraction, trapped white space, alignment 히스토그램, regularity, page security, proportion의 식 |
-| O'Donovan, Agarwala, Hertzmann 2014, IEEE TVCG 20(8), 1200–1213 | 저자 공개 부록 | dgp.toronto.edu/~donovan/layout/appendix.pdf | 에너지 항 전체(정렬, 대칭, 강조, 여백, 간격, 겹침, 경계, 흐름, 크기). 일부 식은 추출이 깨져 문맥으로 복원된 것 |
-| Balinsky, Wiley, Roberts 2009, DocEng, pp. 56–65 | 논문은 유료. 같은 내용의 HP 특허 출원 공개 | US 2011/0035661 | 정렬선의 무게·강도, 페이지 연결 그래프, 격자 규칙성, 격자 비례. 단일 결합식은 없음 |
-| Johannessen 2022, Information Design Journal 27(3), 278–294 | 유료, 초록만 | doi:10.1075/idj.21005.joh | 변별 자질 8개의 이름(무게·긴장·대비·방향·확장·기울기·연결·곡률)과 PCA 사용. 측정 방법은 미확보 |
-| Saadi, Yang, Chong 2023, IDETC | 공개(NSF PAR) | par.nsf.gov/servlets/purl/10475564 | 통사적 형태 속성 67개(7범주), 실험 4속성, 선호 일관성 결과 |
-| An et al. 2026, ICLR (AesEval-Bench) | arXiv 공개 | arxiv.org/abs/2603.01083 | 4차원 12지표 정의, 모델별 정답률 |
+| Saadi, Yang, Chong 2023, IDETC, "Form Attributes to Measure and Understand Aesthetic Preferences" | 열람 | par.nsf.gov/servlets/purl/10475564 (MIT DSpace 1721.1/154876) | 통사 속성 67개·7범주(복잡도·치수·응집·곡률·질감·강도·색), 실험 4속성(폭·길이·곡률·복잡도), 118명, 제품 간 선호 일관성 61.3%(곡률 70.7%). 속성 목록 표 본문은 추출되지 않음 |
+| Lenau & Boelskifte 2004 | 미식별 | — | 2004년 논문의 정확한 제목을 찾지 못함. 같은 저자의 공개본: Nordes 2005 "Verbal communication of semantic content in products"(archive.nordes.org, DRS 디지털 라이브러리 doi:10.21606/nordes.2005.059), Johnson·Lenau·Ashby ICED 2003 "The aesthetic and perceived attributes of products"(Design Society 공개). 원 서지 정보가 필요함 |
+| Johannessen, Qwist, Buch 2022, Information Design Journal 27(3), 278–294 | 유료 + 공개·미열람 | 출판사 doi:10.1075/idj.21005.joh(초록만). 저자 프리프린트: ResearchGate(봇 차단). 코드·데이터: Zenodo doi:10.5281/zenodo.7186968 (cmjohannessen/quali-font, 승인 대기로 못 엶) | 변별 자질 8개(무게·긴장·대비·방향·확장·기울기·연결·곡률)와 PCA. 측정 방법은 미확인 |
+| Schölgens, Müller, Bauer, Tilly, Schoder 2016, DocEng, pp. 21–30 | 열람 | 저자 공개 accepted version, chbeu.github.io/publications/schoelgens-2016-aesthetics/ | 식은 싣지 않고 Ngo·Harrington을 가리킴. 브로슈어 37권 744쪽, 36개 척도. 운영화 교훈(1.3) |
+| An et al. 2026, ICLR, AesEval-Bench | 열람 | arxiv.org/abs/2603.01083 | 4차원 12지표 정의, 최고 정답률 0.7252(GPT-5), 추론 모델 이점 없음, 사람 기준선 없음 |
+| Gips & Stiny 1975, IJCAI, "Artificial Intelligence and Aesthetics", pp. 907–910 | 열람 | ijcai.org/proceedings/1975/0143.pdf | 미학 체계 = 해석·참조 판정·평가·평가 비교의 네 알고리즘. 평가식은 이 논문에 없고 후속 문헌으로 미룸. 같은 저자의 책 Algorithmic Aesthetics(1978)는 위키백과 외부 링크에 전문 공개본이 있다고 표시됨(주소 미확인) |
+| Graf 1992, DFKI RR-92-15, "Constraint-Based Graphical Layout of Multimodal Presentations" | 열람 | publikationen.sulb.uni-saarland.de (doi:10.22028/D291-24845). 후속 RR-93-41 LayLab도 공개 | 제약 강도 계층(필수·선택·기본값), 두 해결기(SIVAS 증분 계층 해결기, FIDOS 유한 영역 해결기), 정렬·그룹·대칭·근접을 강도가 다른 제약으로 표현 |
+| Glez-Morcillo et al. 2010, IAAI/AAAI 24(2), 1775–1780, Gaudii | 공개·미열람 | ojs.aaai.org/index.php/AAAI/article/view/18811 (봇 차단). doi:10.1609/aaai.v24i2.18811 | 진화 계산 + 퍼지 규칙으로 포스터 생성. 규칙 수 등 세부는 2차 요약만 있어 미확인 |
+| O'Donovan, Agarwala, Hertzmann 2014, IEEE TVCG 20(8), 1200–1213 | 부록 열람, 본문 미열람 | 부록: dgp.toronto.edu/~donovan/layout/appendix.pdf. 본문은 IEEE 유료, 저자 페이지 링크 미확인 | 에너지 항 전체 식(1.2) |
+| Lu, Yang, Zeng, Guo 2025, IEEE QRS-C, pp. 426–433, "A Translation Engine for Mapping User Intent to Design Artifacts via Aesthetic Rule Compilation" | 유료 | doi:10.1109/QRS-C65679.2025.00060 | 서지만 확인. 본문 수치(사용자 목록의 "RAcc 94.97%"가 이 논문 것인지 포함) 미확인 |
+| Kong et al. 2023, IEEE TVCG 29(6), 3093–3104, Aesthetics++ | 유료 | doi:10.1109/TVCG.2022.3151617. Microsoft Research 페이지는 초록만 | 디자인 원칙으로 후보를 만들고 사람 선호로 학습한 순위 모델로 고르는 2단계 |
+| Xu, Shi, Hu, Fu, Huang, GTLayout | 공개·미열람 | 학회판 2024(LNCS, doi:10.1007/978-981-97-2092-7_7, 유료). 확장판 Computational Visual Media 12(3), 677–699, 2026, CC BY 4.0 (sciopen.com, PDF 23 MB) | 일반 트리 + 재귀 신경망으로 구조화된 격자 레이아웃 생성. 노드 유형·평가 지표는 PDF에 있음 |
+| Rebelo, Merelo, Bicker, Machado 2024, "Evaluation Metrics for Automated Typographic Poster Generation" | 열람 | arxiv.org/abs/2402.06945 | 휴리스틱 지표 10개(가독성·미학·의미), 가독성을 제약으로 둔 진화 생성 |
+| Goyal et al. 2025, WACV, Design-o-meter | 열람 | arxiv.org/abs/2411.14959 | 데이터 기반 점수기 + 메타휴리스틱 수정기(SWAN) |
+| Xu 2026, Discover Artificial Intelligence 6, art. 1750, "Deep-learning-assisted adaptive optimization of spatial art layout parameters" | 열람(오픈 액세스) | doi:10.1007/s44163-026-02619-9 | 아래 1.4 참고. 사용자 목록의 수치 두 개를 이 원문으로 바로잡음 |
+
+#### 축 식이 기대는 원전
+
+| 문헌 | 상태 | 위치 | 확인한 것 |
+| --- | --- | --- | --- |
+| Ngo & Byrne 2001, AMCS 11(2), 515–535 | 열람 (CC BY 4.0) | zbc.uz.zgora.pl 저장소 | Balance, Equilibrium, Unity, Proportion, Simplicity, Density, Economy 식 (1)~(21) |
+| Ngo, Teo, Byrne 2000, Visual Mathematics 2(4) | 열람(식은 그림) | mi.sanu.ac.rs/vismath/ngo/ | 14개 척도의 변수 정의와 식 번호. Symmetry·Sequence·Cohesion·Regularity·Homogeneity·Rhythm 식은 그림이라 글자로 대조 못 함 |
+| Ngo, Teo, Byrne 2003, Information Sciences 152, 25–46 | 유료 | doi:10.1016/S0020-0255(02)00404-8 (기관 저장소는 직원 전용) | 미확보 |
+| Ngo, Teo, Byrne 2002, Knowledge and Information Systems 4, 46–79 | 유료 | doi:10.1007/s10115-002-8193-6 | 미확보 |
+| Harrington et al. 2004, DocEng | 대체본 | Xerox 특허 US 7,092,552 외 같은 계열 | balance(VOB·VLR), uniformity, white-space fraction, trapped white space, alignment, regularity, page security, proportion 식 |
+| Balinsky, Wiley, Roberts 2009, DocEng, pp. 56–65 | 대체본 | HP 특허 출원 US 2011/0035661 | 정렬선 무게·강도, 연결 그래프, 격자 규칙성·비례. 단일 결합식 없음 |
+| Haraguchi et al. 2024, "Can GPTs Evaluate Graphic Design Based on Design Principles?" | 열람 | arxiv.org/abs/2410.08885 | O'Donovan 공식을 휴리스틱으로 쓰고 60명 평가와 GPT 평가 비교 |
+| CODS 2025 | 열람 | arxiv.org/abs/2506.18455 | LLM이 사용자 요구에서 하드·소프트 제약을 도출해 최적화 |
 
 ### 1.2 이 저장소의 식과 원문 대조
 
@@ -38,15 +60,27 @@
 - **목표값은 매체에 따라 다르다.** Schölgens 등은 브로슈어에서 원래의 50% 목표 대신 여백 20%, 밀도 80%가 현실적이라고 보고했다. 그래서 절대 목표 대신 상대 목표를 기본으로 하는 계약이 맞다.
 - **합친 척도는 나쁜 배치를 숨긴다.** 정렬과 간격을 하나로 합친 Regularity는 정렬이 나쁜 배치도 높게 칠 수 있어서 둘로 나눴다고 한다. 축을 합칠 때 같은 위험이 있다.
 - **허용 오차가 결과를 좌우한다.** Schölgens는 위치 5%, 크기 5%를 썼고 O'Donovan은 문턱값을 공개하지 않았다. 이 저장소는 정렬 0.5%, 크기 5%다. 참고 작업으로 민감도를 확인해야 한다.
-- **AesEval-Bench는 사람 기준선을 내지 않았다.** 가장 나은 모델(GPT-5)의 미학 판단 정답률이 0.725였고, 추론 강화 모델이 더 낫지 않았다. "사람과 격차"가 아니라 "정답 라벨 대비 0.7 남짓"이 정확한 요약이다.
 - **선호 이전은 약하다.** Saadi 등은 화병과 캐노피 사이 개인 형태 선호가 61.3% 일관됐다고 보고했다(곡률 70.7%). 한 작업의 태도 위치를 다른 작업에 그대로 옮기기 어렵다는 근거다.
 
-### 1.4 아직 못 구한 것
+### 1.4 원문으로 바로잡은 인용
 
-- Ngo 2000/2003의 Symmetry·Rhythm 등 식 본문(그림으로만 있음). 대조하려면 2003 논문 PDF가 필요하다.
-- Johannessen 2022의 측정 방법. 축 7(서체 무게·대비)을 서체 파일에서 재려면 필요하다.
-- Harrington 2004 논문 본문(특허로 대신 확인함. 특허와 논문 식이 같은지는 미확인).
-- 사용자가 준 목록 중 레이아웃 최적화(2026)와 의도→디자인 번역 엔진(2025) 논문은 원문 위치를 찾지 못했다. 거기 실린 수치는 쓰지 않는다.
+- **Xu 2026의 수치.** 사용자 목록에 있던 "MAE 46.1%"는 개선이 아니다. 규칙 기반 대리 라벨을 빼면 랜덤 포레스트의 MAE가 0.3125에서 0.4565로 나빠지는데, 논문은 이를 46.1% 악화라고 부른다. "RAcc 94.97%"는 이 논문 어디에도 없다. 출처가 Lu et al. 2025인지는 유료라 확인하지 못했고, 확인 전까지 쓰지 않는다.
+- **Xu 2026의 한계.** 학습한 점수는 사람의 미적 선호가 아니라 복합 평가표와의 일치도이고, 사람 검증을 하지 않았다. 라벨은 언어 모델 둘과 규칙 대리 하나가 매겼고 평가자 간 일치도가 낮다(ICC(2,1) = 0.2532). 그래서 이 논문은 "명시적 기하 제약 + 학습 대리"라는 구조의 사례로만 쓰고, 미학 판단의 근거로 쓰지 않는다. 쓸 만한 것은 제약 문턱의 예다: 작은 요소 넓이의 0.35를 넘는 겹침, 정렬 허용 오차 0.015, 중심 편차 0.25, 원래 배치 대비 이동 0.06.
+- **AesEval-Bench.** 사람 기준선을 내지 않았다. "사람과 격차"가 아니라 "정답 라벨 대비 0.7 남짓"이 정확한 요약이다.
+
+### 1.5 아직 열지 못한 것과 여는 방법
+
+| 문헌 | 막힌 이유 | 여는 방법 |
+| --- | --- | --- |
+| Johannessen 2022 | 출판사 유료, 프리프린트·Zenodo는 이 환경에서 열지 못함 | 브라우저로 ResearchGate 프리프린트 또는 Zenodo 저장소(코드 포함)를 받기. 축 7(서체 무게·대비)에 가장 먼저 필요 |
+| Gaudii 2010 | AAAI 사이트 봇 차단 | 브라우저로 열면 무료 PDF |
+| GTLayout 2026 확장판 | 23 MB PDF, 이 환경에서 못 엶 | sciopen.com에서 내려받기(CC BY 4.0) |
+| O'Donovan 2014 본문 | IEEE 유료, 저자 페이지 링크 미확인 | 저자 페이지 또는 기관 접근 |
+| Ngo 2003, Ngo 2002 | 유료 | 기관 접근. Symmetry·Rhythm 식 대조에 필요 |
+| Harrington 2004, Balinsky 2009 | ACM 유료 | 특허 대체본으로 식은 확인됨. 논문과 특허가 같은지 확인하려면 ACM 접근 |
+| Lu et al. 2025, Aesthetics++ 2023 | IEEE 유료 | 기관 접근 또는 저자 요청 |
+| Lenau & Boelskifte 2004 | 제목 미식별 | 사용자 목록의 원 서지 정보 |
+| Stiny & Gips 1978 책 | 공개본 주소 미확인 | 위키백과 George Stiny 문서의 외부 링크 |
 
 ## 2부. 12축 분류 가설
 
