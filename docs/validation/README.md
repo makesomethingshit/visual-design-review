@@ -18,6 +18,7 @@
 | --- | --- |
 | [level1-eval-2026-11-27.md](level1-eval-2026-11-27.md) | E1~E4 실행 평가 r1~r8 (Claude 실행·판정, 대상 모델 아님, r4~r8은 네트워크 허용) |
 | [brief-practice-research-2026-11-29.md](brief-practice-research-2026-11-29.md) | 실제 디자인 브리프·PRD·발주 문서 조사와 브리프 미확인 목록 형식 결정 (기획 1.5.0) |
+| [aesthetic-axis-sources-2026-12-01.md](aesthetic-axis-sources-2026-12-01.md) | 레벨 2 계산 축의 원문 확보·식 대조와 12축 분류 경쟁 가설 (시안 0.3.0) |
 | [level1-html-report-2026-11-27.md](level1-html-report-2026-11-27.md) | HTML 검토 보고서와 분석 기준 확인 실행 2회, 샘플과 블라인드 비교 (분식 키오스크) |
 
 ## 설치·배포

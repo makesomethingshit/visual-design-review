@@ -60,7 +60,7 @@ class MeasureTests(unittest.TestCase):
         self.assertEqual(axes["scale_contrast"], 6.0)
         self.assertEqual(m["detail"]["size_steps"], 3)
         # gaps 30, 30, 30 -> perfectly regular
-        self.assertEqual(axes["rhythm"], 0.0)
+        self.assertEqual(axes["spacing"], 0.0)
         self.assertEqual(m["facts"]["overlaps"], [])
         self.assertEqual(m["facts"]["outside"], [])
 
@@ -79,11 +79,25 @@ class MeasureTests(unittest.TestCase):
         self.assertEqual(m["detail"]["balance_offset"], {"x": -0.8, "y": 0.0})
         self.assertLess(m["axes"]["balance"], 0.5)
 
+    def test_symmetry_is_mirror_overlap(self):
+        def layout(*boxes):
+            return {"canvas": {"width": 100, "height": 100, "unit": "px"},
+                    "elements": [{"id": str(i), "kind": "shape", "role": "r", "x": x, "y": y, "w": w, "h": h}
+                                 for i, (x, y, w, h) in enumerate(boxes)]}
+        centred = measured(layout((30, 10, 40, 20)))
+        self.assertEqual(centred["axes"]["symmetry"], 1.0)
+        # left half only: no overlap with its mirror
+        self.assertEqual(measured(layout((0, 0, 50, 100)))["axes"]["symmetry"], 0.0)
+        # balanced but not symmetric: a big box on the left, a long thin one on the right
+        lopsided = measured(layout((10, 40, 20, 20), (60, 45, 40, 10)))
+        self.assertLess(lopsided["axes"]["symmetry"], 0.5)
+        self.assertGreater(lopsided["axes"]["balance"], 0.9)
+
     def test_values_without_enough_input_are_null_not_zero(self):
         layout = {"canvas": {"width": 100, "height": 100, "unit": "px"},
                   "elements": [{"id": "t", "kind": "text", "role": "t", "x": 10, "y": 10, "w": 50, "h": 10, "font_size": 12}]}
         axes = measured(layout)["axes"]
-        for axis in ("alignment", "scale_contrast", "rhythm"):
+        for axis in ("alignment", "scale_contrast", "spacing"):
             self.assertIsNone(axes[axis], axis)
 
     def test_pt_needs_physical_width(self):

@@ -5,7 +5,7 @@ person would point at (title, body, image, logo ...), each as an axis-aligned
 box in one unit. `extract_layout.js` writes this from an HTML draft; any other
 tool may write the same shape (see references/contracts/aesthetic-target.md).
 
-Output is facts, not a grade: six axis values with their inputs, plus the
+Output is facts, not a grade: seven axis values with their inputs, plus the
 facts the hard predicates need (overlaps, boxes outside the canvas, text sizes
 in pt when the physical size is known). Nothing here says a value is good.
 Formulas and sources are in references/aesthetic-axes.md; keep the two in step.
@@ -20,7 +20,7 @@ import math
 import sys
 from pathlib import Path
 
-AXES = ("density", "margin", "balance", "alignment", "scale_contrast", "rhythm")
+AXES = ("density", "margin", "balance", "symmetry", "alignment", "scale_contrast", "spacing")
 KINDS = ("text", "image", "shape")
 PT_PER_MM = 72 / 25.4
 ROUND = 4
@@ -171,6 +171,15 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
     else:
         off_x = off_y = balance = None
 
+    # symmetry: overlap of the element union with its left-right mirror (IoU)
+    def mirror_iou(flip):
+        mirrored = [flip(b) for b in boxes]
+        both = _union_area(boxes + mirrored)
+        own = _union_area(boxes)
+        return (2 * own - both) / both if both > 0 else None
+    symmetry = mirror_iou(lambda b: (width - b[2], b[1], width - b[0], b[3]))
+    symmetry_y = mirror_iou(lambda b: (b[0], height - b[3], b[2], height - b[1]))
+
     # alignment: share of elements whose left/centre/right x meets another's
     tol = align_tol * width
     edges = {e["id"]: (e["x"], e["x"] + e["w"] / 2, e["x"] + e["w"]) for e in elements}
@@ -195,7 +204,7 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
     else:
         scale_contrast, steps = None, len(sizes)
 
-    # rhythm: coefficient of variation of vertical gaps in top-to-bottom order
+    # spacing: coefficient of variation of vertical gaps in top-to-bottom order
     ordered = sorted(elements, key=lambda e: (e["y"], e["x"]))
     gaps = []
     for prev, nxt in zip(ordered, ordered[1:]):
@@ -204,9 +213,9 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
             gaps.append(gap)
     if len(gaps) >= 2:
         mean = sum(gaps) / len(gaps)
-        rhythm = math.sqrt(sum((g - mean) ** 2 for g in gaps) / len(gaps)) / mean
+        spacing = math.sqrt(sum((g - mean) ** 2 for g in gaps) / len(gaps)) / mean
     else:
-        rhythm = None
+        spacing = None
 
     # facts for the hard predicates
     overlaps = []
@@ -240,15 +249,17 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
             "density": _r(density),
             "margin": _r(margin),
             "balance": _r(balance),
+            "symmetry": _r(symmetry),
             "alignment": _r(alignment),
             "scale_contrast": _r(scale_contrast),
-            "rhythm": _r(rhythm),
+            "spacing": _r(spacing),
         },
         "detail": {
             "margin_sides": {k: _r(v) for k, v in sides.items()},
             "margin_sides_mm": edge_mm,
             "margin_spread": _r(margin_spread),
             "balance_offset": {"x": _r(off_x), "y": _r(off_y)},
+            "symmetry_y": _r(symmetry_y),
             "left_lines": left_lines,
             "size_steps": steps,
             "vertical_gaps": [_r(g) for g in gaps],
