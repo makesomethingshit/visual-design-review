@@ -119,7 +119,7 @@
 
 ### 2.0 미학 목표 `15-aesthetic.json`
 
-조형 값을 정하기 전에 시안이 지킬 제약과 A/B가 갈라질 축을 먼저 정한다. 형식은 [미학 목표 계약](../contracts/aesthetic-target.md), 축 정의는 [미학 축 정의](../aesthetic-axes.md)에 있다.
+조형 값을 정하기 전에 시안이 지킬 제약과 A/B가 갈라질 축을 먼저 정한다. 형식은 [미학 목표 계약](../contracts/aesthetic-target.md), 좌표 식은 [미학 좌표 식](../aesthetic-coordinates.md), 원시 척도는 [미학 축 정의](../aesthetic-axes.md)에 있다.
 
 - 제약(`hard`)은 `C-xx`·`DEL-xx`·브리프 행·레벨 3 ID에서 가져온다. 출처가 없는 값은 `NEW: 이유`로 적고 사람에게 확인한다.
 - 계산 축 목표는 상대 목표("A가 B보다 밀도가 낮다")를 기본으로 한다. 절대 범위는 참고 작업을 같은 방식으로 잰 값이나 사람이 준 값이 있을 때만 쓴다. 좋은 값을 발명하지 않는다.
@@ -180,7 +180,7 @@
 시안을 렌더한 뒤 같은 방식으로 재서 `15-aesthetic.json`과 대조한다.
 
 1. `layout.json`: HTML 시안은 아트보드에 `data-canvas`(실제 폭이 있으면 `data-width-mm`), 요소에 `data-role`을 달고 `scripts/extract_layout.js`를 페이지에서 실행한다. 다른 도구는 같은 형식으로 쓴다.
-2. `python3 scripts/measure_render.py drafts/draft-a/layout.json -o drafts/draft-a/measures.json`
+2. `python3 scripts/measure_render.py drafts/draft-a/layout.json --image drafts/draft-a/preview.png -o drafts/draft-a/measures.json` (이미지가 없으면 u8·색 수는 `null`)
 3. `python3 scripts/preflight_draft.py drafts/15-aesthetic.json --track draft-a --measures drafts/draft-a/measures.json --peer draft-b=drafts/draft-b/measures.json -o drafts/draft-a/preflight.md`
 
 - `H-*`의 `FAIL`은 사람에게 보이기 전에 고친다. 제약이 틀렸다고 보면 사람에게 확인하고, 조용히 바꾸지 않는다.

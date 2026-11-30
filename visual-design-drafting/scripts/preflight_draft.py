@@ -37,6 +37,8 @@ STATUSES = ("CANDIDATE", "DETERMINED")
 RELATIVE = {"lt": "<", "gt": ">"}
 KINDS = measure_render.KINDS
 MAX_DIFFERENCE_AXES = 2
+HARD_KEYS = ("safe_margin_mm", "min_text_pt", "required_roles", "allowed_overlaps",
+             "min_margin_ratio", "max_alignment_lines", "max_colors")
 
 
 def _source(value, label, errors):
@@ -66,12 +68,18 @@ def check_target(target) -> tuple[list[str], list[str]]:
         errors.append("hard must be an object")
         hard = {}
     for key in hard:
-        if key not in ("safe_margin_mm", "min_text_pt", "required_roles", "allowed_overlaps"):
+        if key not in HARD_KEYS:
             errors.append(f"hard.{key}: unknown predicate")
     if "safe_margin_mm" in hard:
         value = _hard_value(hard["safe_margin_mm"], "hard.safe_margin_mm", errors)
         if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0):
             errors.append("hard.safe_margin_mm.value must be a non-negative number")
+    for key, kind in (("min_margin_ratio", float), ("max_alignment_lines", int), ("max_colors", int)):
+        if key in hard:
+            value = _hard_value(hard[key], f"hard.{key}", errors)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))
+                                      or value < 0 or (kind is int and value != int(value))):
+                errors.append(f"hard.{key}.value must be a non-negative {'integer' if kind is int else 'number'}")
     if "min_text_pt" in hard:
         roles = hard["min_text_pt"]
         if not isinstance(roles, dict) or not roles:
@@ -169,7 +177,7 @@ def _load_measures(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, dict) and "elements" in data:
         return measure_render.measure(measure_render.load_layout(data))
-    if not isinstance(data, dict) or "axes" not in data or "facts" not in data:
+    if not isinstance(data, dict) or "u" not in data or "facts" not in data:
         raise measure_render.LayoutError("not a measures or layout file")
     return data
 
@@ -216,6 +224,21 @@ def preflight(target: dict, track: str, measures: dict, peers: dict) -> list[dic
         rows.append({"check": f"H-MINSIZE {role}", "result": result, "value": value,
                      "rule": f"≥ {spec['value']}pt", "source": spec["source"]})
 
+    for key, fact, label, rule in (
+            ("min_margin_ratio", "margin_ratio", "H-MARGIN-RATIO", "≥"),
+            ("max_alignment_lines", "alignment_lines", "H-ALIGN-LINES", "≤"),
+            ("max_colors", "color_count", "H-COLORS", "≤")):
+        if key not in hard:
+            continue
+        need, value = hard[key]["value"], facts.get(fact)
+        if value is None:
+            result, shown = "UNVERIFIED", "측정값 없음" + (" (--image 필요)" if fact == "color_count" else "")
+        else:
+            ok = value >= need if rule == "≥" else value <= need
+            result, shown = ("PASS" if ok else "FAIL"), str(value)
+        rows.append({"check": label, "result": result, "value": shown,
+                     "rule": f"{rule} {need}", "source": hard[key]["source"]})
+
     if "required_roles" in hard:
         present = set(measures.get("roles", []))
         missing = [r for r in hard["required_roles"]["value"] if r not in present]
@@ -229,19 +252,20 @@ def preflight(target: dict, track: str, measures: dict, peers: dict) -> list[dic
         if axis not in axes:
             continue
         spec = axes[axis]
-        value = measures["axes"].get(axis)
+        value = measures["u"].get(axis)
         tag = f"{spec['status']} · {spec['source']}"
         if value is None:
-            rows.append({"check": f"U {axis}", "result": "NO_VALUE", "value": "측정 불가",
+            reason = measures.get("missing", {}).get(axis, "측정 불가")
+            rows.append({"check": f"U {axis}", "result": "NO_VALUE", "value": reason,
                          "rule": "-", "source": tag})
             continue
         if "relative" in spec:
             peer = peers.get(spec["than"])
             sign = RELATIVE[spec["relative"]]
-            if peer is None or peer["axes"].get(axis) is None:
+            if peer is None or peer["u"].get(axis) is None:
                 result, rule = "NO_PEER", f"{sign} {spec['than']} (측정값 없음)"
             else:
-                other = peer["axes"][axis]
+                other = peer["u"][axis]
                 ok = value < other if spec["relative"] == "lt" else value > other
                 result, rule = ("IN" if ok else "OUT"), f"{sign} {spec['than']} ({other})"
         else:

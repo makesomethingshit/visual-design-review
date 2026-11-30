@@ -1,5 +1,11 @@
 """Measure a rendered draft's layout (layout.json) on the computed axes.
 
+Two layers come out. `raw` holds measures close to the published ones
+(density, margin, balance, symmetry, alignment, scale contrast, spacing).
+`u` holds this repository's coordinates for the architecture's form axes
+(u1..u8, with u2 and u7 split), each oriented so that the low end is the
+left pole of the axis. Formulas are in references/aesthetic-coordinates.md.
+
 Input is the box layout of one draft: the canvas and every element that a
 person would point at (title, body, image, logo ...), each as an axis-aligned
 box in one unit. `extract_layout.js` writes this from an HTML draft; any other
@@ -20,7 +26,13 @@ import math
 import sys
 from pathlib import Path
 
-AXES = ("density", "margin", "balance", "symmetry", "alignment", "scale_contrast", "spacing")
+RAW = ("density", "margin", "balance", "symmetry", "alignment", "scale_contrast", "spacing")
+COORDS = ("u1_density", "u2_asymmetry", "u2b_offset", "u3_hierarchy", "u4_alignment",
+          "u5_module", "u6_curvature", "u7a_weight", "u7b_contrast", "u8_fill")
+AXES = COORDS  # the names a 15-aesthetic.json target may use
+PAPER_TOL = 24        # u8: a pixel is not paper when a channel differs by more than this (0-255)
+COLOR_SHARE = 0.005   # colour count: a quantised colour counts when it covers at least 0.5%
+GLYPH_SIZE = 400      # u7: render size of the probe glyph in pixels
 KINDS = ("text", "image", "shape")
 PT_PER_MM = 72 / 25.4
 ROUND = 4
@@ -90,9 +102,29 @@ def load_layout(data: dict) -> dict:
             if size <= 0:
                 raise LayoutError(f"{ident}: font_size must be positive")
             item["font_size"] = size
+            font_file = raw.get("font_file")
+            if font_file is not None and (not isinstance(font_file, str) or not font_file):
+                raise LayoutError(f"{ident}: font_file must be a path")
+            item["font_file"] = font_file
+            if "chars" in raw:
+                chars = raw["chars"]
+                if isinstance(chars, bool) or not isinstance(chars, int) or chars < 1:
+                    raise LayoutError(f"{ident}: chars must be a positive integer")
+                item["chars"] = chars
+        if "radius" in raw:
+            item["radius"] = _num(raw["radius"], f"{ident}.radius")
+            if item["radius"] < 0:
+                raise LayoutError(f"{ident}: radius must not be negative")
         out.append(item)
+    paper = canvas.get("paper", "#ffffff")
+    if not isinstance(paper, str) or len(paper) != 7 or paper[0] != "#":
+        raise LayoutError("canvas.paper must be a #rrggbb colour")
+    try:
+        paper_rgb = tuple(int(paper[i:i + 2], 16) for i in (1, 3, 5))
+    except ValueError:
+        raise LayoutError("canvas.paper must be a #rrggbb colour") from None
     return {"width": width, "height": height, "unit": unit,
-            "physical_width_mm": physical, "elements": out}
+            "physical_width_mm": physical, "paper": paper_rgb, "elements": out}
 
 
 def _union_area(boxes):
@@ -136,7 +168,231 @@ def _r(value):
     return None if value is None else round(value, ROUND)
 
 
-def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> dict:
+def _groups(values, relative=None, absolute=None):
+    """Cluster sorted values; a new group starts when a value is beyond the
+    tolerance from the first value of the current group (no chaining)."""
+    groups = []
+    for v in sorted(values):
+        if groups:
+            start = groups[-1][0]
+            near = (v <= start * (1 + relative)) if relative is not None else (v - start <= absolute)
+            if near:
+                groups[-1].append(v)
+                continue
+        groups.append([v])
+    return groups
+
+
+def _unity(count, n):
+    """1 when everything shares one value, 0 when every item has its own."""
+    return None if n < 2 else 1 - (count - 1) / (n - 1)
+
+
+def _alignment_lines(elements, tol):
+    """Fewest vertical lines that touch every element's left, centre or right
+    edge within tol. Greedy set cover with a fixed tie-break, so the count is
+    deterministic; it can exceed the true minimum on contrived inputs."""
+    edges = {e["id"]: (e["x"], e["x"] + e["w"] / 2, e["x"] + e["w"]) for e in elements}
+    candidates = sorted({v for vals in edges.values() for v in vals})
+    uncovered = set(edges)
+    lines = []
+    while uncovered:
+        best, best_cover = None, set()
+        for v in candidates:
+            cover = {i for i in uncovered if any(abs(x - v) <= tol for x in edges[i])}
+            if len(cover) > len(best_cover):
+                best, best_cover = v, cover
+        lines.append(best)
+        uncovered -= best_cover
+    return sorted(lines)
+
+
+_GLYPH_CACHE: dict = {}
+
+
+def glyph_metrics(font_file: str, glyph: str = "o"):
+    """Stroke weight and contrast of one glyph, from its rendered mask.
+
+    thick = ink run from the left edge along the middle row (the side stroke),
+    thin  = ink run from the top edge along the middle column (the top stroke),
+    weight = thick / glyph ink height, contrast = 1 - thin / thick.
+    Returns (weight, contrast) or raises OSError/ImportError."""
+    key = (font_file, glyph)
+    if key in _GLYPH_CACHE:
+        return _GLYPH_CACHE[key]
+    from PIL import ImageFont  # optional dependency
+    font = ImageFont.truetype(font_file, GLYPH_SIZE)
+    mask = font.getmask(glyph, mode="L")
+    w, h = mask.size
+    ink = [[mask.getpixel((x, y)) >= 128 for x in range(w)] for y in range(h)]
+    rows = [y for y in range(h) if any(ink[y])]
+    cols = [x for x in range(w) if any(ink[y][x] for y in range(h))]
+    if not rows or not cols:
+        raise OSError(f"{font_file}: glyph {glyph!r} has no ink")
+    top, bottom, left, right = rows[0], rows[-1], cols[0], cols[-1]
+
+    def first_run(cells):
+        i = 0
+        while i < len(cells) and not cells[i]:
+            i += 1
+        j = i
+        while j < len(cells) and cells[j]:
+            j += 1
+        return j - i
+
+    mid_y, mid_x = (top + bottom) // 2, (left + right) // 2
+    thick = first_run(ink[mid_y][left:right + 1])
+    thin = first_run([ink[y][mid_x] for y in range(top, bottom + 1)])
+    if thick == 0:
+        raise OSError(f"{font_file}: glyph {glyph!r} has no side stroke at mid height")
+    result = (thick / (bottom - top + 1), 1 - thin / thick)
+    _GLYPH_CACHE[key] = result
+    return result
+
+
+def pixel_measures(image_path, layout):
+    """u8 fill and colour count from the rendered image. Raises on failure."""
+    from PIL import Image  # optional dependency
+    with Image.open(image_path) as img:
+        img = img.convert("RGB")
+        scale = 600 / max(img.size)
+        if scale < 1:
+            img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))),
+                             Image.NEAREST)
+        iw, ih = img.size
+        flat = getattr(img, "get_flattened_data", None)
+        pixels = list(flat() if flat else img.getdata())
+    width, height = layout["width"], layout["height"]
+    if abs(iw / ih - width / height) > 0.02 * (width / height):
+        raise ValueError(f"image aspect {iw}x{ih} does not match the canvas {width}x{height}")
+    sx, sy = iw / width, ih / height
+    text = [(e["x"] * sx, e["y"] * sy, (e["x"] + e["w"]) * sx, (e["y"] + e["h"]) * sy)
+            for e in layout["elements"] if e["kind"] == "text"]
+    paper = layout["paper"]
+    outside = filled = 0
+    counts: dict = {}
+    for i, (r, g, b) in enumerate(pixels):
+        x, y = i % iw + 0.5, i // iw + 0.5
+        key = (r >> 4, g >> 4, b >> 4)
+        counts[key] = counts.get(key, 0) + 1
+        if any(t[0] <= x < t[2] and t[1] <= y < t[3] for t in text):
+            continue
+        outside += 1
+        if max(abs(r - paper[0]), abs(g - paper[1]), abs(b - paper[2])) > PAPER_TOL:
+            filled += 1
+    total = iw * ih
+    colours = sum(1 for c in counts.values() if c / total >= COLOR_SHARE)
+    return (filled / outside if outside else None), colours, (iw, ih)
+
+
+def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol=0.01):
+    """The u coordinates. Returns (u, missing, detail)."""
+    width, height = layout["width"], layout["height"]
+    elements = layout["elements"]
+    texts = [e for e in elements if e["kind"] == "text"]
+    u, missing, detail = {}, {}, {}
+
+    u["u1_density"] = raw["density"]
+
+    if raw["symmetry"] is None:
+        u["u2_asymmetry"], missing["u2_asymmetry"] = None, "no element inside the canvas"
+    else:
+        u["u2_asymmetry"] = 1 - 2 * raw["symmetry"]
+    u["u2b_offset"] = None if raw["balance"] is None else 1 - raw["balance"]
+
+    if not texts:
+        u["u3_hierarchy"], missing["u3_hierarchy"] = None, "no text element"
+    else:
+        # body = the size group that sets the most characters; without a
+        # character count, w*h/size^2 estimates the number of character cells
+        groups = _groups([e["font_size"] for e in texts], relative=size_tol)
+        amount = {}
+        for e in texts:
+            g = next(i for i, grp in enumerate(groups) if e["font_size"] in grp)
+            cells = e.get("chars") or e["w"] * e["h"] / e["font_size"] ** 2
+            amount[g] = amount.get(g, 0) + cells
+        body_group = max(amount, key=lambda g: (amount[g], -g))
+        body = groups[body_group][0]
+        head = max(e["font_size"] for e in texts)
+        u["u3_hierarchy"] = 1 - body / head
+        detail["hierarchy"] = {"head": head, "body": body, "ratio": _r(head / body)}
+
+    if len(elements) < 2:
+        u["u4_alignment"], missing["u4_alignment"] = None, "fewer than two elements"
+    else:
+        lines = _alignment_lines(elements, align_tol * width)
+        u["u4_alignment"] = 1 - (len(lines) - 1) / (len(elements) - 1)
+        detail["alignment_lines"] = [_r(v) for v in lines]
+
+    parts = {}
+    sizes = [e["font_size"] for e in texts]
+    parts["size"] = _unity(len(_groups(sizes, relative=size_tol)), len(sizes)) if sizes else None
+    # text ink widths follow the copy, so only images and shapes count as modules
+    widths = [e["w"] for e in elements if e["kind"] != "text"]
+    parts["width"] = _unity(len(_groups(widths, relative=size_tol)), len(widths))
+    gaps = raw["_gaps"]
+    parts["gap"] = _unity(len(_groups(gaps, absolute=gap_tol * height)), len(gaps)) if gaps else None
+    known = [v for v in parts.values() if v is not None]
+    u["u5_module"] = sum(known) / len(known) if known else None
+    if not known:
+        missing["u5_module"] = "not enough repeated sizes, widths or gaps"
+    detail["module_parts"] = {k: _r(v) for k, v in parts.items()}
+
+    shapes = [e for e in elements if e["kind"] != "text"]
+    if not shapes:
+        u["u6_curvature"], missing["u6_curvature"] = None, "no image or shape element"
+    elif any("radius" not in e for e in shapes):
+        u["u6_curvature"], missing["u6_curvature"] = None, "radius not recorded for every image/shape"
+    else:
+        weights = [e["w"] * e["h"] for e in shapes]
+        rounds = [min(1.0, e["radius"] / (min(e["w"], e["h"]) / 2)) for e in shapes]
+        u["u6_curvature"] = 2 * sum(w * c for w, c in zip(weights, rounds)) / sum(weights) - 1
+
+    u["u7a_weight"] = u["u7b_contrast"] = None
+    if not texts:
+        missing["u7a_weight"] = missing["u7b_contrast"] = "no text element"
+    elif any(not e.get("font_file") for e in texts):
+        missing["u7a_weight"] = missing["u7b_contrast"] = "font_file not recorded for every text element"
+    else:
+        try:
+            metrics = {e["id"]: glyph_metrics(e["font_file"]) for e in texts}
+        except ImportError:
+            missing["u7a_weight"] = missing["u7b_contrast"] = "Pillow is not installed"
+        except OSError as exc:
+            missing["u7a_weight"] = missing["u7b_contrast"] = f"font could not be measured: {exc}"
+        else:
+            area = {e["id"]: e["w"] * e["h"] for e in texts}
+            total = sum(area.values())
+            u["u7a_weight"] = sum(area[i] * m[0] for i, m in metrics.items()) / total
+            u["u7b_contrast"] = sum(area[i] * m[1] for i, m in metrics.items()) / total
+            detail["glyph_metrics"] = {i: {"weight": _r(m[0]), "contrast": _r(m[1])}
+                                       for i, m in metrics.items()}
+
+    u["u8_fill"] = None
+    detail["color_count"] = None
+    if image is None:
+        missing["u8_fill"] = "no rendered image given (--image)"
+    else:
+        try:
+            fill, colours, size = pixel_measures(image, layout)
+        except ImportError:
+            missing["u8_fill"] = "Pillow is not installed"
+        except (OSError, ValueError) as exc:
+            missing["u8_fill"] = f"image could not be measured: {exc}"
+        else:
+            u["u8_fill"] = fill
+            detail["color_count"] = colours
+            detail["image_measured_at"] = list(size)
+            if fill is None:
+                missing["u8_fill"] = "text covers the whole canvas"
+    for key in COORDS:
+        if u.get(key) is None and key not in missing:
+            missing[key] = "not enough input"
+    return {k: _r(u.get(k)) for k in COORDS}, missing, detail
+
+
+def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05,
+            image=None) -> dict:
     width, height = layout["width"], layout["height"]
     elements = layout["elements"]
     short = min(width, height)
@@ -240,12 +496,21 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
                          "font_size": e["font_size"], "pt": _r(pt)})
     edge_mm = {k: _r(v * scale_mm) for k, v in sides.items()} if scale_mm else None
 
+    raw = {"density": density, "margin": margin, "balance": balance, "symmetry": symmetry,
+           "alignment": alignment, "scale_contrast": scale_contrast, "spacing": spacing,
+           "_gaps": gaps}
+    u, missing, coord_detail = coordinates(layout, raw, image=image,
+                                           align_tol=align_tol, size_tol=size_tol)
+
     return {
         "canvas": {"width": width, "height": height, "unit": layout["unit"],
                    "physical_width_mm": layout["physical_width_mm"]},
         "element_count": len(elements),
         "roles": sorted({e["role"] for e in elements}),
-        "axes": {
+        "u": u,
+        "missing": missing,
+        "coordinate_detail": coord_detail,
+        "raw": {
             "density": _r(density),
             "margin": _r(margin),
             "balance": _r(balance),
@@ -265,7 +530,10 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05) -> d
             "vertical_gaps": [_r(g) for g in gaps],
             "align_tolerance": _r(tol),
         },
-        "facts": {"overlaps": overlaps, "outside": outside, "text": text},
+        "facts": {"overlaps": overlaps, "outside": outside, "text": text,
+                  "margin_ratio": _r(margin),
+                  "alignment_lines": len(coord_detail.get("alignment_lines", [])) or None,
+                  "color_count": coord_detail.get("color_count")},
     }
 
 
@@ -273,6 +541,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("layout", type=Path, help="layout.json of one draft")
     parser.add_argument("-o", "--output", type=Path, help="write measures JSON here")
+    parser.add_argument("--image", type=Path, help="rendered draft (preview.png) for u8 and colour count")
     parser.add_argument("--align-tol", type=float, default=0.005,
                         help="alignment tolerance as a share of canvas width (default 0.005)")
     args = parser.parse_args(argv)
@@ -281,7 +550,7 @@ def main(argv=None) -> int:
     except (OSError, json.JSONDecodeError, LayoutError) as exc:
         print(f"BLOCKED: {args.layout}: {exc}", file=sys.stderr)
         return 2
-    result = json.dumps(measure(layout, align_tol=args.align_tol),
+    result = json.dumps(measure(layout, align_tol=args.align_tol, image=args.image),
                         ensure_ascii=False, indent=2)
     if args.output:
         args.output.write_text(result + "\n", encoding="utf-8")

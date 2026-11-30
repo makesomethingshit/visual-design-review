@@ -5,6 +5,9 @@
 // data-role="title" etc. data-kind is text | image | shape; without it, an
 // element with its own text is text and anything else is an image. Optional
 // data-ink="0.4" weights light elements in the balance measure.
+// data-font-file="/path/Font.ttf" on a text element lets u7 measure its
+// typeface; data-paper="#f4f1ea" on the artboard sets the substrate colour
+// for u8 (default white). Images and shapes get their CSS corner radius.
 //
 // Run it in the page (browser console, or a headless browser that evaluates
 // it) and save the returned JSON string. The function only reads the page.
@@ -39,10 +42,24 @@
       h: round(r.height),
     };
     if (node.dataset.ink) item.ink = Number(node.dataset.ink);
-    if (kind === "text") item.font_size = round(parseFloat(getComputedStyle(node).fontSize));
+    const style = getComputedStyle(node);
+    if (kind === "text") {
+      item.font_size = round(parseFloat(style.fontSize));
+      item.chars = Math.max(1, node.textContent.replace(/\s+/g, "").length);
+      if (node.dataset.fontFile) item.font_file = node.dataset.fontFile;
+    } else {
+      // largest corner radius, as px; a percentage is taken of the shorter side
+      const radii = ["borderTopLeftRadius", "borderTopRightRadius",
+        "borderBottomRightRadius", "borderBottomLeftRadius"].map((k) => {
+        const v = style[k].split(" ")[0];
+        return v.endsWith("%") ? parseFloat(v) / 100 * Math.min(r.width, r.height) : parseFloat(v) || 0;
+      });
+      item.radius = round(Math.max(...radii));
+    }
     elements.push(item);
   });
   const canvasOut = { width: round(box.width), height: round(box.height), unit: "px" };
   if (canvas.dataset.widthMm) canvasOut.physical_width_mm = Number(canvas.dataset.widthMm);
+  if (canvas.dataset.paper) canvasOut.paper = canvas.dataset.paper;
   return JSON.stringify({ canvas: canvasOut, elements }, null, 2);
 })();

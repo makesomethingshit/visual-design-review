@@ -34,10 +34,10 @@ TARGET = {
         "allowed_overlaps": {"value": [["text", "image"]], "source": "DIR-01"},
     },
     "tracks": {
-        "draft-a": {"axes": {"density": {"relative": "lt", "than": "draft-b",
+        "draft-a": {"axes": {"u1_density": {"relative": "lt", "than": "draft-b",
                                          "status": "CANDIDATE", "source": "NEW: U-02"}},
                     "rated": [{"axis": "인상", "position": "조용함", "decided_by": None}]},
-        "draft-b": {"axes": {"density": {"relative": "gt", "than": "draft-a",
+        "draft-b": {"axes": {"u1_density": {"relative": "gt", "than": "draft-a",
                                          "status": "CANDIDATE", "source": "NEW: U-02"}}},
     },
 }
@@ -50,7 +50,7 @@ def measured(layout=LAYOUT):
 class MeasureTests(unittest.TestCase):
     def test_axes_match_hand_computation(self):
         m = measured()
-        axes = m["axes"]
+        axes = m["raw"]
         area = 240 * 50 + 340 * 240 + 120 * 20 + 120 * 20
         self.assertAlmostEqual(axes["density"], round(area / (420 * 594), 4))
         # content bbox: x 40..380, y 40..460 -> margins 40, 40, 40, 134
@@ -69,7 +69,7 @@ class MeasureTests(unittest.TestCase):
                   "elements": [{"id": "a", "kind": "shape", "role": "a", "x": 0, "y": 0, "w": 60, "h": 60},
                                {"id": "b", "kind": "shape", "role": "b", "x": 30, "y": 30, "w": 60, "h": 60}]}
         m = measured(layout)
-        self.assertAlmostEqual(m["axes"]["density"], (3600 + 3600 - 900) / 10000)
+        self.assertAlmostEqual(m["raw"]["density"], (3600 + 3600 - 900) / 10000)
         self.assertEqual(len(m["facts"]["overlaps"]), 1)
 
     def test_balance_offset_has_direction(self):
@@ -77,7 +77,7 @@ class MeasureTests(unittest.TestCase):
                   "elements": [{"id": "a", "kind": "shape", "role": "a", "x": 0, "y": 0, "w": 20, "h": 100}]}
         m = measured(layout)
         self.assertEqual(m["detail"]["balance_offset"], {"x": -0.8, "y": 0.0})
-        self.assertLess(m["axes"]["balance"], 0.5)
+        self.assertLess(m["raw"]["balance"], 0.5)
 
     def test_symmetry_is_mirror_overlap(self):
         def layout(*boxes):
@@ -85,20 +85,23 @@ class MeasureTests(unittest.TestCase):
                     "elements": [{"id": str(i), "kind": "shape", "role": "r", "x": x, "y": y, "w": w, "h": h}
                                  for i, (x, y, w, h) in enumerate(boxes)]}
         centred = measured(layout((30, 10, 40, 20)))
-        self.assertEqual(centred["axes"]["symmetry"], 1.0)
+        self.assertEqual(centred["raw"]["symmetry"], 1.0)
         # left half only: no overlap with its mirror
-        self.assertEqual(measured(layout((0, 0, 50, 100)))["axes"]["symmetry"], 0.0)
+        self.assertEqual(measured(layout((0, 0, 50, 100)))["raw"]["symmetry"], 0.0)
         # balanced but not symmetric: a big box on the left, a long thin one on the right
         lopsided = measured(layout((10, 40, 20, 20), (60, 45, 40, 10)))
-        self.assertLess(lopsided["axes"]["symmetry"], 0.5)
-        self.assertGreater(lopsided["axes"]["balance"], 0.9)
+        self.assertLess(lopsided["raw"]["symmetry"], 0.5)
+        self.assertGreater(lopsided["raw"]["balance"], 0.9)
 
     def test_values_without_enough_input_are_null_not_zero(self):
         layout = {"canvas": {"width": 100, "height": 100, "unit": "px"},
                   "elements": [{"id": "t", "kind": "text", "role": "t", "x": 10, "y": 10, "w": 50, "h": 10, "font_size": 12}]}
-        axes = measured(layout)["axes"]
+        m = measured(layout)
         for axis in ("alignment", "scale_contrast", "spacing"):
-            self.assertIsNone(axes[axis], axis)
+            self.assertIsNone(m["raw"][axis], axis)
+        for axis in ("u4_alignment", "u6_curvature", "u7a_weight", "u8_fill"):
+            self.assertIsNone(m["u"][axis], axis)
+            self.assertIn(axis, m["missing"])
 
     def test_pt_needs_physical_width(self):
         layout = copy.deepcopy(LAYOUT)
@@ -121,6 +124,112 @@ class MeasureTests(unittest.TestCase):
                 measure_render.load_layout(layout)
 
 
+DEJAVU = Path("/usr/share/fonts/truetype/dejavu")
+try:
+    import PIL  # noqa: F401
+    HAVE_PIL = True
+except ImportError:
+    HAVE_PIL = False
+
+
+def boxes(*items, width=100, height=100, **canvas):
+    out = []
+    for i, item in enumerate(items):
+        x, y, w, h, kind = item[:5]
+        e = {"id": f"e{i}", "kind": kind, "role": f"r{i}", "x": x, "y": y, "w": w, "h": h}
+        e.update(item[5] if len(item) > 5 else {})
+        if kind == "text":
+            e.setdefault("font_size", 10)
+        out.append(e)
+    return {"canvas": {"width": width, "height": height, "unit": "px", **canvas}, "elements": out}
+
+
+class CoordinateTests(unittest.TestCase):
+    def test_poles(self):
+        u = measured()["u"]
+        self.assertEqual(u["u1_density"], measured()["raw"]["density"])
+        # one left edge for every element: the strict pole
+        self.assertEqual(u["u4_alignment"], 1.0)
+
+    def test_asymmetry_runs_from_minus_one(self):
+        centred = measured(boxes((30, 10, 40, 20, "shape")))["u"]
+        self.assertEqual(centred["u2_asymmetry"], -1.0)
+        self.assertEqual(centred["u2b_offset"], round(1 - measured(boxes((30, 10, 40, 20, "shape")))["raw"]["balance"], 4))
+        half = measured(boxes((0, 0, 50, 100, "shape")))["u"]
+        self.assertEqual(half["u2_asymmetry"], 1.0)
+
+    def test_hierarchy_uses_the_size_that_sets_most_text(self):
+        # big title box, but the small text carries more characters
+        layout = boxes((10, 10, 80, 30, "text", {"font_size": 40, "chars": 4}),
+                       (10, 60, 80, 20, "text", {"font_size": 10, "chars": 120}))
+        u = measured(layout)
+        self.assertEqual(u["u"]["u3_hierarchy"], 0.75)
+        self.assertEqual(u["coordinate_detail"]["hierarchy"]["ratio"], 4.0)
+        same = boxes((10, 10, 80, 10, "text"), (10, 30, 80, 10, "text"))
+        self.assertEqual(measured(same)["u"]["u3_hierarchy"], 0.0)
+
+    def test_alignment_counts_the_lines_needed(self):
+        stacked = boxes(*[(10, 10 + 20 * i, 30, 10, "shape") for i in range(4)])
+        self.assertEqual(measured(stacked)["u"]["u4_alignment"], 1.0)
+        scattered = boxes((0, 0, 10, 10, "shape"), (30, 20, 5, 10, "shape"),
+                          (60, 40, 7, 10, "shape"), (85, 60, 3, 10, "shape"))
+        self.assertEqual(measured(scattered)["u"]["u4_alignment"], 0.0)
+        # centred column: centres align though edges do not
+        centred = boxes((40, 0, 20, 10, "shape"), (30, 20, 40, 10, "shape"), (45, 40, 10, 10, "shape"))
+        self.assertEqual(measured(centred)["u"]["u4_alignment"], 1.0)
+
+    def test_module_counts_distinct_values(self):
+        regular = boxes(*[(10, 10 + 20 * i, 30, 10, "shape") for i in range(4)])
+        m = measured(regular)
+        self.assertEqual(m["coordinate_detail"]["module_parts"], {"size": None, "width": 1.0, "gap": 1.0})
+        self.assertEqual(m["u"]["u5_module"], 1.0)
+
+    def test_curvature_needs_radius_on_every_shape(self):
+        square = boxes((10, 10, 40, 40, "image", {"radius": 0}))
+        round_ = boxes((10, 10, 40, 40, "image", {"radius": 20}))
+        self.assertEqual(measured(square)["u"]["u6_curvature"], -1.0)
+        self.assertEqual(measured(round_)["u"]["u6_curvature"], 1.0)
+        unknown = boxes((10, 10, 40, 40, "image"))
+        self.assertIsNone(measured(unknown)["u"]["u6_curvature"])
+
+    @unittest.skipUnless(HAVE_PIL and (DEJAVU / "DejaVuSans.ttf").is_file(), "Pillow and DejaVu fonts")
+    def test_typeface_weight_and_contrast(self):
+        light = measure_render.glyph_metrics(str(DEJAVU / "DejaVuSans-ExtraLight.ttf"))
+        book = measure_render.glyph_metrics(str(DEJAVU / "DejaVuSans.ttf"))
+        bold = measure_render.glyph_metrics(str(DEJAVU / "DejaVuSans-Bold.ttf"))
+        serif = measure_render.glyph_metrics(str(DEJAVU / "DejaVuSerif.ttf"))
+        self.assertLess(light[0], book[0])
+        self.assertLess(book[0], bold[0])
+        self.assertGreater(serif[1], book[1] + 0.2)
+        layout = boxes((10, 10, 80, 20, "text", {"font_file": str(DEJAVU / "DejaVuSans-Bold.ttf")}))
+        u = measured(layout)["u"]
+        self.assertAlmostEqual(u["u7a_weight"], round(bold[0], 4))
+
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_fill_and_colours_from_pixels(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.png"
+            img = Image.new("RGB", (100, 100), "white")
+            draw = ImageDraw.Draw(img)
+            draw.rectangle([0, 0, 49, 99], fill=(200, 30, 30))      # left half red
+            draw.rectangle([60, 60, 89, 69], fill=(0, 0, 0))        # text ink, inside the text box
+            img.save(path)
+            layout = boxes((60, 60, 30, 10, "text"), (0, 0, 50, 100, "shape", {"radius": 0}))
+            m = measure_render.measure(measure_render.load_layout(layout), image=path)
+            # red half over the 9700 non-text pixels
+            self.assertAlmostEqual(m["u"]["u8_fill"], round(5000 / 9700, 4))
+            self.assertEqual(m["coordinate_detail"]["color_count"], 3)
+            cream = dict(layout, canvas=dict(layout["canvas"], paper="#c81e1e"))
+            m2 = measure_render.measure(measure_render.load_layout(cream), image=path)
+            self.assertAlmostEqual(m2["u"]["u8_fill"], round(4700 / 9700, 4))
+
+    def test_missing_image_is_reported(self):
+        m = measured()
+        self.assertIsNone(m["u"]["u8_fill"])
+        self.assertIn("--image", m["missing"]["u8_fill"])
+
+
 class TargetTests(unittest.TestCase):
     def test_example_target_is_usable(self):
         errors, warnings = preflight_draft.check_target(copy.deepcopy(TARGET))
@@ -139,12 +248,12 @@ class TargetTests(unittest.TestCase):
 
     def test_determined_needs_a_person(self):
         target = copy.deepcopy(TARGET)
-        target["tracks"]["draft-a"]["axes"]["density"]["status"] = "DETERMINED"
+        target["tracks"]["draft-a"]["axes"]["u1_density"]["status"] = "DETERMINED"
         self.assertTrue(any("decided_by" in e for e in preflight_draft.check_target(target)[0]))
 
     def test_tracks_may_differ_on_two_axes_at_most(self):
         target = copy.deepcopy(TARGET)
-        for axis in ("margin", "balance"):
+        for axis in ("u2_asymmetry", "u4_alignment"):
             target["tracks"]["draft-a"]["axes"][axis] = {"min": 0.1, "status": "CANDIDATE", "source": "NEW: x"}
         errors = preflight_draft.check_target(target)[0]
         self.assertTrue(any("differ on 3" in e for e in errors), errors)
@@ -156,7 +265,7 @@ class TargetTests(unittest.TestCase):
 
     def test_relative_target_must_name_another_track(self):
         target = copy.deepcopy(TARGET)
-        target["tracks"]["draft-a"]["axes"]["density"]["than"] = "draft-a"
+        target["tracks"]["draft-a"]["axes"]["u1_density"]["than"] = "draft-a"
         self.assertTrue(preflight_draft.check_target(target)[0])
 
     def test_unknown_axis_is_rejected(self):
@@ -187,6 +296,21 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(rows["H-MINSIZE body"]["result"], "FAIL")
         self.assertEqual(rows["H-OVERLAP"]["result"], "FAIL")
 
+    def test_layout_predicates_from_the_architecture(self):
+        target = copy.deepcopy(TARGET)
+        target["hard"].update({"min_margin_ratio": {"value": 0.05, "source": "C-04"},
+                               "max_alignment_lines": {"value": 1, "source": "DIR-01"},
+                               "max_colors": {"value": 3, "source": "C-05"}})
+        self.assertEqual(preflight_draft.check_target(target)[0], [])
+        rows = {r["check"]: r for r in preflight_draft.preflight(target, "draft-a", measured(), {})}
+        self.assertEqual(rows["H-MARGIN-RATIO"]["result"], "PASS")
+        self.assertEqual(rows["H-ALIGN-LINES"]["result"], "PASS")
+        self.assertEqual(rows["H-COLORS"]["result"], "UNVERIFIED")
+        moved = copy.deepcopy(LAYOUT)
+        moved["elements"][2]["x"] = 200
+        rows = {r["check"]: r for r in preflight_draft.preflight(target, "draft-a", measured(moved), {})}
+        self.assertEqual(rows["H-ALIGN-LINES"]["result"], "FAIL")
+
     def test_allowed_overlap_passes(self):
         layout = copy.deepcopy(LAYOUT)
         layout["elements"][0]["y"] = 100                 # title over photo
@@ -202,9 +326,9 @@ class PreflightTests(unittest.TestCase):
     def test_relative_axis_target(self):
         dense = copy.deepcopy(LAYOUT)
         dense["elements"][1]["h"] = 260
-        self.assertEqual(self.rows(peers={"draft-b": measured(dense)})["U density"]["result"], "IN")
-        self.assertEqual(self.rows(dense, peers={"draft-b": measured()})["U density"]["result"], "OUT")
-        self.assertEqual(self.rows()["U density"]["result"], "NO_PEER")
+        self.assertEqual(self.rows(peers={"draft-b": measured(dense)})["U u1_density"]["result"], "IN")
+        self.assertEqual(self.rows(dense, peers={"draft-b": measured()})["U u1_density"]["result"], "OUT")
+        self.assertEqual(self.rows()["U u1_density"]["result"], "NO_PEER")
 
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
