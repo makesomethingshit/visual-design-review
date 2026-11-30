@@ -17,6 +17,8 @@ TRANSLATION = DRAFTING / "references/form-translation.md"
 INTAKE = DRAFTING / "references/contracts/draft-intake.md"
 EVIDENCE = DRAFTING / "references/contracts/evidence-map.md"
 HANDOFF = DRAFTING / "references/contracts/draft-handoff.md"
+AXES = DRAFTING / "references/aesthetic-axes.md"
+TARGET = DRAFTING / "references/contracts/aesthetic-target.md"
 
 
 def read(path: Path) -> str:
@@ -34,7 +36,10 @@ def cells(line: str) -> list[str]:
 
 def check_files_and_links() -> None:
     for path in (DRAFTING / "SKILL.md", WORKFLOW, TRANSLATION,
-                 INTAKE, EVIDENCE, HANDOFF):
+                 INTAKE, EVIDENCE, HANDOFF, AXES, TARGET,
+                 DRAFTING / "scripts/measure_render.py",
+                 DRAFTING / "scripts/preflight_draft.py",
+                 DRAFTING / "scripts/extract_layout.js"):
         check(path.is_file(), f"missing drafting document {path.name}")
     skill = read(DRAFTING / "SKILL.md")
     check("name: visual-design-drafting" in skill, "skill frontmatter name changed")
@@ -42,12 +47,14 @@ def check_files_and_links() -> None:
                      "references/form-translation.md",
                      "references/contracts/draft-intake.md",
                      "references/contracts/evidence-map.md",
-                     "references/contracts/draft-handoff.md"):
+                     "references/contracts/draft-handoff.md",
+                     "references/contracts/aesthetic-target.md",
+                     "references/aesthetic-axes.md"):
         check(f"({relative})" in skill, f"drafting SKILL.md does not open {relative}")
 
     # Relative links inside the drafting tree must resolve from their own file.
     pattern = re.compile(r"\[[^\]]+\]\(([^)\s]+)(?:\s+[^)]+)?\)")
-    for doc in (WORKFLOW, TRANSLATION, INTAKE, EVIDENCE, HANDOFF):
+    for doc in (WORKFLOW, TRANSLATION, INTAKE, EVIDENCE, HANDOFF, AXES, TARGET):
         for raw in pattern.findall(read(doc)):
             target = raw.split("#", 1)[0].split("?", 1)[0]
             if not target or re.match(r"^[a-z]+:", target, flags=re.I):
@@ -63,6 +70,8 @@ def check_workflow_contract() -> None:
         check(step in text, f"level 2 workflow missing step heading: {step}")
     for artifact in ("10-intake.md", "20-translation.md", "30-evidence-map.md",
                      "40-selection.md", "handoff-v1.md", "drafts/final/",
+                     "15-aesthetic.json", "measure_render.py", "preflight_draft.py",
+                     "extract_layout.js",
                      "drafts/INDEX.md"):
         check(artifact in text, f"level 2 workflow does not name {artifact}")
     for status in ("READY", "PARTIAL", "DIRECT", "BLOCKED"):
@@ -228,8 +237,24 @@ def check_example_consistency() -> None:
     check("T-LEADING" in handoff, "handoff example must name its leading rule")
 
 
+def check_aesthetic_contract() -> None:
+    """The axis document and the measuring script name the same axes."""
+    import sys
+    sys.path.insert(0, str(DRAFTING / "scripts"))
+    import measure_render  # noqa: E402
+    axes_doc = read(AXES)
+    for axis in measure_render.AXES:
+        check(f"`{axis}`" in axes_doc, f"aesthetic-axes.md does not define {axis}")
+    target = read(TARGET)
+    for word in ("CANDIDATE", "DETERMINED", "decided_by", "relative", "UNVERIFIED", "1~2"):
+        check(word in target, f"aesthetic-target.md does not explain {word}")
+    check("점수가 아니" in axes_doc and "점수가 아니" in read(WORKFLOW),
+          "axis values must be stated as positions, not scores")
+
+
 if __name__ == "__main__":
     check_files_and_links()
+    check_aesthetic_contract()
     check_workflow_contract()
     check_contract_documents()
     check_deliverable_mapping()
