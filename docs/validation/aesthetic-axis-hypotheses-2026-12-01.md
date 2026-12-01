@@ -33,6 +33,10 @@
    - 작은 변화에서는 O'Donovan 휴리스틱이 GPT-4o보다 사람과 잘 맞았다.
    - 휴리스틱은 배경에 박힌 사물을 여백으로 잘못 세는 실패가 있었다.
    - 그래서 쌍을 고를 때 좌표 차이의 크기별로 나눠 봐야 한다.
+5. **단순 자극에서 검증된 식은 복잡한 그림에서 무너지곤 한다.**
+   - 균형: APB와 DCM은 원·육각형 그림에서는 맞았지만, VAST 그림과 일본 서예에서는 균형 평정을 예측하지 못했다.
+   - 곡률: scalar q는 단순 다각형에서는 강했지만, 복잡한 이미지에서는 가장 약했다.
+   - 포스터는 복잡한 쪽에 가깝다. 그래서 "선행 연구에서 검증됨"은 포스터에서의 검증을 대신하지 못한다.
 
 ## 축별 정리
 
@@ -47,6 +51,7 @@
 | D-c 블록 여백 | 1 − 요소 상자 합집합 비율 (Ngo DM, Harrington, O'Donovan) | 레이아웃 척도. 사진 바탕 위에서는 배경 사물을 여백으로 세는 실패(Haraguchi 2024) | 가능(주석) |
 
 - **가설들이 갈리는 쌍:** 가는 선이 화면을 가득 덮은 포스터와 큰 색면 하나가 덮은 포스터. D-a는 색면 쪽을 더 빽빽하다고 보고, D-b는 선 쪽을 더 빽빽하다고 본다.
+- **보강:** 시각화 이미지 2천 장의 사람 복잡도 평정을 여러 척도로 설명한 연구(VisComplexity2K, arXiv:2510.08332)에서 경계 밀도가 지배 요인이었다. 복잡도와 밀도는 다른 개념이지만 D-b 쪽의 후보로 경계 밀도를 함께 둔다.
 - **사용자가 "애매"라고 한 이유로 보이는 것:** 현재 D-a는 면적만 잰다. 사람이 말하는 "빽빽함"은 혼잡(D-b) 쪽일 가능성이 있다.
 
 ### 2. 대칭 ↔ 비대칭 (사용자 판단: 의미 있음)
@@ -66,8 +71,14 @@
 | B-a DCM | 지각 질량(어두움 또는 바탕 대비) 중심과 기하 중심의 거리 ÷ 최대 거리(Hübner & Fillinger 2016). **지금**의 u2b와 같은 계열 | 단순 도형 그림에서 주관적 균형 평정을 APB보다 잘 예측 | 가능 |
 | B-b APB | 수직·수평·대각 축과 행·열 기준 반쪽 무게 차이 8개의 평균(Wilson & Chatterjee 2005) | 같은 그림에서 선호 평정과 높은 상관. 사진에서는 균형과 선호의 관계가 훨씬 약하다고 보고 | 가능 |
 | B-c 수평 균형만 | 좌우 무게 차이만 | Zen & Vanderdonckt 2016: 수평 .523, 전체 .053 | 가능 |
+| B-d 지각 안정감 | 지각 무게 중심의 세로 위치(아래일수록 안정), 어두운 요소에 큰 무게 | Fillinger & Hübner의 대안 개념. 시각만으로 볼 때 어두운 물체를 무겁게 판단 | 가능 |
 
-- **주의:** 이 축의 강한 검증은 모두 흑백 단순 도형에서 나왔다. 포스터처럼 사진과 글자가 섞인 그림에서는 어느 쪽도 검증되지 않았다.
+- **주의:** 이 축의 강한 검증은 모두 흑백 단순 도형에서 나왔다(APB 원 시험은 원과 육각형 130장). 복잡한 그림에서는 검증이 무너진다.
+  - Hübner & Fillinger의 VAST 그림 연구(2017 포스터)에서 균형 평정은 DCM과도 APB와도 유의하게 상관하지 않았다.
+  - Gershoni & Hochstein(2011)은 일본 서예에서 APB가 지각된 균형을 전혀 예측하지 못했다고 보고했다.
+  - 같은 계열 연구에서 균형 판단은 과제를 바꿔도 사람끼리는 잘 일치했지만 APB와의 상관은 낮았다. 컬러와 흑백 복제본에서 판단이 같았고, 색이나 크기보다 위치가 더 크게 작용했다.
+  - 지각 무게 쪽 사실: 시각만으로 볼 때 어두운 물체를 더 무겁다고 판단한다.
+  - 그래서 포스터에서는 B-a~B-c 모두 실패할 수 있다. Fillinger & Hübner가 대안으로 제안한 **지각 안정감**(무게가 아래쪽에 실려 있는가)을 B-d로 둔다.
 - **가설들이 갈리는 쌍:** 위아래로만 쏠린 포스터. B-a와 B-b는 불균형으로, B-c는 균형으로 본다. 포스터는 위에 제목, 아래에 정보가 오는 상하 비대칭이 관례라서 B-c가 직관에 더 맞을 수 있다.
 
 ### 4. 위계 약함 ↔ 강함 (사용자 판단: 의미 있음)
@@ -75,9 +86,15 @@
 | 가설 | 식 | 근거 | 계산 |
 | --- | --- | --- | --- |
 | H-a 크기 비 | 1 − 본문 크기/가장 큰 글자 크기 (**지금**) | 합성 실험에서 ρ 1.00 | 가능(주석) |
+| H-a′ 보이는 크기 비 | 1 − 본문 잉크 높이/제목 잉크 높이(대문자·x높이 기준) | Alexander 등 2018: 크기 판단은 보이는 글자 높이에 끌려감 | 가능(주석 + 픽셀) |
 | H-b 중요도 집중 | 사람의 중요도 주석으로 학습한 모델(Bylinskii 등 2017, UMSI 2020)의 중요도 지도에서 상위 요소 하나가 차지하는 몫 | 그래픽 디자인 1천 장의 크라우드 중요도 주석으로 학습 | 모델 필요 |
 | H-c 돋보임 대비 | 요소별 돋보임(크기 × 굵기 × 바탕 대비)에서 1위 ÷ 2위 | 크기 외에 굵기와 색으로도 위계를 만든다는 디자인 관행. 직접 검증 연구는 찾지 못함 | 가능(주석 + 픽셀) |
 
+- **보강:**
+  - Alexander 등(2018, IEEE TVCG, 301명)에 따르면 글자 크기 판단은 글꼴 크기보다 **보이는 글자 높이**(어센더·디센더)와 단어 폭에 끌려갔다. 크기 차이가 20~25%를 넘으면 정확도가 천장에 닿았다.
+  - 그래서 H-a는 `font_size`가 아니라 렌더된 잉크 높이(대문자·x높이)로 재는 변형 H-a′를 함께 둔다.
+  - 크기 위계의 감지 문턱은 약 20%로 가설을 세운다.
+  - 강조 방법을 비교한 학위논문(Waikato)은 시각 무게가 가장 큰 방법이 가장 쉽게 식별됐다고 보고했다. H-c를 지지하는 근거다.
 - **가설들이 갈리는 쌍:** 크기는 비슷하지만 제목만 굵고 빨간 포스터. H-a는 위계가 약하다고, H-c는 강하다고 본다.
 
 ### 5. 자유 배치 ↔ 기준선 고정, 정렬 (사용자 판단: 애매)
@@ -105,9 +122,20 @@
 | 가설 | 식 | 근거 | 계산 |
 | --- | --- | --- | --- |
 | C-a 모서리 반경 | 주석 요소의 반경 비율 (**지금**) | 합성 실험에서 ρ 1.00이지만, 손 주석에서는 사실상 0 또는 0.5 두 값 | 가능(주석) |
-| C-b 경계 방향 엔트로피 | 24방향 Gabor 반응 히스토그램의 섀넌 엔트로피(Redies 등 2017, 1차 EOE) | 곡선 자극은 방향 엔트로피가 높음. 선 몇 개로 된 단순 자극에서는 곡선·각 여부가, 복잡한 선 패턴에서는 EOE가 선호를 더 잘 예측(곡선·각 선 패턴 연구, 2020, PMC7533941) | 가능 |
-| C-c 윤곽 곡률 비율 | 윤곽을 따라 방향 변화율이 문턱을 넘는 부분의 길이 비율. 꺾임(각)과 부드러운 굽음을 구분 | 각진 이미지와 곡선 이미지를 구분하는 영상 처리 기법들이 Behavior Research Methods(2024)에 비교돼 있음(세부 미열람) | 가능 |
+| C-b 경계 방향 엔트로피 | 24방향 Gabor 반응 히스토그램의 섀넌 엔트로피(Redies 등 2017, 1차 EOE) | 곡선 자극은 방향 엔트로피가 높음. 선 몇 개로 된 단순 자극에서는 곡선·각 여부가, 복잡한 선 패턴에서는 EOE가 선호를 더 잘 예측(Stanischewski 등 2020). 각/곡선 구분의 단일 지표로 가장 일관됨(Watier 2024) | 가능 |
+| C-c 푸리에 방향 봉우리 | 진폭 스펙트럼을 180방향으로 합한 S(θ)에서 두드러진 봉우리 수. 봉우리가 많을수록 각짐 | Watier 2024(아래) | 가능 |
+| C-d 윤곽 곡률(CPDA, scalar q) | 가장 큰 윤곽의 현-점 거리 누적(CPDA), 픽셀별 곡률의 상위 5% 평균(scalar q) | Watier 2024. scalar q는 복잡한 이미지에서 실패 | 가능 |
 
+- **보강, Watier 2024 (Behavior Research Methods 56(7), 7126–7151):**
+  - 각진 형태와 곡선 형태를 짝지은 그림 세 세트(단순 다각형, 사물 드로잉, 실제 사물·서체·추상 패턴)에서 다섯 지표를 비교했다.
+  - 단일 지표로는 **1차 경계 방향 엔트로피(C-b)**가 가장 일관되게 좋았다. 저자는 이것을 먼저 고려하라고 권한다.
+  - 지표를 결합했을 때의 성능은 다음과 같다.
+    - 다각형: 1차 엔트로피 + scalar q, AUC 0.99
+    - 드로잉: 1차 엔트로피 + S(θ), AUC 0.84
+    - 실제 사물 등: 1차 엔트로피 + S(θ) + CPDA, AUC 0.80
+  - scalar q는 복잡한 이미지에서 가장 나빴다.
+  - 검증 기준은 사람 평정이 아니라 각진/곡선 범주 구분이었다.
+- **보강, Stanischewski 등 2020 (i-Perception 11(5), 83명):** 선이 5~20개일 때는 선 모양(곡선/각)이, 40개일 때는 방향 엔트로피가 "보기 좋음" 평정을 더 잘 예측했다. 선이 많으면 개별 선이 질감으로 묶이기 때문이라고 해석했다. 포스터 요소가 적으면 C-a·C-d가, 많으면 C-b가 직관에 맞을 것이라는 예측이 나온다.
 - **주의:** 계산된 곡률과 지각된 곡률이 갈린다는 보고가 있다(Vartanian 등 2024).
 - **가설들이 갈리는 쌍:** 사선이 많은 직선 포스터(예: Musica Viva). C-b는 방향이 다양해서 곡선 쪽으로 오판할 수 있고, C-c는 직각 쪽으로 본다.
 
@@ -117,10 +145,16 @@
 | --- | --- | --- | --- |
 | T-a 서체 파일 | `o`의 세로 획 폭 ÷ x높이, 1 − 가로 획 ÷ 세로 획 (**지금**의 u7a·u7b) | 활자 디자인 관행의 측정. 지각 검증 연구는 찾지 못함 | 서체 파일 필요 |
 | T-b 텍스트 먹색 | 텍스트 상자 안 잉크 비율("타이포그래픽 컬러") | 같은 크기에서 굵은 서체가 더 어둡게 보인다는 관행 | 가능(주석) |
+| T-d 착시 보정 대비 | 1 − k·가로 획/세로 획, k > 1 | de Waard 등 2019 두께 착시 | 서체 파일 필요 |
 | T-c 잉크 런 길이 | 가로 런 중앙값 ÷ 글자 크기 (**지금**의 픽셀 근사) | 파일럿에서 격자 글자·장식 서체에서 실패 | 가능(주석) |
 
-- **지각 쪽 사실:** 사람들은 가로선의 두께를 과대평가하는 경향이 보고돼 있다. 측정된 대비와 지각된 대비가 어긋날 수 있다.
-- **굵기와 대비를 각각의 지각 성질로 검증한 연구는 이번 조사에서 찾지 못했다.** 이 축은 가설을 세우기 전에 조사를 더 해야 한다(Johannessen 2022의 서체 변별 자질 8개가 첫 후보, 미열람).
+- **지각 쪽 사실:** de Waard, Van der Burg, Olivers(2019, Vision 3(1):1)는 가로선이 세로선보다 두껍게 지각되는 착시를 실험으로 확인했다. 그래서 고르게 보이는 `o`는 실제로는 세로 획이 더 두껍게 그려진다.
+  - **결과 1:** 측정된 대비(T-a)는 고른 산세리프에서도 0보다 크다.
+  - **결과 2:** 지각된 대비는 측정값에서 착시만큼 빼야 한다.
+  - 이것을 T-d **착시 보정 대비** = 1 − (가로 획 × k)/세로 획으로 둔다. k는 착시 크기이고, 0보다 크다는 것만 확인됐을 뿐 값은 아직 정하지 못했다.
+  - 이 보정은 파일럿에서 본 "굵기에 끌려가는 u7b"와도 관련된다.
+- **서체 변별 자질:** Johannessen, Qwist, Buch(2022, Information Design Journal 27(3))는 무게, 긴장, 대비, 방향, 확장, 기울기, 연결, 곡률 8개 자질을 수치로 정의하고 PCA로 서체를 비교했다(목차로 확인, 본문은 유료). 측정 식은 아직 보지 못했다.
+- **굵기와 대비를 각각 지각 판단으로 검증한 연구는 찾지 못했다.** 이 축의 가설은 측정 관행(T-a)과 착시 보정(T-d) 사이의 경쟁으로 둔다.
 
 ### 9. 선·글자 ↔ 색면 (사용자 판단: 의미 있음)
 
@@ -198,7 +232,12 @@
 ## 다음
 
 - 바로 할 수 있는 것: 표의 "가능" 가설을 모두 계산해 파일럿 18장과 MoMA 39장에 붙이고, 축마다 충돌 쌍을 뽑는다.
-- 조사가 더 필요한 것: 8번 획 굵기·대비(지각 연구), 4번 위계(크기 외 단서의 지각 연구), 7번 곡률 기법(Behavior Research Methods 2024 본문).
+- 조사로 채우지 못한 것:
+  - 두께 착시의 크기 k(de Waard 2019 본문의 수치)
+  - Johannessen 2022의 측정 식(유료)
+  - Haraguchi 2024의 원칙별 상관 수치(그림에만 있음)
+  - Watier 2024의 지표별 표(표 링크만 보임)
+- 이 넷은 가설의 방향을 바꾸지 않는다. 직관 비교를 설계하는 데 막히는 것은 없다.
 - 모델이 필요한 것: S-c(CNN 대칭), H-b(중요도 지도). 이 환경에서 외부 모델 코드를 받을 수 있는지에 달렸다.
 
 ## 출처
@@ -206,7 +245,7 @@
 - Ngo, Teo, Byrne 2003, Modelling interface aesthetics, Information Sciences 152. doi:10.1016/S0020-0255(02)00404-8
 - Zen & Vanderdonckt 2016, Assessing User Interface Aesthetics based on the Inter-subjectivity of Judgment, LSM working paper 2016/21 (research.dial.uclouvain.be)
 - Hübner & Fillinger 2016, Comparison of Objective Measures for Predicting Perceptual Balance and Visual Aesthetic Preference, Front. Psychol. 7:335
-- Wilson & Chatterjee 2005, Assessment of Preference for Balance (APB) (Hübner & Fillinger 2016을 통해 확인)
+- Wilson & Chatterjee 2005, The Assessment of Preference for Balance: Introducing a New Test, Empirical Studies of the Arts 23(2), 165–180
 - Redies 등, Aesthetics Toolbox, arXiv:2408.10616
 - Brachmann & Redies 2016, Using CNN Filters to Measure Left-Right Mirror Symmetry in Images, Symmetry 8(12):144
 - Rosenholtz, Li, Nakano 2007, Measuring visual clutter, J. Vision; Rosenholtz 등 2005, Feature Congestion: A Measure of Display Clutter, CHI
@@ -217,7 +256,14 @@
 - Meese, Baker, Summers 2017, Perception of global image contrast… (not RMS contrast), R. Soc. Open Sci. 4:170285
 - Haun & Peli 2013, Perceived contrast in complex images, J. Vision 13(13):3
 - Vartanian 등 2024, Neural dissociation between computational and perceived measures of curvature, Sci. Rep.
-- Behavior Research Methods 2024, 각진 이미지와 곡선 이미지를 구분하는 영상 처리 기법 네 가지, doi:10.3758/s13428-024-02412-5 (본문 미열람)
+- Watier 2024, Measures of angularity in digital images, Behavior Research Methods 56(7), 7126–7151, doi:10.3758/s13428-024-02412-5
+- Stanischewski, Altmann, Brachmann, Redies 2020, Aesthetic Perception of Line Patterns: Effect of Edge-Orientation Entropy and Curvilinear Shape, i-Perception 11(5)
+- Alexander, Chang, Shimabukuro, Franconeri, Collins, Gleicher 2018, Perceptual Biases in Font Size as a Data Encoding, IEEE TVCG 24(8)
+- de Waard, Van der Burg, Olivers 2019, A Thickness Illusion: Horizontal Is Perceived as Thicker than Vertical, Vision 3(1):1
+- Johannessen, Qwist, Buch 2022, A quantitative framework for analyzing distinctive features of typography, Information Design Journal 27(3), 278–294
+- Gershoni & Hochstein 2011, 일본 서예의 균형 지각(APB 실패, Fillinger & Hübner를 통해 확인); Fillinger & Hübner 2018/2020, Empirical Studies of the Arts
+- Hübner & Fillinger 2017, VSAC 포스터(VAST 그림에서 DCM·APB와 균형 평정 무상관)
+- VisComplexity2K, What Makes a Visualization Image Complex?, arXiv:2510.08332
 - Bylinskii 등 2017, Learning Visual Importance for Graphic Designs and Data Visualizations, UIST; Fosco 등 2020, UMSI, UIST
 - Athitsos, Swain, Frankel 1997, Distinguishing Photographs and Graphics on the World Wide Web, IEEE CBAIVL
 - Van Geert & Wagemans 2020, Order, complexity, and aesthetic appreciation, PACA 14(2)
