@@ -16,6 +16,10 @@ EXP2 = {
     "module": ([1, 2, 3, 5, 8], ["sizevar", "text", "sat"], ["M_e", "M_g", "M_h", "M_i", "u5_box"]),
 }
 SEED0, OUT = 0, ""
+EXP3 = {"module": ([1, 2, 3, 5, 8], ["sizevar", "text", "sat"], ["M_e", "M_i", "M_j", "u5_box"])}
+if "--round3" in sys.argv:
+    EXP, SEED0, OUT = EXP3, 90000, "3"
+    synth.STRICT = True
 if "--round2" in sys.argv:
     EXP, SEED0, OUT = EXP2, 50000, "2"
 
@@ -27,6 +31,8 @@ def one(args):
     tgt = levels[i % len(levels)]
     conf = {c: int(rng.random() < 0.5) for c in confs}
     im, boxes = synth.poster(kind, rng, tgt, conf)
+    if synth.STRICT and kind == "module":  # §23: the target is the number of types actually drawn
+        tgt = len({b["type"] for b in boxes if b.get("type")})
     v = hyp.measure(im, [n for n in names if n != "u5_box"])
     if "u5_box" in names:
         v["u5_box"] = synth.u5_boxes(boxes)

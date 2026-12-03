@@ -203,7 +203,7 @@ def _components(B, min_area=0.0005):
         hull = cv2.contourArea(cv2.convexHull(outer))
         (cx, cy), (w, h), ang = cv2.minAreaRect(outer)
         holes = sum(1 for i in range(len(cs)) if hier[0][i][3] >= 0 and cv2.contourArea(cs[i]) > 4)
-        out.append(dict(A=float(A), c=4 * math.pi * A / P ** 2 if P else 0, s=A / hull if hull else 1,
+        out.append(dict(A=float(A), c=4 * math.pi * A / P ** 2 if P else 0, s=min(1.0, A / hull) if hull else 1,
                         e=math.log(max(w, h) / max(1.0, min(w, h))), h=holes))
     return out
 
@@ -360,3 +360,18 @@ def M_i(B):
 
 
 ALL.update(M_h=M_h, M_i=M_i)
+
+
+def M_j(B):
+    cs = _components(B, 0.003)
+    if len(cs) < 3:
+        return None
+    def d(a, b):
+        if a["h"] != b["h"]:
+            return math.inf
+        return max(abs(a["c"] - b["c"]) / 0.08, abs(a["s"] - b["s"]) / 0.06, abs(a["e"] - b["e"]) / 0.15)
+    tot = sum(c["A"] for c in cs)
+    return sum(c["A"] * math.exp(-min(d(c, o) for j, o in enumerate(cs) if j != i)) for i, c in enumerate(cs)) / tot
+
+
+ALL.update(M_j=M_j)

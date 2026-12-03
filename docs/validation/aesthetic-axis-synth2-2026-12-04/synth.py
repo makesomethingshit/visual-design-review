@@ -90,14 +90,25 @@ def photo_patch(rng, w, h, sat):
     return Image.fromarray((rgb * 255).astype(np.uint8))
 
 
+STRICT = False  # §23: no touching shapes, text only in free space
+
+
 def place(rng, n, smin, smax, boxes_out):
     pos = []
     for _ in range(n):
-        for _try in range(60):
+        for _try in range(400 if STRICT else 60):
             s = rng.uniform(smin, smax)
             cx, cy = rng.uniform(s, W - s), rng.uniform(s, H - s)
-            if all(math.hypot(cx - x, cy - y) > (s + t) * 0.75 for x, y, t in pos):
+            if STRICT:
+                r = s * 1.0 + 8  # bar is 1.96 s long at most -> half 0.98 s
+                if all(abs(cx - x) > r + t * 1.0 or abs(cy - y) > r + t * 1.0 for x, y, t in filter(None, pos)):
+                    break
+            elif all(math.hypot(cx - x, cy - y) > (s + t) * 0.75 for x, y, t in pos):
                 break
+        else:
+            if STRICT:
+                pos.append(None)  # could not place without touching: drop this shape
+                continue
         pos.append((cx, cy, s))
     return pos
 
@@ -128,8 +139,12 @@ def draw_shape(d, prim, cx, cy, s, rng, fill, bg, outline_w=0, angle=0.0, tone=N
 def add_text(d, rng, sat, n, boxes):
     f = ImageFont.truetype(FONT, 20)
     col = colour(rng, sat)
+    shapes = [b["box"] for b in boxes if b["kind"] == "shape"]
     for _ in range(n):
-        x, y = rng.uniform(10, W - 30), rng.uniform(10, H - 30)
+        for _try in range(200):
+            x, y = rng.uniform(10, W - 30), rng.uniform(10, H - 30)
+            if not STRICT or all(x + 14 + 12 < bx or x - 12 > bx + bw or y + 20 + 12 < by or y - 12 > by + bh for bx, by, bw, bh in shapes):
+                break
         d.text((x, y), LETTERS[rng.integers(len(LETTERS))], font=f, fill=col)
         boxes.append(dict(kind="text", size=20, box=(x, y, 14, 20)))
 
@@ -158,9 +173,12 @@ def poster(kind, rng, target, conf):
         prims = [MODULE_POOL[types[i % k]] for i in range(n)]
         base_s = rng.uniform(90, 140)
         lo, hi = (base_s * 0.5, base_s * 2) if conf.get("sizevar") else (base_s, base_s * 1.0001)
-        for (cx, cy, s), p in zip(place(rng, n, lo, hi, boxes), prims):
+        for ps, p in zip(place(rng, n, lo, hi, boxes), prims):
+            if ps is None:
+                continue
+            cx, cy, s = ps
             b = draw_shape(d, p, cx, cy, s, rng, colour(rng, conf.get("sat")), bg)
-            boxes.append(dict(kind="shape", box=b))
+            boxes.append(dict(kind="shape", box=b, type=p.__name__))
     elif kind == "fill":
         n = 12 if conf.get("many") else 4; no = round(target * n)
         for i, (cx, cy, s) in enumerate(place(rng, n, 90, 220, boxes)):
