@@ -1,0 +1,47 @@
+{
+ "current11": 0.168,
+ "chance": 0.098,
+ "+Z3": {
+  "base": 0.168,
+  "with_added": 0.166,
+  "shuffled_mean": 0.155,
+  "p_vs_shuffled": 0.233,
+  "diff": -0.002,
+  "diff_ci95": [
+   -0.039,
+   0.034
+  ]
+ },
+ "resnet_knn": 0.168,
+ "judge_agreement": {
+  "cases": 19,
+  "base6": 10,
+  "current11": 15,
+  "current11+Z3": 15,
+  "resnet50": 14
+ },
+ "mantel_current11": {
+  "rho": 0.171,
+  "p": 0.0
+ },
+ "mantel_current11+Z3": {
+  "rho": 0.182,
+  "p": 0.0
+ },
+ "mantel_single": {
+  "Om": 0.059,
+  "Ka": 0.051,
+  "Pi": 0.035,
+  "Th": -0.031,
+  "Up": 0.084,
+  "Ps": 0.102,
+  "X_alpha": 0.026,
+  "X_flat": 0.097,
+  "R_over": 0.034,
+  "R_split": 0.061,
+  "R_edge": 0.028,
+  "Z_person": 0.013,
+  "Z_obj": 0.044,
+  "Z_photo": 0.083
+ }
+}
