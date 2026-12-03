@@ -4,7 +4,8 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 warnings.filterwarnings("ignore")
-sys.argv = [sys.argv[0], "--typeface"]
+GI_MODE = "--gridillu" in sys.argv
+sys.argv = [sys.argv[0], "--typeface"] + (["--gridillu"] if GI_MODE else [])
 import style_formula as SF  # builds E.F (ranks over 133) and FEAT incl. typeface; prints the LODO table once
 E = SF.E
 keys = E.keys; idx = E.idx
@@ -13,7 +14,11 @@ SRC = {"K_": json.load(open("kobayashi.json")), "Z_": json.load(open("deep_Z.jso
 M = json.load(open("groups_materials.json")); I = json.load(open("imgtype_materials.json"))
 
 
+GIJ = json.load(open("gridillu.json")) if GI_MODE else {}
+
+
 def ref_values(f):
+    if f in ("G_align", "G_period", "G_rect", "I_rough", "I_stroke", "Y_lower", "Y_base"): return [GIJ[k][f] for k in keys]
     for p, d in SRC.items():
         if f.startswith(p): return [d[k][f] for k in keys]
     if f.startswith("X_"): return [I[k][f] for k in keys]
@@ -29,6 +34,9 @@ def pct(ref, x):
 Xtr = np.column_stack([E.F[f] for f in SF.FEAT]); mu, sd = Xtr.mean(0), Xtr.std(0)
 Xtr = (Xtr - mu) / sd
 HO = json.load(open("heldout_sample.json")); H = json.load(open("heldout_measures.json"))
+if GI_MODE:
+    HG = json.load(open("heldout_gridillu.json"))
+    for i in H: H[i].update(HG[i])
 hid = [x["id"] for v in HO.values() for x in v]; hy = np.array([g for g, v in HO.items() for x in v])
 newd = np.array([x["new_designer"] for v in HO.values() for x in v])
 Xho = np.array([[pct(ref_values(f), H[i].get(f)) for f in SF.FEAT] for i in hid]); Xho = (Xho - mu) / sd
@@ -48,7 +56,7 @@ print("  top-1", out["top1"], "chance 0.125, permutation p", out["top1_perm_p"])
 from collections import Counter
 conf = Counter((a, b) for a, b in zip(hy, np.array(groups)[S.argmax(1)]))
 out["confusion"] = {f"{a}->{b}": c for (a, b), c in sorted(conf.items())}
-json.dump(out, open("heldout_results.json", "w"), indent=1, ensure_ascii=False)
+json.dump(out, open("heldout_results_gridillu.json" if GI_MODE else "heldout_results.json", "w"), indent=1, ensure_ascii=False)
 # breakdown: posters by designers already in the 88 vs new designers (same-designer inflation check)
 pred = np.array(groups)[S.argmax(1)]
 out["top1_seen_designer"] = round(float((pred == hy)[~newd].mean()), 3); out["n_seen"] = int((~newd).sum())
@@ -56,4 +64,4 @@ out["new_designer"] = [dict(id=i, true=t, pred=p, rank_true=int((S[k] > S[k, gro
                        for k, (i, t, p) in enumerate(zip(hid, hy, pred)) if newd[k]]
 print("  top-1 seen-designer", out["top1_seen_designer"], "n", out["n_seen"])
 for d in out["new_designer"]: print("  new designer", d)
-json.dump(out, open("heldout_results.json", "w"), indent=1, ensure_ascii=False)
+json.dump(out, open("heldout_results_gridillu.json" if GI_MODE else "heldout_results.json", "w"), indent=1, ensure_ascii=False)
