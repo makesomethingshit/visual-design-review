@@ -1,0 +1,98 @@
+{
+ "T_n": {
+  "H": 20.4,
+  "p": 0.004845103797635751,
+  "null_in_88": 0,
+  "means": {
+   "constructivist": 0.61,
+   "japanese": 0.37,
+   "newwave": 0.67,
+   "plakatstil_deco": 0.4,
+   "polish": 0.53,
+   "psychedelic": 0.63,
+   "pushpin": 0.25,
+   "swiss": 0.58
+  }
+ },
+ "T_area": {
+  "H": 11.1,
+  "p": 0.13303020404342308,
+  "null_in_88": 0,
+  "means": {
+   "constructivist": 0.59,
+   "japanese": 0.29,
+   "newwave": 0.38,
+   "plakatstil_deco": 0.64,
+   "polish": 0.57,
+   "psychedelic": 0.54,
+   "pushpin": 0.43,
+   "swiss": 0.5
+  }
+ },
+ "T_lin": {
+  "H": 23.9,
+  "p": 0.0011744247045751197,
+  "null_in_88": 3,
+  "means": {
+   "constructivist": 0.21,
+   "japanese": 0.65,
+   "newwave": 0.5,
+   "plakatstil_deco": 0.47,
+   "polish": 0.56,
+   "psychedelic": 0.52,
+   "pushpin": 0.62,
+   "swiss": 0.5
+  }
+ },
+ "T_flush": {
+  "H": 22.6,
+  "p": 0.0019921779130118527,
+  "null_in_88": 28,
+  "means": {
+   "constructivist": 0.51,
+   "japanese": 0.52,
+   "newwave": 0.58,
+   "plakatstil_deco": 0.25,
+   "polish": 0.37,
+   "psychedelic": 0.27,
+   "pushpin": 0.54,
+   "swiss": 0.69
+  }
+ },
+ "T_scale": {
+  "H": 19.9,
+  "p": 0.005696937882361966,
+  "null_in_88": 5,
+  "means": {
+   "constructivist": 0.51,
+   "japanese": 0.37,
+   "newwave": 0.62,
+   "plakatstil_deco": 0.63,
+   "polish": 0.68,
+   "psychedelic": 0.6,
+   "pushpin": 0.25,
+   "swiss": 0.35
+  }
+ },
+ "T_busy": {
+  "H": 6.9,
+  "p": 0.4412669939683812,
+  "null_in_88": 3,
+  "means": {
+   "constructivist": 0.47,
+   "japanese": 0.38,
+   "newwave": 0.36,
+   "plakatstil_deco": 0.6,
+   "polish": 0.43,
+   "psychedelic": 0.46,
+   "pushpin": 0.5,
+   "swiss": 0.6
+  }
+ },
+ "knn_all": {
+  "knn": 0.26136363636363635,
+  "null": 0.11843863636363636,
+  "p": 0.0
+ },
+ "knn_text_only": 0.22272727272727272
+}
