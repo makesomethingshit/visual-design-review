@@ -1,0 +1,42 @@
+{
+ "canvas": {
+  "width": 1418,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 906
+ },
+ "elements": [
+  {
+   "id": "red-form-0",
+   "kind": "shape",
+   "role": "red-form",
+   "x": 8.3,
+   "y": 0.0,
+   "w": 1408.0,
+   "h": 2000.0,
+   "radius": 704.0
+  },
+  {
+   "id": "title-1",
+   "kind": "text",
+   "role": "title",
+   "x": 41.7,
+   "y": 733.3,
+   "w": 517.2,
+   "h": 483.3,
+   "font_size": 60.0,
+   "chars": 50
+  },
+  {
+   "id": "info-2",
+   "kind": "text",
+   "role": "info",
+   "x": 518.8,
+   "y": 393.3,
+   "w": 223.5,
+   "h": 206.7,
+   "font_size": 20.0,
+   "chars": 110
+  }
+ ]
+}

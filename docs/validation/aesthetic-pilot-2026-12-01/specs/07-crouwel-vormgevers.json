@@ -1,0 +1,19 @@
+{
+ "id": "07-crouwel-vormgevers",
+ "title": "Stedelijk Museum Amsterdam, Vorm Gevers",
+ "designer": "Wim Crouwel",
+ "year": 1968,
+ "source": "https://www.moma.org/collection/works/8735",
+ "label": "스위스·네덜란드 그리드",
+ "natural": [1324, 2000],
+ "img_rect": [201.6, 0, 598.4, 600],
+ "physical_width_mm": 634,
+ "note": "아래쪽 가는 격자선은 질감으로 보고 요소로 넣지 않음",
+ "elements": [
+  ["shape", "black-panel", 205, 5, 597, 300],
+  ["text", "info", 208, 15, 497, 65, {"size": 20, "chars": 45}],
+  ["text", "title", 208, 305, 525, 478, {"size": 80, "chars": 10}]
+ ],
+ "pixels": {"paper": "#d9dcd2", "u8_fill": 0.6419, "colours": 5, "ground": "#1d201d", "ground_band_share": 0.49, "density": 0.5391, "symmetry": 0.6412, "offset": 0.2863, "offset_xy": [0.033, 0.404], "material": {"colorfulness": 0.0232, "saturation": 0.0639, "hues": 0, "lum_contrast": 0.3499, "edge_density": 0.076, "texture": 0.0117, "figure_interior": 0.2564, "stroke_weight": 0.0092, "stroke_contrast": 0, "stroke_boxes": 2}},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjIxMjAxMyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=71a381dbe8c5a598"
+}

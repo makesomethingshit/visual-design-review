@@ -1,0 +1,148 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 2266,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "panel-left-0",
+   "kind": "image",
+   "role": "panel-left",
+   "x": 138.7,
+   "y": 332.3,
+   "w": 472.4,
+   "h": 1725.9,
+   "radius": 0.0
+  },
+  {
+   "id": "panel-right-1",
+   "kind": "image",
+   "role": "panel-right",
+   "x": 970.1,
+   "y": 219.0,
+   "w": 453.5,
+   "h": 1782.6,
+   "radius": 0.0
+  },
+  {
+   "id": "curve-line-2",
+   "kind": "shape",
+   "role": "curve-line",
+   "x": 63.1,
+   "y": 264.4,
+   "w": 1322.6,
+   "h": 1850.6,
+   "radius": 661.3
+  },
+  {
+   "id": "sphere-3",
+   "kind": "shape",
+   "role": "sphere",
+   "x": 1366.8,
+   "y": 861.1,
+   "w": 196.5,
+   "h": 196.4,
+   "radius": 98.2
+  },
+  {
+   "id": "S-4",
+   "kind": "text",
+   "role": "S",
+   "x": 25.3,
+   "y": 30.2,
+   "w": 188.9,
+   "h": 196.4,
+   "font_size": 245.5,
+   "chars": 1
+  },
+  {
+   "id": "A-5",
+   "kind": "text",
+   "role": "A",
+   "x": 357.9,
+   "y": 30.2,
+   "w": 196.5,
+   "h": 196.4,
+   "font_size": 245.5,
+   "chars": 1
+  },
+  {
+   "id": "P-6",
+   "kind": "text",
+   "role": "P",
+   "x": 875.6,
+   "y": 30.2,
+   "w": 188.9,
+   "h": 196.4,
+   "font_size": 245.5,
+   "chars": 1
+  },
+  {
+   "id": "programme-7",
+   "kind": "text",
+   "role": "programme",
+   "x": 233.2,
+   "y": 37.8,
+   "w": 170.1,
+   "h": 188.8,
+   "font_size": 41.5,
+   "chars": 15
+  },
+  {
+   "id": "dates-8",
+   "kind": "text",
+   "role": "dates",
+   "x": 478.8,
+   "y": 30.2,
+   "w": 415.7,
+   "h": 151.1,
+   "font_size": 75.5,
+   "chars": 21
+  },
+  {
+   "id": "title-kr-9",
+   "kind": "text",
+   "role": "title-kr",
+   "x": 1064.5,
+   "y": 30.2,
+   "w": 498.8,
+   "h": 158.6,
+   "font_size": 75.5,
+   "chars": 16
+  },
+  {
+   "id": "artists-10",
+   "kind": "text",
+   "role": "artists",
+   "x": 1434.9,
+   "y": 256.8,
+   "w": 151.2,
+   "h": 423.0,
+   "font_size": 26.4,
+   "chars": 90
+  },
+  {
+   "id": "platform-en-11",
+   "kind": "text",
+   "role": "platform-en",
+   "x": 951.2,
+   "y": 2152.7,
+   "w": 623.5,
+   "h": 83.1,
+   "font_size": 68.0,
+   "chars": 22
+  },
+  {
+   "id": "logo-12",
+   "kind": "text",
+   "role": "logo",
+   "x": 36.7,
+   "y": 2096.1,
+   "w": 139.8,
+   "h": 139.7,
+   "font_size": 37.8,
+   "chars": 8
+  }
+ ]
+}

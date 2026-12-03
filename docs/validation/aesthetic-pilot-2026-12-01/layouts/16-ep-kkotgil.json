@@ -1,0 +1,272 @@
+{
+ "canvas": {
+  "width": 1447,
+  "height": 2048,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "photo-field-0",
+   "kind": "image",
+   "role": "photo-field",
+   "x": 5.8,
+   "y": 0.0,
+   "w": 1442.2,
+   "h": 2048.0,
+   "radius": 0.0
+  },
+  {
+   "id": "syllable-ggum-1",
+   "kind": "text",
+   "role": "syllable-ggum",
+   "x": 706.4,
+   "y": 0.0,
+   "w": 205.1,
+   "h": 256.0,
+   "font_size": 238.9,
+   "chars": 1
+  },
+  {
+   "id": "syllable-kkot-2",
+   "kind": "text",
+   "role": "syllable-kkot",
+   "x": 1219.0,
+   "y": 238.9,
+   "w": 205.1,
+   "h": 204.8,
+   "font_size": 204.8,
+   "chars": 1
+  },
+  {
+   "id": "syllable-bom-3",
+   "kind": "text",
+   "role": "syllable-bom",
+   "x": 16.1,
+   "y": 426.7,
+   "w": 194.8,
+   "h": 221.9,
+   "font_size": 204.8,
+   "chars": 1
+  },
+  {
+   "id": "syllable-5-4",
+   "kind": "text",
+   "role": "syllable-5",
+   "x": 364.7,
+   "y": 392.5,
+   "w": 119.6,
+   "h": 102.4,
+   "font_size": 102.4,
+   "chars": 1
+  },
+  {
+   "id": "syllable-gil-5",
+   "kind": "text",
+   "role": "syllable-gil",
+   "x": 135.7,
+   "y": 129.7,
+   "w": 58.1,
+   "h": 58.0,
+   "font_size": 51.2,
+   "chars": 1
+  },
+  {
+   "id": "syllable-gal-6",
+   "kind": "text",
+   "role": "syllable-gal",
+   "x": 415.9,
+   "y": 665.6,
+   "w": 119.6,
+   "h": 136.5,
+   "font_size": 136.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-mal-7",
+   "kind": "text",
+   "role": "syllable-mal",
+   "x": 740.6,
+   "y": 716.8,
+   "w": 136.7,
+   "h": 153.6,
+   "font_size": 136.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-1-8",
+   "kind": "text",
+   "role": "syllable-1",
+   "x": 1160.9,
+   "y": 750.9,
+   "w": 75.2,
+   "h": 95.6,
+   "font_size": 102.4,
+   "chars": 1
+  },
+  {
+   "id": "syllable-deul-9",
+   "kind": "text",
+   "role": "syllable-deul",
+   "x": 1270.3,
+   "y": 614.4,
+   "w": 136.7,
+   "h": 170.7,
+   "font_size": 153.6,
+   "chars": 1
+  },
+  {
+   "id": "syllable-tteul-10",
+   "kind": "text",
+   "role": "syllable-tteul",
+   "x": 125.4,
+   "y": 894.3,
+   "w": 136.7,
+   "h": 129.7,
+   "font_size": 119.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-(2)-11",
+   "kind": "text",
+   "role": "syllable-(2)",
+   "x": 204.0,
+   "y": 1024.0,
+   "w": 160.6,
+   "h": 136.5,
+   "font_size": 119.5,
+   "chars": 3
+  },
+  {
+   "id": "syllable-4-12",
+   "kind": "text",
+   "role": "syllable-4",
+   "x": 501.4,
+   "y": 972.8,
+   "w": 68.4,
+   "h": 75.1,
+   "font_size": 75.1,
+   "chars": 1
+  },
+  {
+   "id": "syllable-heuk-13",
+   "kind": "text",
+   "role": "syllable-heuk",
+   "x": 621.0,
+   "y": 904.5,
+   "w": 136.7,
+   "h": 187.7,
+   "font_size": 153.6,
+   "chars": 1
+  },
+  {
+   "id": "syllable-i-14",
+   "kind": "text",
+   "role": "syllable-i",
+   "x": 860.2,
+   "y": 1006.9,
+   "w": 85.4,
+   "h": 153.6,
+   "font_size": 136.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-byeol-15",
+   "kind": "text",
+   "role": "syllable-byeol",
+   "x": 1048.2,
+   "y": 1109.3,
+   "w": 136.7,
+   "h": 153.6,
+   "font_size": 153.6,
+   "chars": 1
+  },
+  {
+   "id": "syllable-gang-16",
+   "kind": "text",
+   "role": "syllable-gang",
+   "x": 1253.2,
+   "y": 1075.2,
+   "w": 119.6,
+   "h": 119.5,
+   "font_size": 119.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-bam-17",
+   "kind": "text",
+   "role": "syllable-bam",
+   "x": 456.9,
+   "y": 1109.3,
+   "w": 78.6,
+   "h": 68.3,
+   "font_size": 61.4,
+   "chars": 1
+  },
+  {
+   "id": "syllable-hyang-18",
+   "kind": "text",
+   "role": "syllable-hyang",
+   "x": 826.0,
+   "y": 1211.7,
+   "w": 102.5,
+   "h": 102.4,
+   "font_size": 102.4,
+   "chars": 1
+  },
+  {
+   "id": "syllable-ui-19",
+   "kind": "text",
+   "role": "syllable-ui",
+   "x": 603.9,
+   "y": 1314.1,
+   "w": 102.5,
+   "h": 119.5,
+   "font_size": 102.4,
+   "chars": 1
+  },
+  {
+   "id": "syllable-mul-20",
+   "kind": "text",
+   "role": "syllable-mul",
+   "x": 1253.2,
+   "y": 1501.9,
+   "w": 119.6,
+   "h": 136.5,
+   "font_size": 119.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-haet-21",
+   "kind": "text",
+   "role": "syllable-haet",
+   "x": 40.0,
+   "y": 1706.7,
+   "w": 136.7,
+   "h": 153.6,
+   "font_size": 136.5,
+   "chars": 1
+  },
+  {
+   "id": "syllable-ha-22",
+   "kind": "text",
+   "role": "syllable-ha",
+   "x": 1167.8,
+   "y": 1792.0,
+   "w": 136.7,
+   "h": 136.5,
+   "font_size": 136.5,
+   "chars": 1
+  },
+  {
+   "id": "scattered-small-23",
+   "kind": "text",
+   "role": "scattered-small",
+   "x": 40.0,
+   "y": 1297.1,
+   "w": 1367.0,
+   "h": 716.8,
+   "font_size": 41.0,
+   "chars": 60
+  }
+ ]
+}

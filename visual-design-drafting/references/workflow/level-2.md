@@ -11,8 +11,9 @@
 | 단계 | 파일 | 남기는 내용 |
 | --- | --- | --- |
 | 1 | `drafts/10-intake.md` | 레벨 1 인계에서 읽은 채택 방향·필요 결과물·근거 ID·제약·미결, 필요 결과물의 시안 트랙 매핑, 결손 처리, 인계 판정 |
+| 1.5 | `drafts/15-aesthetic.json` | 지킬 제약(H)과 시안 트랙별 축 목표(u), 사람이 말로 고르는 평가 축 |
 | 2 | `drafts/20-translation.md` | 조형 변수별 값·단위·식, 근거 ID 또는 가정·미결 상태 |
-| 3 | `drafts/30-evidence-map.md`, `drafts/draft-a/`·`draft-b/`(필요 시 `draft-c/`) | 시안 산출물과 근거 추적 표 |
+| 3 | `drafts/30-evidence-map.md`, `drafts/draft-a/`·`draft-b/`(필요 시 `draft-c/`) | 시안 산출물과 근거 추적 표, 시안별 `layout.json`·`measures.json`·`preflight.md` |
 | 4 | `drafts/40-selection.md`, `drafts/handoff-v1.md`, `drafts/final/` | 선택·수정 기록, 확정 시안 사본, 제작 스펙 |
 
 시안 폴더마다 진입 파일 하나와 기록을 둔다: 실제 렌더되는 진입 파일(`index.html`, `artboard.svg` 등), 확인용 캡처(`preview.png`), 그 시안의 기록(`draft.md`). 어느 파일이 진입점인지 `drafts/INDEX.md`에 한 줄씩 적는다.
@@ -116,6 +117,16 @@
 
 기획 근거를 조형 변수로 옮긴다. 각 변환은 근거 ID와 연결하고, 근거 없이 정한 값은 가정으로 표시한다.
 
+### 2.0 미학 목표 `15-aesthetic.json`
+
+조형 값을 정하기 전에 시안이 지킬 제약과 A/B가 갈라질 축을 먼저 정한다. 형식은 [미학 목표 계약](../contracts/aesthetic-target.md), 좌표 식은 [미학 좌표 식](../aesthetic-coordinates.md), 원시 척도는 [미학 축 정의](../aesthetic-axes.md)에 있다.
+
+- 제약(`hard`)은 `C-xx`·`DEL-xx`·브리프 행·레벨 3 ID에서 가져온다. 출처가 없는 값은 `NEW: 이유`로 적고 사람에게 확인한다.
+- 계산 축 목표는 상대 목표("A가 B보다 밀도가 낮다")를 기본으로 한다. 절대 범위는 참고 작업을 같은 방식으로 잰 값이나 사람이 준 값이 있을 때만 쓴다. 좋은 값을 발명하지 않는다.
+- 트랙끼리 목표가 다른 계산 축은 1~2개이고, 그것이 §3.1의 차이 축이다.
+- 태도·질료처럼 계산되지 않는 축은 `rated`에 사람의 말로만 적는다. 레벨 1은 표현 문구를 넘기지 않으므로 이 위치는 레벨 2의 `NEW`이고, 사람이 A/B를 보고 고를 때 정해진다.
+- 파일을 쓰면 `python3 scripts/preflight_draft.py drafts/15-aesthetic.json --check-target`으로 확인한다.
+
 ### 2.1 번역 규칙
 
 - 값마다 관계를 하나 정한다: `FOLLOWS`(근거 ID를 따름) / `DEVIATES`(근거와 다르게 정함, 이유와 잃는 것을 적음) / `NEW`(근거가 없어 새로 정함, 가정·후보) / `CONFLICT`(근거끼리 충돌, 우선순위는 사람).
@@ -164,11 +175,23 @@
 - 만든 파일은 브라우저나 도구에서 실제로 열어 확인하고 캡처를 남긴다. 폰트 대체, 문자 잘림, 겹침처럼 렌더에서만 드러나는 것은 확인한 범위에서만 `OUTPUT_INSPECTED`로 적는다.
 - 원본 시안 파일은 지우거나 덮어쓰지 않는다. 수정은 새 버전 폴더로 만든다(§4.2).
 
-### 3.3 시안별 기록
+### 3.3 렌더 측정과 프리플라이트
 
-`draft-a/draft.md`에 다음을 적는다: 시안 ID, 진입 파일, 다루는 `DEL` ID와 품목·매체(시안 트랙 매핑 기준), 차이 축에서의 위치 한 문장, 따르는 근거 ID, 근거에서 벗어난 결정과 이유, 미확인 값, 렌더 확인 범위. `drafts/INDEX.md`는 시안 ID·대상 `DEL`·진입 파일·캡처·한 줄 설명만 담는다.
+시안을 렌더한 뒤 같은 방식으로 재서 `15-aesthetic.json`과 대조한다.
 
-### 3.4 근거 추적 표 `30-evidence-map.md`
+1. `layout.json`: HTML 시안은 아트보드에 `data-canvas`(실제 폭이 있으면 `data-width-mm`), 요소에 `data-role`을 달고 `scripts/extract_layout.js`를 페이지에서 실행한다. 다른 도구는 같은 형식으로 쓴다.
+2. `python3 scripts/measure_render.py drafts/draft-a/layout.json --image drafts/draft-a/preview.png -o drafts/draft-a/measures.json` (이미지가 없으면 u8·색 수는 `null`이고 u1·u2·u2b는 상자로 잰다. 비교하는 시안은 모두 이미지로 잰다)
+3. `python3 scripts/preflight_draft.py drafts/15-aesthetic.json --track draft-a --measures drafts/draft-a/measures.json --peer draft-b=drafts/draft-b/measures.json -o drafts/draft-a/preflight.md`
+
+- `H-*`의 `FAIL`은 사람에게 보이기 전에 고친다. 제약이 틀렸다고 보면 사람에게 확인하고, 조용히 바꾸지 않는다.
+- `U <축>`은 시안이 정한 위치에 있는지만 말한다. 이탈은 시안을 옮기거나 사람의 결정으로 목표를 고칠 일이고, 점수가 아니다. 축 값으로 시안의 우열을 말하지 않는다.
+- 프리플라이트를 통과해도 렌더를 직접 열어 보는 확인(§3.2)을 대신하지 않는다.
+
+### 3.4 시안별 기록
+
+`draft-a/draft.md`에 다음을 적는다: 시안 ID, 진입 파일, 다루는 `DEL` ID와 품목·매체(시안 트랙 매핑 기준), 차이 축에서의 위치 한 문장, 따르는 근거 ID, 근거에서 벗어난 결정과 이유, 미확인 값, 렌더 확인 범위, `preflight.md`의 결과 요약. `drafts/INDEX.md`는 시안 ID·대상 `DEL`·진입 파일·캡처·한 줄 설명만 담는다.
+
+### 3.5 근거 추적 표 `30-evidence-map.md`
 
 시안의 파일·요소가 레벨 1의 어느 근거에서 나왔는지 표로 남긴다. 판단이 걸린 요소마다 행을 만들고, 장식적 세부는 묶어 한 행으로 적는다. 행마다 그 값이 어느 `DEL` 품목·매체를 위한 것인지와 레벨 1 근거와의 관계(`FOLLOWS` / `DEVIATES` / `NEW` / `CONFLICT`)를 적는다. 시안 간 우열은 점수로 매기지 않고, 표를 닫기 전에 `10-intake.md`와 양방향으로 맞춘 뒤 말미에 `DEL`별 시안 비교표를 둔다.
 

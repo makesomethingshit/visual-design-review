@@ -1,0 +1,107 @@
+{
+ "canvas": {
+  "width": 1684,
+  "height": 2384,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "artist-1-0",
+   "kind": "text",
+   "role": "artist-1",
+   "x": 66.4,
+   "y": 70.0,
+   "w": 1491.5,
+   "h": 226.8,
+   "font_size": 127.3,
+   "chars": 15
+  },
+  {
+   "id": "artist-2-1",
+   "kind": "text",
+   "role": "artist-2",
+   "x": 66.4,
+   "y": 316.7,
+   "w": 1173.3,
+   "h": 378.0,
+   "font_size": 127.3,
+   "chars": 20
+  },
+  {
+   "id": "artist-3-2",
+   "kind": "text",
+   "role": "artist-3",
+   "x": 66.4,
+   "y": 754.3,
+   "w": 1551.2,
+   "h": 238.7,
+   "font_size": 127.3,
+   "chars": 15
+  },
+  {
+   "id": "artist-4-3",
+   "kind": "text",
+   "role": "artist-4",
+   "x": 66.4,
+   "y": 1001.0,
+   "w": 1233.0,
+   "h": 210.9,
+   "font_size": 127.3,
+   "chars": 12
+  },
+  {
+   "id": "title-4",
+   "kind": "text",
+   "role": "title",
+   "x": 66.4,
+   "y": 1430.7,
+   "w": 1352.3,
+   "h": 716.2,
+   "font_size": 127.3,
+   "chars": 30
+  },
+  {
+   "id": "logo-5",
+   "kind": "text",
+   "role": "logo",
+   "x": 38.6,
+   "y": 2266.2,
+   "w": 67.6,
+   "h": 87.5,
+   "font_size": 23.9,
+   "chars": 4
+  },
+  {
+   "id": "programme-note-6",
+   "kind": "text",
+   "role": "programme-note",
+   "x": 146.0,
+   "y": 2274.2,
+   "w": 159.1,
+   "h": 79.6,
+   "font_size": 19.9,
+   "chars": 25
+  },
+  {
+   "id": "date-venue-7",
+   "kind": "text",
+   "role": "date-venue",
+   "x": 444.3,
+   "y": 2266.2,
+   "w": 457.4,
+   "h": 87.5,
+   "font_size": 39.8,
+   "chars": 40
+  },
+  {
+   "id": "sponsor-logos-8",
+   "kind": "shape",
+   "role": "sponsor-logos",
+   "x": 1219.8,
+   "y": 2278.2,
+   "w": 437.5,
+   "h": 59.7,
+   "radius": 0.0
+  }
+ ]
+}

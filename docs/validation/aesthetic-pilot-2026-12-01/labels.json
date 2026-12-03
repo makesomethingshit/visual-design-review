@@ -1,0 +1,200 @@
+{
+ "01-tanaka": {
+  "style": "기하 추상",
+  "aesthetic": [
+   "평면적",
+   "절제된",
+   "의례적"
+  ],
+  "basis": "얼굴을 원·사각·면으로 쪼갠 평면 구성",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "02-yokoo": {
+  "style": "일러스트·사이키델릭",
+  "aesthetic": [
+   "몽환적",
+   "키치",
+   "과잉"
+  ],
+  "basis": "가장자리까지 채운 회화·콜라주",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "03-mb-musica-viva": {
+  "style": "기하 추상",
+  "aesthetic": [
+   "리드미컬",
+   "질서",
+   "음악적"
+  ],
+  "basis": "동심 원호와 모서리 삼각형, 회색 계열",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "04-mb-tonhalle": {
+  "style": "국제주의 타이포그래피",
+  "aesthetic": [
+   "정돈된",
+   "차분한",
+   "고전적 모던"
+  ],
+  "basis": "왼쪽 정렬 그로테스크 텍스트 블록과 추상 형태",
+  "confidence": "중간",
+  "status": "proposed"
+ },
+ "05-hofmann-giselle": {
+  "style": "사진 몽타주",
+  "aesthetic": [
+   "역동적",
+   "단호한",
+   "흑백 대비"
+  ],
+  "basis": "무용수 사진 + 세로 대형 그로테스크",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "06-hofmann-plakate": {
+  "style": "기하 추상",
+  "aesthetic": [
+   "강렬한",
+   "미니멀",
+   "단색"
+  ],
+  "basis": "빨강 전면 위 원·면과 작은 텍스트(대안: 국제주의 타이포그래피)",
+  "confidence": "중간",
+  "status": "proposed"
+ },
+ "07-crouwel-vormgevers": {
+  "style": "국제주의 타이포그래피",
+  "aesthetic": [
+   "체계적",
+   "기계적",
+   "차가운"
+  ],
+  "basis": "격자 위에 짠 글자(New Alphabet 계열)",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "08-weingart-kunstkredit": {
+  "style": "레이어드 뉴웨이브",
+  "aesthetic": [
+   "실험적",
+   "거친",
+   "겹침"
+  ],
+  "basis": "스크린·망점 질감과 겹친 사진, 흩은 텍스트",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "09-scher-noise": {
+  "style": "표현적 타이포그래피",
+  "aesthetic": [
+   "시끄러운",
+   "리듬감",
+   "도시적"
+  ],
+  "basis": "크기·굵기가 마구 바뀌는 글자와 무용수 사진",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "10-scher-diva": {
+  "style": "표현적 타이포그래피",
+  "aesthetic": [
+   "경쾌한",
+   "연극적",
+   "장식적"
+  ],
+  "basis": "노랑 전면, 섞인 서체·색의 큰 글자",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "11-kamekura-tokyo": {
+  "style": "기하 추상",
+  "aesthetic": [
+   "상징적",
+   "장엄한",
+   "단순한"
+  ],
+  "basis": "빨간 원 하나와 금색 오륜, 넓은 여백",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "12-glaser-dylan": {
+  "style": "일러스트·사이키델릭",
+  "aesthetic": [
+   "팝",
+   "장식적",
+   "그래픽"
+  ],
+  "basis": "검은 실루엣과 색 띠 머리카락",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "13-sm-mmca2018": {
+  "style": "표현적 타이포그래피",
+  "aesthetic": [
+   "유희적",
+   "왜곡된",
+   "밝은"
+  ],
+  "basis": "청록 전면 위 일그러뜨린 대형 글자꼴",
+  "confidence": "중간",
+  "status": "proposed"
+ },
+ "14-sm-ungmang": {
+  "style": "표현적 타이포그래피",
+  "aesthetic": [
+   "직설적",
+   "거대한",
+   "무심한"
+  ],
+  "basis": "흰 바탕 두 음절 초대형 글자(대안: 텍스트 중심 미니멀)",
+  "confidence": "중간",
+  "status": "proposed"
+ },
+ "15-sm-kap2023": {
+  "style": "텍스트 중심 미니멀",
+  "aesthetic": [
+   "담백한",
+   "건조한",
+   "정보적"
+  ],
+  "basis": "흰 바탕 한 크기 텍스트 블록만",
+  "confidence": "높음",
+  "status": "proposed"
+ },
+ "16-ep-kkotgil": {
+  "style": "표현적 타이포그래피",
+  "aesthetic": [
+   "흩어진",
+   "가벼운",
+   "리듬감"
+  ],
+  "basis": "밝은 회색 바탕에 글자를 하나씩 흩뿌린 배치",
+  "confidence": "낮음",
+  "status": "proposed"
+ },
+ "17-ep-sap2021": {
+  "style": "디지털 그래픽",
+  "aesthetic": [
+   "차분한",
+   "명료한",
+   "현대적"
+  ],
+  "basis": "하늘색 전면, 큰 글자와 부드러운 형태",
+  "confidence": "낮음",
+  "status": "proposed"
+ },
+ "18-ep-pac-pcmf": {
+  "style": "디지털 그래픽",
+  "aesthetic": [
+   "화려한",
+   "유기적",
+   "축제적"
+  ],
+  "basis": "검정 전면 위 여러 색의 곡선 형태",
+  "confidence": "중간",
+  "status": "proposed"
+ }
+}

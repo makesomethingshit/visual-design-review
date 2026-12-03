@@ -1,0 +1,168 @@
+{
+ "canvas": {
+  "width": 1264,
+  "height": 1813,
+  "unit": "px",
+  "physical_width_mm": 902
+ },
+ "elements": [
+  {
+   "id": "black-top-0",
+   "kind": "shape",
+   "role": "black-top",
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1158.2,
+   "h": 287.1,
+   "radius": 0.0
+  },
+  {
+   "id": "grey-block-1",
+   "kind": "shape",
+   "role": "grey-block",
+   "x": 904.2,
+   "y": 0.0,
+   "w": 356.8,
+   "h": 392.8,
+   "radius": 0.0
+  },
+  {
+   "id": "black-left-2",
+   "kind": "shape",
+   "role": "black-left",
+   "x": 3.0,
+   "y": 271.9,
+   "w": 190.5,
+   "h": 1087.8,
+   "radius": 0.0
+  },
+  {
+   "id": "black-stripes-3",
+   "kind": "shape",
+   "role": "black-stripes",
+   "x": 3.0,
+   "y": 1359.8,
+   "w": 689.5,
+   "h": 453.2,
+   "radius": 0.0
+  },
+  {
+   "id": "collage-centre-4",
+   "kind": "image",
+   "role": "collage-centre",
+   "x": 193.5,
+   "y": 241.7,
+   "w": 650.1,
+   "h": 1118.0,
+   "radius": 0.0
+  },
+  {
+   "id": "photo-right-5",
+   "kind": "image",
+   "role": "photo-right",
+   "x": 753.0,
+   "y": 725.2,
+   "w": 498.9,
+   "h": 695.0,
+   "radius": 0.0
+  },
+  {
+   "id": "photo-building-6",
+   "kind": "image",
+   "role": "photo-building",
+   "x": 571.5,
+   "y": 1329.5,
+   "w": 665.3,
+   "h": 483.5,
+   "radius": 0.0
+  },
+  {
+   "id": "kunsthalle-7",
+   "kind": "text",
+   "role": "kunsthalle",
+   "x": 290.3,
+   "y": 241.7,
+   "w": 402.2,
+   "h": 51.4,
+   "font_size": 48.3,
+   "chars": 10
+  },
+  {
+   "id": "basel-8",
+   "kind": "text",
+   "role": "basel",
+   "x": 707.6,
+   "y": 241.7,
+   "w": 453.6,
+   "h": 105.8,
+   "font_size": 120.9,
+   "chars": 5
+  },
+  {
+   "id": "kunstkredit-9",
+   "kind": "text",
+   "role": "kunstkredit",
+   "x": 290.3,
+   "y": 423.0,
+   "w": 870.9,
+   "h": 120.9,
+   "font_size": 120.9,
+   "chars": 11
+  },
+  {
+   "id": "subtitle-10",
+   "kind": "text",
+   "role": "subtitle",
+   "x": 290.3,
+   "y": 543.9,
+   "w": 870.9,
+   "h": 105.8,
+   "font_size": 42.3,
+   "chars": 70
+  },
+  {
+   "id": "hours-11",
+   "kind": "text",
+   "role": "hours",
+   "x": 6.0,
+   "y": 755.4,
+   "w": 187.5,
+   "h": 181.3,
+   "font_size": 18.1,
+   "chars": 70
+  },
+  {
+   "id": "dates-12",
+   "kind": "text",
+   "role": "dates",
+   "x": 541.3,
+   "y": 1184.5,
+   "w": 347.8,
+   "h": 145.0,
+   "font_size": 60.4,
+   "chars": 30
+  },
+  {
+   "id": "free-vertical-13",
+   "kind": "text",
+   "role": "free-vertical",
+   "x": 1230.7,
+   "y": 392.8,
+   "w": 30.2,
+   "h": 196.4,
+   "font_size": 36.3,
+   "chars": 13
+  },
+  {
+   "id": "info-vertical-14",
+   "kind": "text",
+   "role": "info-vertical",
+   "x": 1230.7,
+   "y": 695.0,
+   "w": 30.2,
+   "h": 271.9,
+   "font_size": 15.1,
+   "chars": 50
+  }
+ ]
+}

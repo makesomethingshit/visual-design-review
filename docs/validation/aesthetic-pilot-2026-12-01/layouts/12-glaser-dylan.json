@@ -1,0 +1,41 @@
+{
+ "canvas": {
+  "width": 1326,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 559
+ },
+ "elements": [
+  {
+   "id": "silhouette-0",
+   "kind": "shape",
+   "role": "silhouette",
+   "x": 12.7,
+   "y": 0.0,
+   "w": 1307.3,
+   "h": 2000.0,
+   "radius": 653.6
+  },
+  {
+   "id": "hair-illustration-1",
+   "kind": "image",
+   "role": "hair-illustration",
+   "x": 12.7,
+   "y": 16.7,
+   "w": 1284.0,
+   "h": 1216.7,
+   "radius": 608.4
+  },
+  {
+   "id": "dylan-2",
+   "kind": "text",
+   "role": "dylan",
+   "x": 689.7,
+   "y": 1816.7,
+   "w": 546.9,
+   "h": 133.3,
+   "font_size": 150.0,
+   "chars": 5
+  }
+ ]
+}

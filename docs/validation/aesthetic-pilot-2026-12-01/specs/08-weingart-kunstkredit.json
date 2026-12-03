@@ -1,0 +1,30 @@
+{
+ "id": "08-weingart-kunstkredit",
+ "title": "Kunsthalle Basel Kunstkredit 76-77",
+ "designer": "Wolfgang Weingart",
+ "year": 1977,
+ "source": "https://www.moma.org/collection/works/101455",
+ "label": "뉴웨이브·콜라주",
+ "natural": [1264, 1813],
+ "img_rect": [191.0, 0, 609.0, 600],
+ "physical_width_mm": 902,
+ "elements": [
+  ["shape", "black-top", 192, 0, 575, 95],
+  ["shape", "grey-block", 490, 0, 608, 130],
+  ["shape", "black-left", 192, 90, 255, 450],
+  ["shape", "black-stripes", 192, 450, 420, 600],
+  ["image", "collage-centre", 255, 80, 470, 450],
+  ["image", "photo-right", 440, 240, 605, 470],
+  ["image", "photo-building", 380, 440, 600, 600],
+  ["text", "kunsthalle", 287, 80, 420, 97, {"size": 16, "chars": 10}],
+  ["text", "basel", 425, 80, 575, 115, {"size": 40, "chars": 5}],
+  ["text", "kunstkredit", 287, 140, 575, 180, {"size": 40, "chars": 11}],
+  ["text", "subtitle", 287, 180, 575, 215, {"size": 14, "chars": 70}],
+  ["text", "hours", 193, 250, 255, 310, {"size": 6, "chars": 70}],
+  ["text", "dates", 370, 392, 485, 440, {"size": 20, "chars": 30}],
+  ["text", "free-vertical", 598, 130, 608, 195, {"size": 12, "chars": 13}],
+  ["text", "info-vertical", 598, 230, 608, 320, {"size": 5, "chars": 50}]
+ ],
+ "pixels": {"paper": "#f5f6f5", "u8_fill": 0.8516, "colours": 6, "ground": "#31342f", "ground_band_share": 0.53, "density": 0.6712, "symmetry": 0.5618, "offset": 0.0674, "offset_xy": [0.074, 0.06], "material": {"colorfulness": 0.013, "saturation": 0.0493, "hues": 0, "lum_contrast": 0.2876, "edge_density": 0.1615, "texture": 0.0293, "figure_interior": 0.4515, "stroke_weight": 0.0852, "stroke_contrast": 0.1154, "stroke_boxes": 7}},
+ "image_url": "https://www.moma.org/media/W1siZiIsIjEwMTA3MiJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=d8d8428540945b85"
+}

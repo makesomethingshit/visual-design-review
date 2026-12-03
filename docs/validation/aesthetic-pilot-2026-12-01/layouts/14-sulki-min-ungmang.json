@@ -1,0 +1,51 @@
+{
+ "canvas": {
+  "width": 1684,
+  "height": 2381,
+  "unit": "px"
+ },
+ "elements": [
+  {
+   "id": "title-0",
+   "kind": "text",
+   "role": "title",
+   "x": 119.5,
+   "y": 79.4,
+   "w": 1484.7,
+   "h": 2063.5,
+   "font_size": 1031.8,
+   "chars": 2
+  },
+  {
+   "id": "date-1",
+   "kind": "text",
+   "role": "date",
+   "x": 373.6,
+   "y": 2202.4,
+   "w": 1270.3,
+   "h": 146.8,
+   "font_size": 158.7,
+   "chars": 13
+  },
+  {
+   "id": "logo-circle-2",
+   "kind": "shape",
+   "role": "logo-circle",
+   "x": 40.1,
+   "y": 2222.3,
+   "w": 119.1,
+   "h": 111.1,
+   "radius": 55.5
+  },
+  {
+   "id": "logo-square-3",
+   "kind": "shape",
+   "role": "logo-square",
+   "x": 175.1,
+   "y": 2222.3,
+   "w": 142.9,
+   "h": 111.1,
+   "radius": 0.0
+  }
+ ]
+}

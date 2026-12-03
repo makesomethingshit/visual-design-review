@@ -1,0 +1,30 @@
+{
+ "id": "18-ep-pac-pcmf",
+ "title": "평택아트센터 기획공연 PCMF 평택실내악축제",
+ "designer": "Everyday Practice (일상의실천)",
+ "year": 2026,
+ "source": "https://everyday-practice.com/pyeongtaek-arts-center-performance-series/",
+ "image_kind": "스튜디오 웹사이트 목업 이미지(회색 배경 위 포스터, 포스터 영역만 잘라 측정)",
+ "label": "한국 동시대",
+ "natural": [672, 952],
+ "img_rect": [203, 20, 597, 578],
+ "note": "검정 전면 바탕은 요소로 넣지 않음. 겹쳐 놓은 반투명 기하 형태가 중간색을 많이 만들어 색 수 24. 종이가 보이지 않아 종이색은 흰색",
+ "elements": [
+  ["shape", "forms-left", 232, 110, 330, 420, {"radius": "full"}],
+  ["shape", "forms-centre", 300, 70, 420, 575, {"radius": "full"}],
+  ["shape", "forms-right", 420, 170, 580, 575, {"radius": "full"}],
+  ["shape", "forms-bottom-left", 205, 380, 300, 570, {"radius": "full"}],
+  ["shape", "capsules", 430, 70, 560, 175, {"radius": "full"}],
+  ["text", "PAC", 210, 25, 268, 135, {"size": 55, "chars": 3}],
+  ["text", "presenter-kr", 285, 28, 345, 55, {"size": 12, "chars": 10}],
+  ["text", "season-en", 350, 30, 485, 55, {"size": 12, "chars": 45}],
+  ["text", "tagline-en", 530, 30, 592, 90, {"size": 10, "chars": 55}],
+  ["text", "vertical-name", 565, 135, 590, 350, {"size": 12, "chars": 25}],
+  ["text", "title", 300, 415, 505, 500, {"size": 30, "chars": 12}],
+  ["text", "dates", 280, 515, 570, 560, {"size": 22, "chars": 40}],
+  ["text", "info", 208, 485, 250, 575, {"size": 6, "chars": 80}]
+ ],
+ "pixels": {"paper": "#ffffff", "u8_fill": 0.9954, "colours": 24, "ground": "#040303", "ground_band_share": 0.54, "density": 0.726, "symmetry": 0.7492, "offset": 0.0776, "offset_xy": [-0.046, 0.1], "material": {"colorfulness": 0.4051, "saturation": 0.4339, "hues": 5, "lum_contrast": 0.2761, "edge_density": 0.1013, "texture": 0.0031, "figure_interior": 0.4905, "stroke_weight": 0.2031, "stroke_contrast": 0.0536, "stroke_boxes": 7}},
+ "image_url": "https://everyday-practice.com/wp-content/uploads/2026/10/%ED%8F%89%ED%83%9D%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0-%EA%B3%B5%EC%97%B0%EA%B8%B0%ED%9A%8D%EC%8B%9C%EB%A6%AC%EC%A6%88_%EC%97%85%EB%A1%9C%EB%93%9C_10-768x1024.jpg",
+ "image_crop": [48, 34, 672, 952]
+}

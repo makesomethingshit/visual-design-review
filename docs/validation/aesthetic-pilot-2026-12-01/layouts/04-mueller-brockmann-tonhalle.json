@@ -1,0 +1,230 @@
+{
+ "canvas": {
+  "width": 1399,
+  "height": 2000,
+  "unit": "px",
+  "physical_width_mm": 699
+ },
+ "elements": [
+  {
+   "id": "wedges-0",
+   "kind": "shape",
+   "role": "wedges",
+   "x": 766.2,
+   "y": 26.7,
+   "w": 593.5,
+   "h": 180.0,
+   "radius": 0.0
+  },
+  {
+   "id": "wedge-1",
+   "kind": "shape",
+   "role": "wedge",
+   "x": 516.1,
+   "y": 210.0,
+   "w": 433.4,
+   "h": 73.3,
+   "radius": 0.0
+  },
+  {
+   "id": "wedge-2",
+   "kind": "shape",
+   "role": "wedge",
+   "x": 849.5,
+   "y": 283.3,
+   "w": 500.1,
+   "h": 76.7,
+   "radius": 0.0
+  },
+  {
+   "id": "moon-3",
+   "kind": "shape",
+   "role": "moon",
+   "x": 579.5,
+   "y": 316.7,
+   "w": 226.7,
+   "h": 200.0,
+   "radius": 100.0
+  },
+  {
+   "id": "wedges-4",
+   "kind": "shape",
+   "role": "wedges",
+   "x": 866.2,
+   "y": 383.3,
+   "w": 500.1,
+   "h": 190.0,
+   "radius": 0.0
+  },
+  {
+   "id": "wedges-5",
+   "kind": "shape",
+   "role": "wedges",
+   "x": 166.0,
+   "y": 666.7,
+   "w": 866.9,
+   "h": 240.0,
+   "radius": 0.0
+  },
+  {
+   "id": "wedges-6",
+   "kind": "shape",
+   "role": "wedges",
+   "x": 832.9,
+   "y": 950.0,
+   "w": 533.5,
+   "h": 333.3,
+   "radius": 0.0
+  },
+  {
+   "id": "wedge-7",
+   "kind": "shape",
+   "role": "wedge",
+   "x": 726.2,
+   "y": 1433.3,
+   "w": 633.5,
+   "h": 83.3,
+   "radius": 0.0
+  },
+  {
+   "id": "wedge-8",
+   "kind": "shape",
+   "role": "wedge",
+   "x": 726.2,
+   "y": 1666.7,
+   "w": 640.2,
+   "h": 100.0,
+   "radius": 0.0
+  },
+  {
+   "id": "wedge-9",
+   "kind": "shape",
+   "role": "wedge",
+   "x": 49.3,
+   "y": 1816.7,
+   "w": 783.5,
+   "h": 133.3,
+   "radius": 0.0
+  },
+  {
+   "id": "rule-10",
+   "kind": "shape",
+   "role": "rule",
+   "x": 782.9,
+   "y": 1110.0,
+   "w": 10.0,
+   "h": 856.7,
+   "radius": 0.0
+  },
+  {
+   "id": "kicker-11",
+   "kind": "text",
+   "role": "kicker",
+   "x": 89.4,
+   "y": 1160.0,
+   "w": 183.4,
+   "h": 40.0,
+   "font_size": 26.7,
+   "chars": 13
+  },
+  {
+   "id": "label-12",
+   "kind": "text",
+   "role": "label",
+   "x": 89.4,
+   "y": 1466.7,
+   "w": 93.4,
+   "h": 33.3,
+   "font_size": 23.3,
+   "chars": 7
+  },
+  {
+   "id": "headline-13",
+   "kind": "text",
+   "role": "headline",
+   "x": 89.4,
+   "y": 1516.7,
+   "w": 470.1,
+   "h": 116.7,
+   "font_size": 100.0,
+   "chars": 11
+  },
+  {
+   "id": "label-14",
+   "kind": "text",
+   "role": "label",
+   "x": 89.4,
+   "y": 1640.0,
+   "w": 76.7,
+   "h": 33.3,
+   "font_size": 23.3,
+   "chars": 6
+  },
+  {
+   "id": "headline-15",
+   "kind": "text",
+   "role": "headline",
+   "x": 89.4,
+   "y": 1700.0,
+   "w": 623.5,
+   "h": 116.7,
+   "font_size": 100.0,
+   "chars": 16
+  },
+  {
+   "id": "label-16",
+   "kind": "text",
+   "role": "label",
+   "x": 89.4,
+   "y": 1823.3,
+   "w": 93.4,
+   "h": 30.0,
+   "font_size": 23.3,
+   "chars": 7
+  },
+  {
+   "id": "note-17",
+   "kind": "text",
+   "role": "note",
+   "x": 89.4,
+   "y": 1890.0,
+   "w": 610.1,
+   "h": 36.7,
+   "font_size": 20.0,
+   "chars": 60
+  },
+  {
+   "id": "venue-18",
+   "kind": "text",
+   "role": "venue",
+   "x": 832.9,
+   "y": 1283.3,
+   "w": 543.5,
+   "h": 93.3,
+   "font_size": 33.3,
+   "chars": 50
+  },
+  {
+   "id": "programme-19",
+   "kind": "text",
+   "role": "programme",
+   "x": 832.9,
+   "y": 1440.0,
+   "w": 526.8,
+   "h": 376.7,
+   "font_size": 33.3,
+   "chars": 140
+  },
+  {
+   "id": "tickets-20",
+   "kind": "text",
+   "role": "tickets",
+   "x": 832.9,
+   "y": 1860.0,
+   "w": 543.5,
+   "h": 73.3,
+   "font_size": 20.0,
+   "chars": 110
+  }
+ ]
+}
