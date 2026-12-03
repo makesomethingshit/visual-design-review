@@ -1,0 +1,101 @@
+{
+ "constructivist": {
+  "n_pos": 12,
+  "auc": 0.953
+ },
+ "japanese": {
+  "n_pos": 12,
+  "auc": 0.861
+ },
+ "newwave": {
+  "n_pos": 3,
+  "auc": 0.884
+ },
+ "plakatstil_deco": {
+  "n_pos": 12,
+  "auc": 0.832
+ },
+ "polish": {
+  "n_pos": 12,
+  "auc": 0.583
+ },
+ "psychedelic": {
+  "n_pos": 7,
+  "auc": 0.931
+ },
+ "pushpin": {
+  "n_pos": 4,
+  "auc": 0.738
+ },
+ "swiss": {
+  "n_pos": 7,
+  "auc": 0.855
+ },
+ "top1": 0.507,
+ "top1_perm_p": 0.0,
+ "n": 69,
+ "confusion": {
+  "constructivist->constructivist": 10,
+  "constructivist->newwave": 1,
+  "constructivist->plakatstil_deco": 1,
+  "japanese->constructivist": 2,
+  "japanese->japanese": 3,
+  "japanese->newwave": 1,
+  "japanese->psychedelic": 3,
+  "japanese->pushpin": 2,
+  "japanese->swiss": 1,
+  "newwave->constructivist": 1,
+  "newwave->newwave": 2,
+  "plakatstil_deco->constructivist": 1,
+  "plakatstil_deco->plakatstil_deco": 7,
+  "plakatstil_deco->polish": 2,
+  "plakatstil_deco->psychedelic": 1,
+  "plakatstil_deco->swiss": 1,
+  "polish->japanese": 2,
+  "polish->newwave": 1,
+  "polish->polish": 5,
+  "polish->psychedelic": 1,
+  "polish->pushpin": 1,
+  "polish->swiss": 2,
+  "psychedelic->plakatstil_deco": 1,
+  "psychedelic->polish": 1,
+  "psychedelic->psychedelic": 4,
+  "psychedelic->pushpin": 1,
+  "pushpin->constructivist": 1,
+  "pushpin->japanese": 1,
+  "pushpin->pushpin": 1,
+  "pushpin->swiss": 1,
+  "swiss->japanese": 1,
+  "swiss->newwave": 1,
+  "swiss->polish": 2,
+  "swiss->swiss": 3
+ },
+ "top1_seen_designer": 0.492,
+ "n_seen": 65,
+ "new_designer": [
+  {
+   "id": "6124",
+   "true": "plakatstil_deco",
+   "pred": "polish",
+   "rank_true": 3
+  },
+  {
+   "id": "5030",
+   "true": "plakatstil_deco",
+   "pred": "plakatstil_deco",
+   "rank_true": 1
+  },
+  {
+   "id": "5133",
+   "true": "plakatstil_deco",
+   "pred": "plakatstil_deco",
+   "rank_true": 1
+  },
+  {
+   "id": "8873",
+   "true": "polish",
+   "pred": "polish",
+   "rank_true": 1
+  }
+ ]
+}

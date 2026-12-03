@@ -49,3 +49,11 @@ from collections import Counter
 conf = Counter((a, b) for a, b in zip(hy, np.array(groups)[S.argmax(1)]))
 out["confusion"] = {f"{a}->{b}": c for (a, b), c in sorted(conf.items())}
 json.dump(out, open("heldout_results.json", "w"), indent=1, ensure_ascii=False)
+# breakdown: posters by designers already in the 88 vs new designers (same-designer inflation check)
+pred = np.array(groups)[S.argmax(1)]
+out["top1_seen_designer"] = round(float((pred == hy)[~newd].mean()), 3); out["n_seen"] = int((~newd).sum())
+out["new_designer"] = [dict(id=i, true=t, pred=p, rank_true=int((S[k] > S[k, groups.index(t)]).sum()) + 1)
+                       for k, (i, t, p) in enumerate(zip(hid, hy, pred)) if newd[k]]
+print("  top-1 seen-designer", out["top1_seen_designer"], "n", out["n_seen"])
+for d in out["new_designer"]: print("  new designer", d)
+json.dump(out, open("heldout_results.json", "w"), indent=1, ensure_ascii=False)
