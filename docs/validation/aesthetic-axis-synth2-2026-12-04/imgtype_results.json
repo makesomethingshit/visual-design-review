@@ -1,0 +1,35 @@
+{
+ "X_alpha": {
+  "H": 21.8,
+  "p": 0.0027531239955594696,
+  "means": {
+   "constructivist": -1.773,
+   "japanese": -1.468,
+   "newwave": -1.555,
+   "plakatstil_deco": -1.838,
+   "polish": -1.784,
+   "psychedelic": -1.484,
+   "pushpin": -1.678,
+   "swiss": -1.764
+  }
+ },
+ "X_flat": {
+  "H": 16.9,
+  "p": 0.018001922673162623,
+  "means": {
+   "constructivist": 0.593,
+   "japanese": 0.68,
+   "newwave": 0.805,
+   "plakatstil_deco": 0.676,
+   "polish": 0.677,
+   "psychedelic": 0.564,
+   "pushpin": 0.725,
+   "swiss": 0.75
+  }
+ },
+ "knn8": {
+  "knn": 0.20227272727272727,
+  "null": 0.11837272727272727,
+  "p": 0.0
+ }
+}
