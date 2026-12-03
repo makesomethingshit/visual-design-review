@@ -3,7 +3,9 @@ import json, warnings
 from multiprocessing import Pool
 from PIL import Image
 warnings.filterwarnings("ignore")
-RAW = "/home/claude/momadata/raw_ho"; ENG = None
+import os
+ND = os.environ.get("SET") == "newdesigner"
+RAW = "/home/claude/momadata/raw_nd" if ND else "/home/claude/momadata/raw_ho"; ENG = None
 
 
 def one(pid):
@@ -21,6 +23,6 @@ def one(pid):
 
 
 if __name__ == "__main__":
-    HO = json.load(open("heldout_sample.json")); ids = [x["id"] for v in HO.values() for x in v]
+    HO = json.load(open("newdesigner_sample.json" if ND else "heldout_sample.json")); ids = [x["id"] for v in HO.values() for x in v]
     out = dict(Pool(3).map(one, ids, chunksize=3))
-    json.dump(out, open("heldout_gridillu.json", "w"), indent=0); print("done", len(out))
+    json.dump(out, open("newdesigner_gridillu.json" if ND else "heldout_gridillu.json", "w"), indent=0); print("done", len(out))

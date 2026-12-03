@@ -1,0 +1,54 @@
+{
+ "constructivist": {
+  "Elizaveta Ignatovich": 2,
+  "Aleksei Gan": 2,
+  "Natalia Pinus": 3,
+  "Varvara Stepanova": 1,
+  "Mikhail Dlugach": 1,
+  "Anton Lavinsky": 1
+ },
+ "swiss": {
+  "Max Bill": 10,
+  "Theo H. Ballmer": 5,
+  "Ernst Keller": 8,
+  "Fridolin Müller": 4,
+  "Emil Ruder": 1
+ },
+ "plakatstil_deco": {
+  "E. McKnight Kauffer": 141,
+  "Charles Loupot": 1,
+  "Tom Purvis": 5,
+  "Pierre Fix-Masseau": 1,
+  "Otto Baumberger": 4,
+  "Leo Marfurt": 1,
+  "Emil Cardinaux": 1,
+  "Austin Cooper": 1,
+  "Julius Klinger": 1
+ },
+ "japanese": {
+  "Shin Matsunaga": 4,
+  "Makoto Nakamura": 2,
+  "Ryuichi Yamashiro": 5,
+  "Yoshio Hayakawa": 5,
+  "Hiroshi Ohchi": 8,
+  "Eiko Ishioka": 1
+ },
+ "newwave": {
+  "Kenneth Hiebert": 1
+ },
+ "pushpin": {},
+ "polish": {
+  "Roman Cieslewicz": 19,
+  "Andrzej Pagowski": 7,
+  "Jan Sawka": 11,
+  "Eryk Lipinski": 3,
+  "Waldemar Swierzy": 3,
+  "Bronislaw Zelek": 1,
+  "Maciej Urbaniec": 1,
+  "Tadeusz Trepkowski": 1,
+  "Rafal Olbinski": 1
+ },
+ "psychedelic": {
+  "Bob Schnepf": 1
+ }
+}
