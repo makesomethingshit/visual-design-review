@@ -1,0 +1,11 @@
+{
+ "base": 0.132,
+ "with_added": 0.157,
+ "shuffled_mean": 0.117,
+ "p_vs_shuffled": 0.022,
+ "diff": 0.025,
+ "diff_ci95": [
+  -0.016,
+  0.064
+ ]
+}
