@@ -35,7 +35,17 @@ for name, t, sign, v, leaks in summary:
 # effect size: mean change level 0 -> 4, in units of the coordinate's spread across base posters
 base_sd = {}
 for c in COORDS:
-    v = [r["u"][0][c] for r in rows if r["u"][0][c] is not None]
+    # The margin intervention's level zero is the unmodified poster. Use one
+    # measurement per seed so intervention copies do not enter the denominator
+    # as if they were independent posters.
+    by_seed = {}
+    for r in rows:
+        if r["iv"] != "margin":
+            continue
+        value = r["u"][0][c]
+        if value is not None:
+            by_seed.setdefault(r["seed"], value)
+    v = list(by_seed.values())
     base_sd[c] = st.pstdev(v) or None
 print("\n효과 크기 (단계 0→4 변화 / 바탕 포스터 간 표준편차)")
 out = ["| 개입 | " + " | ".join(SHORT[c] for c in COORDS) + " |", "| --- |" + " --- |" * len(COORDS)]

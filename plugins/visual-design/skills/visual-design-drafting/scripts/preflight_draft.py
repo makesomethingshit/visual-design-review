@@ -51,7 +51,11 @@ def _hard_value(spec, label, errors):
         errors.append(f"{label}: expected {{\"value\": ..., \"source\": ...}}")
         return None
     _source(spec.get("source"), label, errors)
-    return spec["value"]
+    value = spec["value"]
+    if value is None:
+        errors.append(f"{label}.value must not be null")
+        return None
+    return value
 
 
 def check_target(target) -> tuple[list[str], list[str]]:
@@ -248,6 +252,7 @@ def preflight(target: dict, track: str, measures: dict, peers: dict) -> list[dic
                      "source": hard["required_roles"]["source"]})
 
     axes = target["tracks"][track].get("axes", {})
+    pixel_form_axes = {"u1_density", "u2_asymmetry", "u2b_offset"}
     for axis in AXES:
         if axis not in axes:
             continue
@@ -264,6 +269,16 @@ def preflight(target: dict, track: str, measures: dict, peers: dict) -> list[dic
             sign = RELATIVE[spec["relative"]]
             if peer is None or peer["u"].get(axis) is None:
                 result, rule = "NO_PEER", f"{sign} {spec['than']} (측정값 없음)"
+            elif axis in pixel_form_axes:
+                source = measures.get("coordinate_detail", {}).get("form_source", "boxes")
+                peer_source = peer.get("coordinate_detail", {}).get("form_source", "boxes")
+                if source != "pixels" or peer_source != "pixels":
+                    result = "BLOCKED"
+                    rule = f"{sign} {spec['than']} (두 트랙 모두 pixel form 측정 필요)"
+                else:
+                    other = peer["u"][axis]
+                    ok = value < other if spec["relative"] == "lt" else value > other
+                    result, rule = ("IN" if ok else "OUT"), f"{sign} {spec['than']} ({other})"
             else:
                 other = peer["u"][axis]
                 ok = value < other if spec["relative"] == "lt" else value > other
@@ -342,9 +357,10 @@ def main(argv=None) -> int:
         args.output.write_text(report, encoding="utf-8")
     else:
         print(report, end="")
+    blocked = any(r["result"] == "BLOCKED" for r in rows)
     failed = any(r["result"] == "FAIL" for r in rows)
     missed = args.strict_axes and any(r["result"] in ("BELOW", "ABOVE", "OUT") for r in rows)
-    return 1 if failed or missed else 0
+    return 2 if blocked else (1 if failed or missed else 0)
 
 
 if __name__ == "__main__":

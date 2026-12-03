@@ -7,7 +7,7 @@ const cr=A.crop||[0,0,img.naturalWidth,img.naturalHeight], s=400/Math.max(cr[2],
 const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(img,cr[0],cr[1],cr[2],cr[3],0,0,w,h);
 const d=x.getImageData(0,0,w,h).data, N=w*h, m=Math.min(w,h), i0=Math.round(0.02*m), i1=Math.round(0.04*m), bins={};
 for(let y=0;y<h;y++) for(let q=0;q<w;q++){const e=Math.min(q,y,w-1-q,h-1-y); if(e<i0||e>=i1) continue; const i=(y*w+q)*4, k=((d[i]>>4)<<8)|((d[i+1]>>4)<<4)|(d[i+2]>>4); bins[k]=(bins[k]||0)+1;}
-const items=Object.entries(bins).map(([k,v])=>[+k,[((+k>>8)&15)*17+8,((+k>>4)&15)*17+8,(+k&15)*17+8],v]).sort((a,b)=>b[2]-a[2]);
+const items=Object.entries(bins).map(([k,v])=>[+k,[((+k>>8)&15)*16+8,((+k>>4)&15)*16+8,(+k&15)*16+8],v]).sort((a,b)=>b[2]-a[2]);
 const cl=[]; for(const [k,cc,v] of items){const t=cl.find(q=>Math.max(...q.c.map((y,j)=>Math.abs(y-cc[j])))<=48); if(t){t.n+=v;t.k.push(k);} else cl.push({c:cc,n:v,k:[k]});}
 const top=cl.sort((a,b)=>b.n-a.n)[0], ks=new Set(top.k); let r=0,g=0,b=0,n=0;
 for(let y=0;y<h;y++) for(let q=0;q<w;q++){const e=Math.min(q,y,w-1-q,h-1-y); if(e<i0||e>=i1) continue; const i=(y*w+q)*4, k=((d[i]>>4)<<8)|((d[i+1]>>4)<<4)|(d[i+2]>>4); if(ks.has(k)){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}}

@@ -30,7 +30,7 @@ for iv in ("alignment", "module", "margin", "weight", "symmetry"):
         for t in range(5):
             p = s.base(seed); fn(p, t); lay = s.render(p, tmp / "x.png")
             L = mr.load_layout(lay)
-            a.append(mr.measure(L)["u"]["u4_alignment"]); b.append(graded(lay))
+            a.append(mr.measure(L)["coordinate_detail"]["alignment_line_score"]); b.append(graded(lay))
         lines.append(a); grads.append(b)
         rl.append(spearman(list(range(5)), a)); rg.append(spearman(list(range(5)), b))
     m = lambda X: [round(st.mean(x[t] for x in X), 3) for t in range(5)]

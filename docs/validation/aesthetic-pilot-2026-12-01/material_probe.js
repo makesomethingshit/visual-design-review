@@ -55,14 +55,14 @@ async function M(A) {
     if (!inner) continue;
     let a = 0, aa = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const v = Y[p + dy * w + dx]; a += v; aa += v * v; }
     loc.push(Math.sqrt(Math.max(0, aa / 9 - (a / 9) ** 2)) / 255); }
-  const texture = loc.length ? median(loc) : 0, edge_density = nt ? edges / nt : 0;
+  const texture = loc.length / N >= 0.01 ? median(loc) : 0, edge_density = nt ? edges / nt : 0;
   // stroke: per text box at full resolution
   let sw = 0, sc = 0, sa = 0, nb = 0;
   for (const [tx, ty, tw, th, fpx] of A.texts) { if (fpx < MIN_PX) continue;
     const x0 = Math.max(0, Math.round(tx)), y0 = Math.max(0, Math.round(ty)), x1 = Math.min(W, Math.round(tx + tw)), y1 = Math.min(H, Math.round(ty + th));
     const bw = x1 - x0, bh = y1 - y0; if (bw < 4 || bh < 4) continue;
     const bins = {}; for (let y = y0; y < y1; y++) for (let q = x0; q < x1; q++) { const i = (y * W + q) * 4, k = ((full[i] >> 4) << 8) | ((full[i + 1] >> 4) << 4) | (full[i + 2] >> 4); bins[k] = (bins[k] || 0) + 1; }
-    const k = +Object.entries(bins).sort((a, b) => b[1] - a[1])[0][0], bg = [((k >> 8) & 15) * 17 + 8, ((k >> 4) & 15) * 17 + 8, (k & 15) * 17 + 8];
+    const k = +Object.entries(bins).sort((a, b) => b[1] - a[1])[0][0], bg = [((k >> 8) & 15) * 16 + 8, ((k >> 4) & 15) * 16 + 8, (k & 15) * 16 + 8];
     const mask = new Uint8Array(bw * bh);
     for (let y = y0; y < y1; y++) for (let q = x0; q < x1; q++) { const i = (y * W + q) * 4;
       mask[(y - y0) * bw + q - x0] = Math.max(Math.abs(full[i] - bg[0]), Math.abs(full[i + 1] - bg[1]), Math.abs(full[i + 2] - bg[2])) > INK ? 1 : 0; }

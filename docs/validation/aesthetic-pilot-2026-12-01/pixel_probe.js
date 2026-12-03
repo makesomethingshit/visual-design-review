@@ -4,7 +4,7 @@
 // in the pilot. Paper = mean of the outer 3px ring lighter than luminance 200;
 // posters 01-09 used the most frequent light colour instead, which agreed with
 // the ring except for 10 (yellow field), re-measured with the ring.
-async function pixelProbe(tb) {
+async function pixelProbe(tb, configuredPaper = null) {
   const img = document.images[0]; await img.decode();
   const s = 400 / Math.max(img.naturalWidth, img.naturalHeight);
   const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
@@ -17,12 +17,16 @@ async function pixelProbe(tb) {
     const i = (y * w + xx) * 4;
     if (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
   }
-  const paper = [r / n, g / n, b / n].map(Math.round);
   const bins = {};
   for (let i = 0; i < d.length; i += 4) { const k = ((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4); bins[k] = (bins[k] || 0) + 1; }
-  const items = Object.entries(bins).map(([k, v]) => [[((+k >> 8) & 15) * 17 + 8, ((+k >> 4) & 15) * 17 + 8, (+k & 15) * 17 + 8], v]).sort((a, b) => b[1] - a[1]);
+  const items = Object.entries(bins).map(([k, v]) => [[((+k >> 8) & 15) * 16 + 8, ((+k >> 4) & 15) * 16 + 8, (+k & 15) * 16 + 8], v]).sort((a, b) => b[1] - a[1]);
   const cl = [];
   for (const [cc, v] of items) { const t = cl.find(q => Math.max(...q.c.map((y, j) => Math.abs(y - cc[j]))) <= 48); if (t) t.n += v; else cl.push({ c: cc, n: v }); }
+  const paper = Array.isArray(configuredPaper) ? configuredPaper.map(Math.round)
+    : (typeof configuredPaper === "string" && /^#[0-9a-f]{6}$/i.test(configuredPaper)
+      ? [1, 3, 5].map(i => parseInt(configuredPaper.slice(i, i + 2), 16))
+      : n ? [r / n, g / n, b / n].map(Math.round) : null);
+  if (!paper) return { paper: null, u8_fill: null, colours: cl.filter(q => q.n / N >= 0.005).length };
   let out = 0, fill = 0;
   for (let p = 0; p < N; p++) {
     const px = (p % w + 0.5) / w, py = (Math.floor(p / w) + 0.5) / h;

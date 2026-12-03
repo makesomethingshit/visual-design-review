@@ -110,6 +110,12 @@ class MeasureTests(unittest.TestCase):
         del layout["canvas"]["physical_width_mm"]
         self.assertIsNone(measured(layout)["facts"]["text"][0]["pt"])
 
+    def test_invalid_alignment_tolerances_are_blocked(self):
+        layout = measure_render.load_layout(copy.deepcopy(LAYOUT))
+        for value in (-0.005, math.nan):
+            with self.assertRaises(measure_render.LayoutError):
+                measure_render.measure(layout, align_tol=value)
+
     def test_bad_layouts_are_rejected(self):
         bad = [
             {},
@@ -235,6 +241,32 @@ class CoordinateTests(unittest.TestCase):
             self.assertAlmostEqual(m2["u"]["u8_fill"], round(4700 / 9700, 4))
 
     @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_transparent_png_is_composited_onto_paper(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "transparent.png"
+            Image.new("RGBA", (20, 20), (0, 0, 0, 0)).save(path)
+            layout = boxes((0, 0, 20, 20, "shape", {"radius": 0}), paper="#ffffff")
+            result = measure_render.pixel_measures(path, measure_render.load_layout(layout))
+            self.assertEqual(result["ground"], "#ffffff")
+            self.assertEqual(result["fill"], 0.0)
+            self.assertEqual(result["density"], 0.0)
+
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
+    def test_quantised_colour_centres_use_sixteen_level_bins(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "colours.png"
+            image = Image.new("RGB", (100, 100))
+            for y in range(100):
+                for x in range(100):
+                    image.putpixel((x, y), (0, 0, 0) if x < 50 else (48, 0, 0))
+            image.save(path)
+            layout = boxes((0, 0, 100, 100, "shape", {"radius": 0}))
+            result = measure_render.pixel_measures(path, measure_render.load_layout(layout))
+            self.assertEqual(result["colours"], 1)
+
+    @unittest.skipUnless(HAVE_PIL, "Pillow")
     def test_form_measures_come_from_pixels_when_an_image_is_given(self):
         from PIL import Image, ImageDraw
         with tempfile.TemporaryDirectory() as tmp:
@@ -333,6 +365,13 @@ class TargetTests(unittest.TestCase):
         del target["hard"]["min_text_pt"]["body"]["source"]
         self.assertTrue(any("source" in e for e in preflight_draft.check_target(target)[0]))
 
+    def test_null_hard_values_are_rejected(self):
+        for key in ("safe_margin_mm", "required_roles", "allowed_overlaps"):
+            target = copy.deepcopy(TARGET)
+            target["hard"][key]["value"] = None
+            errors, _ = preflight_draft.check_target(target)
+            self.assertTrue(any(f"hard.{key}.value must not be null" in e for e in errors), errors)
+
     def test_determined_needs_a_person(self):
         target = copy.deepcopy(TARGET)
         target["tracks"]["draft-a"]["axes"]["u1_density"]["status"] = "DETERMINED"
@@ -413,9 +452,29 @@ class PreflightTests(unittest.TestCase):
     def test_relative_axis_target(self):
         dense = copy.deepcopy(LAYOUT)
         dense["elements"][1]["h"] = 260
-        self.assertEqual(self.rows(peers={"draft-b": measured(dense)})["U u1_density"]["result"], "IN")
-        self.assertEqual(self.rows(dense, peers={"draft-b": measured()})["U u1_density"]["result"], "OUT")
+        self.assertEqual(self.rows(peers={"draft-b": measured(dense)})["U u1_density"]["result"], "BLOCKED")
+        self.assertEqual(self.rows(dense, peers={"draft-b": measured()})["U u1_density"]["result"], "BLOCKED")
         self.assertEqual(self.rows()["U u1_density"]["result"], "NO_PEER")
+
+    def test_relative_pixel_form_targets_require_two_pixel_measures(self):
+        current = measured()
+        peer = measured()
+        current["coordinate_detail"]["form_source"] = "pixels"
+        peer["coordinate_detail"]["form_source"] = "pixels"
+        rows = {r["check"]: r for r in preflight_draft.preflight(
+            TARGET, "draft-a", current, {"draft-b": peer})}
+        self.assertEqual(rows["U u1_density"]["result"], "OUT")
+
+        current["coordinate_detail"]["form_source"] = "boxes"
+        rows = {r["check"]: r for r in preflight_draft.preflight(
+            TARGET, "draft-a", current, {"draft-b": peer})}
+        self.assertEqual(rows["U u1_density"]["result"], "BLOCKED")
+
+    def test_text_minimum_uses_the_smallest_descendant_run(self):
+        layout = copy.deepcopy(LAYOUT)
+        layout["elements"][3]["min_font_size"] = 3
+        rows = self.rows(layout)
+        self.assertEqual(rows["H-MINSIZE body"]["result"], "FAIL")
 
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -428,6 +487,12 @@ class PreflightTests(unittest.TestCase):
             run = lambda *a: subprocess.run([sys.executable, str(SCRIPTS / "preflight_draft.py"), *a],
                                             capture_output=True, text=True)
             self.assertEqual(run(str(tmp / "t.json"), "--check-target").returncode, 0)
+            null_target = copy.deepcopy(TARGET)
+            null_target["hard"]["safe_margin_mm"]["value"] = None
+            (tmp / "null.json").write_text(json.dumps(null_target), encoding="utf-8")
+            blocked = run(str(tmp / "null.json"), "--check-target")
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("BLOCKED", blocked.stderr)
             out = tmp / "a.md"
             ok = run(str(tmp / "t.json"), "--track", "draft-a", "--measures", str(tmp / "a.json"), "-o", str(out))
             self.assertEqual(ok.returncode, 0, ok.stderr)
@@ -439,6 +504,11 @@ class PreflightTests(unittest.TestCase):
             measure = subprocess.run([sys.executable, str(SCRIPTS / "measure_render.py"), str(tmp / "t.json")],
                                      capture_output=True, text=True)
             self.assertEqual(measure.returncode, 2)
+            invalid_tolerance = subprocess.run(
+                [sys.executable, str(SCRIPTS / "measure_render.py"), str(tmp / "a.json"),
+                 "--align-tol", "nan"], capture_output=True, text=True, timeout=2)
+            self.assertEqual(invalid_tolerance.returncode, 2)
+            self.assertIn("BLOCKED", invalid_tolerance.stderr)
 
 
 if __name__ == "__main__":

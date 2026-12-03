@@ -18,11 +18,50 @@
   if (!canvas) throw new Error("no element with data-canvas");
   const box = canvas.getBoundingClientRect();
   const round = (v) => Math.round(v * 100) / 100;
+  const transformScaleY = (transform) => {
+    if (!transform || transform === "none") return 1;
+    const values = transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+    if (!values) return 1;
+    const nums = values[1].split(",").map(Number);
+    if (nums.some((v) => !Number.isFinite(v))) return 1;
+    return transform.startsWith("matrix3d")
+      ? Math.hypot(nums[1], nums[5], nums[9])
+      : Math.hypot(nums[1], nums[3]);
+  };
+  const renderedScaleY = (node) => {
+    let scale = 1;
+    for (let current = node; current; current = current.parentElement) {
+      scale *= transformScaleY(getComputedStyle(current).transform);
+    }
+    return scale;
+  };
+  const isVisible = (node) => {
+    for (let current = node; current; current = current.parentElement) {
+      const style = getComputedStyle(current);
+      if (style.display === "none" || style.visibility === "hidden" ||
+          style.visibility === "collapse" || Number(style.opacity) <= 0) return false;
+    }
+    return true;
+  };
+  const textRunSizes = (node) => {
+    const sizes = [];
+    const visit = (element) => {
+      const hasDirectText = Array.from(element.childNodes).some(
+        (child) => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+      if (hasDirectText) {
+        const size = parseFloat(getComputedStyle(element).fontSize);
+        if (Number.isFinite(size) && size > 0) sizes.push(size * renderedScaleY(element));
+      }
+      element.querySelectorAll(":scope > *").forEach(visit);
+    };
+    visit(node);
+    return sizes;
+  };
   const elements = [];
   canvas.querySelectorAll("[data-role]").forEach((node, i) => {
-    const ownText = Array.from(node.childNodes).some(
-      (c) => c.nodeType === Node.TEXT_NODE && c.textContent.trim());
-    const kind = node.dataset.kind || (ownText ? "text" : "image");
+    if (!isVisible(node)) return;
+    const hasText = (node.textContent || "").trim().length > 0;
+    const kind = node.dataset.kind || (hasText ? "text" : "image");
     // Text is measured by its set lines, not by the block that holds it.
     let r = node.getBoundingClientRect();
     if (kind === "text") {
@@ -44,7 +83,10 @@
     if (node.dataset.ink) item.ink = Number(node.dataset.ink);
     const style = getComputedStyle(node);
     if (kind === "text") {
-      item.font_size = round(parseFloat(style.fontSize));
+      const fontSize = parseFloat(style.fontSize) * renderedScaleY(node);
+      item.font_size = round(fontSize);
+      const runSizes = textRunSizes(node);
+      item.min_font_size = round(runSizes.length ? Math.min(...runSizes) : fontSize);
       item.chars = Math.max(1, node.textContent.replace(/\s+/g, "").length);
       if (node.dataset.fontFile) item.font_file = node.dataset.fontFile;
     } else {

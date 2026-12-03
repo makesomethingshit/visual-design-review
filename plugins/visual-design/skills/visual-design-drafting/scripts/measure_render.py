@@ -104,6 +104,10 @@ def load_layout(data: dict) -> dict:
             if size <= 0:
                 raise LayoutError(f"{ident}: font_size must be positive")
             item["font_size"] = size
+            min_size = _num(raw.get("min_font_size", size), f"{ident}.min_font_size")
+            if min_size <= 0:
+                raise LayoutError(f"{ident}: min_font_size must be positive")
+            item["min_font_size"] = min_size
             font_file = raw.get("font_file")
             if font_file is not None and (not isinstance(font_file, str) or not font_file):
                 raise LayoutError(f"{ident}: font_file must be a path")
@@ -183,6 +187,13 @@ def _groups(values, relative=None, absolute=None):
                 continue
         groups.append([v])
     return groups
+
+
+def _validate_tolerance(value, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) \
+            or not math.isfinite(value) or value < 0:
+        raise LayoutError(f"{label} must be a finite, non-negative number")
+    return float(value)
 
 
 ALIGN_SCALE = 0.05    # u4: an edge this far (share of width) from its nearest partner counts as unaligned
@@ -267,8 +278,12 @@ def pixel_measures(image_path, layout):
     Returns a dict: fill (u8), colours, size, and the pixel form measures
     density, symmetry and offset (see pixel_form)."""
     from PIL import Image  # optional dependency
+    paper = layout["paper"]
     with Image.open(image_path) as img:
-        img = img.convert("RGB")
+        rgba = img.convert("RGBA")
+        background = Image.new("RGBA", rgba.size, (*paper, 255))
+        background.alpha_composite(rgba)
+        img = background.convert("RGB")
         full = img.copy()
         scale = 600 / max(img.size)
         if scale < 1:
@@ -283,7 +298,6 @@ def pixel_measures(image_path, layout):
     sx, sy = iw / width, ih / height
     text = [(e["x"] * sx, e["y"] * sy, (e["x"] + e["w"]) * sx, (e["y"] + e["h"]) * sy)
             for e in layout["elements"] if e["kind"] == "text"]
-    paper = layout["paper"]
     ground = ground_colour(pixels, iw, ih)
     outside = filled = 0
     counts: dict = {}
@@ -316,7 +330,7 @@ def _merge_keys(counts):
     COLOR_MERGE per channel. Returns [[centre, count, keys], ...] by count."""
     merged = []
     for key, count in sorted(counts.items(), key=lambda kv: -kv[1]):
-        centre = tuple(v * 17 + 8 for v in key)
+        centre = tuple(v * 16 + 8 for v in key)
         for group in merged:
             if max(abs(a - b) for a, b in zip(group[0], centre)) <= COLOR_MERGE:
                 group[1] += count
@@ -500,7 +514,7 @@ def pixel_material(img, layout, ground):
                 r, g, b = fd[y * W + x]
                 key = (r >> 4, g >> 4, b >> 4)
                 counts[key] = counts.get(key, 0) + 1
-        bg = tuple(v * 17 + 8 for v in max(counts, key=counts.get))
+        bg = tuple(v * 16 + 8 for v in max(counts, key=counts.get))
         mask = bytearray(bw * bh)
         for y in range(y0, y1):
             for x in range(x0, x1):
@@ -663,7 +677,10 @@ def coordinates(layout, raw, image=None, align_tol=0.005, size_tol=0.05, gap_tol
 
 
 def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05,
-            image=None) -> dict:
+            image=None, gap_tol: float = 0.01) -> dict:
+    align_tol = _validate_tolerance(align_tol, "align_tol")
+    size_tol = _validate_tolerance(size_tol, "size_tol")
+    gap_tol = _validate_tolerance(gap_tol, "gap_tol")
     width, height = layout["width"], layout["height"]
     elements = layout["elements"]
     short = min(width, height)
@@ -762,16 +779,19 @@ def measure(layout: dict, align_tol: float = 0.005, size_tol: float = 0.05,
     scale_mm = (layout["physical_width_mm"] / width) if layout["physical_width_mm"] else None
     for e in elements:
         if e["kind"] == "text":
-            pt = e["font_size"] * scale_mm * PT_PER_MM if scale_mm else None
+            min_font_size = e.get("min_font_size", e["font_size"])
+            pt = min_font_size * scale_mm * PT_PER_MM if scale_mm else None
             text.append({"id": e["id"], "role": e["role"],
-                         "font_size": e["font_size"], "pt": _r(pt)})
+                         "font_size": e["font_size"], "min_font_size": min_font_size,
+                         "pt": _r(pt)})
     edge_mm = {k: _r(v * scale_mm) for k, v in sides.items()} if scale_mm else None
 
     raw = {"density": density, "margin": margin, "balance": balance, "symmetry": symmetry,
            "alignment": alignment, "scale_contrast": scale_contrast, "spacing": spacing,
            "_gaps": gaps}
     u, missing, coord_detail = coordinates(layout, raw, image=image,
-                                           align_tol=align_tol, size_tol=size_tol)
+                                           align_tol=align_tol, size_tol=size_tol,
+                                           gap_tol=gap_tol)
 
     return {
         "canvas": {"width": width, "height": height, "unit": layout["unit"],
@@ -821,8 +841,12 @@ def main(argv=None) -> int:
     except (OSError, json.JSONDecodeError, LayoutError) as exc:
         print(f"BLOCKED: {args.layout}: {exc}", file=sys.stderr)
         return 2
-    result = json.dumps(measure(layout, align_tol=args.align_tol, image=args.image),
-                        ensure_ascii=False, indent=2)
+    try:
+        result = json.dumps(measure(layout, align_tol=args.align_tol, image=args.image),
+                            ensure_ascii=False, indent=2)
+    except (LayoutError, OSError, ValueError) as exc:
+        print(f"BLOCKED: {exc}", file=sys.stderr)
+        return 2
     if args.output:
         args.output.write_text(result + "\n", encoding="utf-8")
     else:
