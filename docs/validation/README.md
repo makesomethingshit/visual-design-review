@@ -19,6 +19,8 @@
 | [level1-eval-2026-11-27.md](level1-eval-2026-11-27.md) | E1~E4 실행 평가 r1~r8 (Claude 실행·판정, 대상 모델 아님, r4~r8은 네트워크 허용) |
 | [brief-practice-research-2026-11-29.md](brief-practice-research-2026-11-29.md) | 실제 디자인 브리프·PRD·발주 문서 조사와 브리프 미확인 목록 형식 결정 (기획 1.5.0) |
 | [aesthetic-axis-sources-2026-12-01.md](aesthetic-axis-sources-2026-12-01.md) | 레벨 2 계산 축의 원문 확보·식 대조와 12축 분류 경쟁 가설 (시안 0.3.0) |
+| [aesthetic-axis-formulas-2026-12-01.md](aesthetic-axis-formulas-2026-12-01.md) | 축 15개의 경쟁 가설을 구현 가능한 식으로 정의한 문서(공통 정의, 가설별 식, 상수 표, 겨루는 순서) |
+| [aesthetic-axis-hypotheses-2026-12-01.md](aesthetic-axis-hypotheses-2026-12-01.md) | 축 15개마다 선행 연구(지각 판단으로 검증된 식)를 조사하고 경쟁 수식 가설 2~3개와 가설이 갈리는 쌍, 직관 비교의 판정 기준을 정한 문서 |
 | [aesthetic-axis-discovery-2026-12-01.md](aesthetic-axis-discovery-2026-12-01.md) | 라벨 없이 재현성·퍼짐·비중복으로 새 축 후보 6개(채도, 명도 대비, 색상 분포, 연속 톤, 경계 방향, 바탕 명도)를 고른 기록 |
 | [aesthetic-axis-validity-2026-12-01.md](aesthetic-axis-validity-2026-12-01.md) | 변수 하나만 바꾼 합성 포스터 500장으로 u1~u8이 자기 변수를 따라 움직이는지 본 실험. 8개 통과, u4 연속값으로 변경, u4·u5 계단형, u7b와 굵기 연동 |
 | [aesthetic-pilot-2026-12-01.md](aesthetic-pilot-2026-12-01.md) | MoMA 포스터 12장과 한국 스튜디오(슬기와 민, 일상의실천) 6장에 미학 좌표를 적용한 파일럿. 상자 기반 좌표의 한계와 다음 수정 |
