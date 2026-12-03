@@ -1,0 +1,272 @@
+{
+ "Y_contrast/A0": {
+  "l1": {
+   "r800": 0.912,
+   "jpg60": 0.87,
+   "crop1": 0.889
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 20.3
+ },
+ "Y_contrast/A1": {
+  "l1": {
+   "r800": 0.849,
+   "jpg60": 0.83,
+   "crop1": 0.913
+  },
+  "passed": false,
+  "rho_to_A0": 0.772,
+  "H": 20.7
+ },
+ "Y_contrast/A2": {
+  "l1": {
+   "r800": 0.897,
+   "jpg60": 0.864,
+   "crop1": 0.909
+  },
+  "passed": false,
+  "rho_to_A0": 0.955,
+  "H": 20.3
+ },
+ "Y_contrast/A3": {
+  "l1": {
+   "r800": 0.919,
+   "jpg60": 0.879,
+   "crop1": 0.871
+  },
+  "passed": false,
+  "rho_to_A0": 0.98,
+  "H": 19.9
+ },
+ "Y_weight/A0": {
+  "l1": {
+   "r800": 0.901,
+   "jpg60": 0.883,
+   "crop1": 0.913
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 13.7
+ },
+ "Y_weight/A1": {
+  "l1": {
+   "r800": 0.83,
+   "jpg60": 0.884,
+   "crop1": 0.868
+  },
+  "passed": false,
+  "rho_to_A0": 0.782,
+  "H": 13.6
+ },
+ "Y_weight/A2": {
+  "l1": {
+   "r800": 0.888,
+   "jpg60": 0.843,
+   "crop1": 0.89
+  },
+  "passed": false,
+  "rho_to_A0": 0.954,
+  "H": 12.4
+ },
+ "Y_weight/A3": {
+  "l1": {
+   "r800": 0.904,
+   "jpg60": 0.879,
+   "crop1": 0.899
+  },
+  "passed": false,
+  "rho_to_A0": 0.994,
+  "H": 15.1
+ },
+ "Y_terminal/A0": {
+  "l1": {
+   "r800": 0.95,
+   "jpg60": 0.874,
+   "crop1": 0.873
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 15.6
+ },
+ "Y_terminal/A1": {
+  "l1": {
+   "r800": 0.901,
+   "jpg60": 0.921,
+   "crop1": 0.904
+  },
+  "passed": true,
+  "rho_to_A0": 0.795,
+  "H": 10.0
+ },
+ "Y_terminal/A2": {
+  "l1": {
+   "r800": 0.934,
+   "jpg60": 0.861,
+   "crop1": 0.872
+  },
+  "passed": false,
+  "rho_to_A0": 0.951,
+  "H": 15.3
+ },
+ "Y_terminal/A3": {
+  "l1": {
+   "r800": 0.951,
+   "jpg60": 0.86,
+   "crop1": 0.862
+  },
+  "passed": false,
+  "rho_to_A0": 0.975,
+  "H": 12.4
+ },
+ "Y_cond/A0": {
+  "l1": {
+   "r800": 0.86,
+   "jpg60": 0.717,
+   "crop1": 0.762
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 15.9
+ },
+ "Y_cond/A1": {
+  "l1": {
+   "r800": 0.838,
+   "jpg60": 0.803,
+   "crop1": 0.798
+  },
+  "passed": false,
+  "rho_to_A0": 0.704,
+  "H": 13.1
+ },
+ "Y_cond/A2": {
+  "l1": {
+   "r800": 0.887,
+   "jpg60": 0.728,
+   "crop1": 0.73
+  },
+  "passed": false,
+  "rho_to_A0": 0.832,
+  "H": 15.5
+ },
+ "Y_cond/A3": {
+  "l1": {
+   "r800": 0.86,
+   "jpg60": 0.72,
+   "crop1": 0.726
+  },
+  "passed": false,
+  "rho_to_A0": 0.984,
+  "H": 15.7
+ },
+ "Y_base/A0": {
+  "l1": {
+   "r800": 0.841,
+   "jpg60": 0.787,
+   "crop1": 0.701
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 2.2
+ },
+ "Y_base/A1": {
+  "l1": {
+   "r800": 0.845,
+   "jpg60": 0.745,
+   "crop1": 0.699
+  },
+  "passed": false,
+  "rho_to_A0": 0.733,
+  "H": 8.0
+ },
+ "Y_base/A2": {
+  "l1": {
+   "r800": 0.802,
+   "jpg60": 0.818,
+   "crop1": 0.744
+  },
+  "passed": false,
+  "rho_to_A0": 0.914,
+  "H": 1.7
+ },
+ "Y_base/A3": {
+  "l1": {
+   "r800": 0.826,
+   "jpg60": 0.774,
+   "crop1": 0.683
+  },
+  "passed": false,
+  "rho_to_A0": 0.99,
+  "H": 2.3
+ },
+ "T_lin/A0": {
+  "l1": {
+   "r800": 0.891,
+   "jpg60": 0.886,
+   "crop1": 0.796
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 23.0
+ },
+ "T_lin/A1": {
+  "l1": {
+   "r800": 0.869,
+   "jpg60": 0.864,
+   "crop1": 0.771
+  },
+  "passed": false,
+  "rho_to_A0": 0.647,
+  "H": 27.2
+ },
+ "T_lin/A2": {
+  "l1": {
+   "r800": 0.886,
+   "jpg60": 0.892,
+   "crop1": 0.855
+  },
+  "passed": false,
+  "rho_to_A0": 0.729,
+  "H": 24.5
+ },
+ "T_lin/A3": {
+  "l1": {
+   "r800": 0.921,
+   "jpg60": 0.863,
+   "crop1": 0.839
+  },
+  "passed": false,
+  "rho_to_A0": 0.908,
+  "H": 28.3
+ },
+ "G_period/B0": {
+  "l1": {
+   "r800": 0.697,
+   "jpg60": 0.704,
+   "crop1": 0.558
+  },
+  "passed": false,
+  "rho_to_A0": 1.0,
+  "H": 14.3
+ },
+ "G_period/B1": {
+  "l1": {
+   "r800": 0.778,
+   "jpg60": 0.746,
+   "crop1": 0.567
+  },
+  "passed": false,
+  "rho_to_A0": 0.841,
+  "H": 8.7
+ },
+ "G_period/B2": {
+  "l1": {
+   "r800": 0.766,
+   "jpg60": 0.726,
+   "crop1": 0.675
+  },
+  "passed": false,
+  "rho_to_A0": 0.513,
+  "H": 2.3
+ }
+}
