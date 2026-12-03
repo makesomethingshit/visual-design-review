@@ -1,0 +1,48 @@
+{
+ "module": {
+  "M_e": {
+   "n": 400,
+   "rho": -0.907,
+   "beta_target": -0.87,
+   "beta": {
+    "sizevar": 0.166,
+    "text": -0.132,
+    "sat": 0.012
+   },
+   "passed": true
+  },
+  "M_i": {
+   "n": 400,
+   "rho": -0.917,
+   "beta_target": -0.877,
+   "beta": {
+    "sizevar": 0.056,
+    "text": -0.068,
+    "sat": 0.03
+   },
+   "passed": true
+  },
+  "M_j": {
+   "n": 400,
+   "rho": -0.815,
+   "beta_target": -0.771,
+   "beta": {
+    "sizevar": -0.285,
+    "text": -0.052,
+    "sat": 0.047
+   },
+   "passed": true
+  },
+  "u5_box": {
+   "n": 400,
+   "rho": -0.147,
+   "beta_target": -0.099,
+   "beta": {
+    "sizevar": -1.083,
+    "text": 1.342,
+    "sat": 0.049
+   },
+   "passed": false
+  }
+ }
+}
