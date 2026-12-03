@@ -19,6 +19,7 @@
 | [level1-eval-2026-11-27.md](level1-eval-2026-11-27.md) | E1~E4 실행 평가 r1~r8 (Claude 실행·판정, 대상 모델 아님, r4~r8은 네트워크 허용) |
 | [brief-practice-research-2026-11-29.md](brief-practice-research-2026-11-29.md) | 실제 디자인 브리프·PRD·발주 문서 조사와 브리프 미확인 목록 형식 결정 (기획 1.5.0) |
 | [aesthetic-axis-sources-2026-12-01.md](aesthetic-axis-sources-2026-12-01.md) | 레벨 2 계산 축의 원문 확보·식 대조와 12축 분류 경쟁 가설 (시안 0.3.0) |
+| [aesthetic-axis-method.md](aesthetic-axis-method.md) | 미학 축 연구 방법: 주장 단계(L0~L4), 탐색·확인 세트 분리, 사전 등록, 자극 조작 점검, 다수 판정자 쌍 비교와 표본 크기, 분석·채택 기준, 축별 현재 위치 |
 | [aesthetic-axis-formulas-2026-12-01.md](aesthetic-axis-formulas-2026-12-01.md) | 축 15개의 경쟁 가설을 구현 가능한 식으로 정의한 문서(공통 정의, 가설별 식, 상수 표, 겨루는 순서) |
 | [aesthetic-axis-hypotheses-2026-12-01.md](aesthetic-axis-hypotheses-2026-12-01.md) | 축 15개마다 선행 연구(지각 판단으로 검증된 식)를 조사하고 경쟁 수식 가설 2~3개와 가설이 갈리는 쌍, 직관 비교의 판정 기준을 정한 문서 |
 | [aesthetic-axis-discovery-2026-12-01.md](aesthetic-axis-discovery-2026-12-01.md) | 라벨 없이 재현성·퍼짐·비중복으로 새 축 후보 6개(채도, 명도 대비, 색상 분포, 연속 톤, 경계 방향, 바탕 명도)를 고른 기록 |
