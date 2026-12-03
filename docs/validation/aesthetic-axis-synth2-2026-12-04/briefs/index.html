@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>브리프 → 레퍼런스 묶음 판정</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용한 판정 도구. IDEA: 브리프 한 장과 그 브리프에서 기계가 뽑은 레퍼런스 두 묶음을 나란히 놓고, 묶음마다 "브리프에 비추어 납득되는가"만 묻는다.
+   COLOUR and TYPE: 회색 판, 먹색, 신호 빨강. Archivo 숫자 + Noto Sans KR. LAYOUT: 브리프 카드 → A 묶음 → B 묶음, 각 묶음 아래 세 버튼. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#141414);--ink:light-dark(#141414,#ececec);--mute:light-dark(#666,#a3a3a3);--plate:light-dark(#d9d9d6,#262626);--line:light-dark(#cfcfcb,#333);--red:#e3241b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,28px) max(4vw,12px) 48px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.top h1{font:800 18px/1.2 "Archivo","Noto Sans KR",sans-serif;margin:0}
+.meter{flex:1 1 160px;height:8px;background:var(--line)}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.count{font:800 18px/1 "Archivo",sans-serif;font-variant-numeric:tabular-nums}.save{font-size:13px;color:var(--mute)}
+.intro{color:var(--mute);margin:6px 0 20px;max-width:70ch}
+section.brief{border-top:3px solid var(--ink);padding-top:14px;margin-top:28px}
+.bh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.bh .n{font:800 28px/1 "Archivo",sans-serif}
+.bh h2{font:700 clamp(19px,2.4vw,26px)/1.3 "Noto Sans KR",sans-serif;margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.meta{font-size:13px;color:var(--mute);margin:4px 0 0}
+.track{background:var(--plate);padding:clamp(10px,2vw,18px);margin-top:14px}
+.th{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.th b{font:800 22px/1 "Archivo",sans-serif}
+.read{font-weight:500}.w{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:12px 0}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--bg);cursor:zoom-in}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button{font:500 16px/1 "Noto Sans KR",sans-serif;min-height:46px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:var(--ink);color:var(--bg)}button.on{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:5;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
+.done{margin-top:30px;font:700 18px/1.4 "Noto Sans KR",sans-serif}
+</style></head><body><div class="wrap">
+<div class="top"><h1>브리프 → 레퍼런스 묶음</h1><div class="meter"><i id="bar"></i></div><span class="count" id="count"></span><span class="save" id="save">저장소 연결 중</span></div>
+<p class="intro">브리프 3개에 스타일 규칙을 기계적으로 적용해서 묶음 A·B를 뽑았습니다. 묶음마다 <b>"이 브리프라면 이런 레퍼런스를 참고하는 게 납득된다"</b>인지만 골라 주세요. 모두 6번입니다. 이미지를 누르면 크게 보입니다.</p>
+<div id="list"></div>
+<p class="done" id="done" hidden>끝났습니다. 대화로 돌아가 알려 주세요.</p>
+</div><div id="zoom"><img alt=""></div>
+<script>
+{
+const D = [{"id": "b1", "title": "동네 도서관 '어르신 스마트폰 교실' 안내 포스터", "rows": {"대상": "65세 이상 지역 주민", "환경": "도서관·복지관 게시판, 가까이서 잠깐", "판단기준": "믿을 수 있고 따뜻하게"}, "rules": ["BS-11", "BS-12", "BS-21", "BS-22", "BS-24↑", "BS-33"], "axis": ["K_warm", "판단기준 안의 긴장: '믿을 수 있고'(BS-21·22, 질서·절제) ↔ '따뜻하게'(BS-24)"], "spread_top12": {"Y_lower": 0.84, "K_soft": 0.88, "C_e": 0.92, "T_scale": 0.72, "U_a": 0.77, "L_a": 0.46}, "A": {"read": "'믿을 수 있고'를 앞세운다. 질서를 높이고 따뜻함은 색 한두 곳에만.", "weights": {"L_a": 1, "Y_contrast": -1, "Y_weight": 0.5, "U_a": -0.5, "D_b": -0.5, "Om": 1.5}, "refs": [{"key": "G:7189", "score": 1.703, "axis_rank": 0.64, "img": "img/G_7189.jpg"}, {"key": "G:5002", "score": 1.576, "axis_rank": 0.54, "img": "img/G_5002.jpg"}, {"key": "M:6937", "score": 1.496, "axis_rank": 0.8, "img": "img/M_6937.jpg"}, {"key": "G:6710", "score": 1.261, "axis_rank": 0.11, "img": "img/G_6710.jpg"}, {"key": "P:01-tanaka", "score": 1.18, "axis_rank": 0.2, "img": "img/P_01-tanaka.jpg"}, {"key": "G:169638", "score": 1.152, "axis_rank": 0.17, "img": "img/G_169638.jpg"}], "wtxt": "질서 ↑, 명도 대비 ↑, 획 굵기 변화 ↓, 글자 굵기 ↑, 색 가짓수 ↓, 경계 밀도 ↓"}, "B": {"read": "'따뜻하게'를 앞세운다. 따뜻한 색을 밀고 질서는 기본만.", "weights": {"L_a": 1, "Y_contrast": -1, "Y_weight": 0.5, "U_a": -0.5, "D_b": -0.5, "K_warm": 1.5}, "refs": [{"key": "P:06-hofmann-plakate", "score": 1.5, "axis_rank": 0.95, "img": "img/P_06-hofmann-plakate.jpg"}, {"key": "M:8808", "score": 1.5, "axis_rank": 0.75, "img": "img/M_8808.jpg"}, {"key": "G:5528", "score": 1.481, "axis_rank": 0.98, "img": "img/G_5528.jpg"}, {"key": "P:11-kamekura-tokyo", "score": 1.458, "axis_rank": 0.97, "img": "img/P_11-kamekura-tokyo.jpg"}, {"key": "P:16-ep-kkotgil", "score": 1.432, "axis_rank": 0.99, "img": "img/P_16-ep-kkotgil.jpg"}, {"key": "G:197055", "score": 1.356, "axis_rank": 0.83, "img": "img/G_197055.jpg"}], "wtxt": "따뜻함 ↑, 명도 대비 ↑, 획 굵기 변화 ↓, 글자 굵기 ↑, 색 가짓수 ↓, 경계 밀도 ↓"}, "axisname": "따뜻함"}, {"id": "b2", "title": "인디 음악 페스티벌 포스터", "rows": {"대상": "20–30대", "환경": "거리 벽·지하철, 지나가며 몇 초", "판단기준": "실험적이고 활기차게"}, "rules": ["BS-02", "BS-25↑", "BS-26", "BS-31", "§2.4 뉴웨이브·사이키델릭"], "axis": ["D_b", "CONFLICT: BS-02(지나가며 봄 → 경계 밀도 ↓) ↔ '활기차게'를 사이키델릭 쪽으로 읽으면 경계 밀도 ↑"], "spread_top12": {"Y_lower": 0.84, "K_soft": 0.86, "C_e": 0.65, "T_scale": 0.5, "U_a": 0.76, "L_a": 0.76}, "A": {"read": "BS-02를 지킨다. 화면은 비우고 비대칭과 밝은 색으로 실험성을 낸다(뉴웨이브 손잡이).", "weights": {"T_scale": 1, "K_clear": 1, "S_a": -1, "D_b": -1, "K_soft": 1}, "refs": [{"key": "P:06-hofmann-plakate", "score": 1.568, "axis_rank": 0.12, "img": "img/P_06-hofmann-plakate.jpg"}, {"key": "M:7177", "score": 1.553, "axis_rank": 0.64, "img": "img/M_7177.jpg"}, {"key": "G:86503", "score": 1.432, "axis_rank": 0.14, "img": "img/G_86503.jpg"}, {"key": "M:4853", "score": 1.258, "axis_rank": 0.04, "img": "img/M_4853.jpg"}, {"key": "G:190198", "score": 1.114, "axis_rank": 0.05, "img": "img/G_190198.jpg"}, {"key": "G:86504", "score": 1.068, "axis_rank": 0.36, "img": "img/G_86504.jpg"}], "wtxt": "글자 크기 대비 ↑, 맑음(채도) ↑, 대칭 ↓, 경계 밀도 ↓, 부드러움(밝음) ↑"}, "B": {"read": "'활기'를 밀어붙인다. 경계가 빽빽하고 채도가 높은 화면, 대문자 장식 글자(사이키델릭 손잡이).", "weights": {"T_scale": 1, "K_clear": 1, "S_a": -1, "D_b": 1, "Y_lower": -0.5}, "refs": [{"key": "G:5475", "score": 1.701, "axis_rank": 0.92, "img": "img/G_5475.jpg"}, {"key": "G:8901", "score": 1.598, "axis_rank": 0.99, "img": "img/G_8901.jpg"}, {"key": "G:8074", "score": 1.491, "axis_rank": 0.95, "img": "img/G_8074.jpg"}, {"key": "G:4958", "score": 1.295, "axis_rank": 0.84, "img": "img/G_4958.jpg"}, {"key": "M:7177", "score": 1.246, "axis_rank": 0.64, "img": "img/M_7177.jpg"}, {"key": "G:8805", "score": 1.157, "axis_rank": 0.73, "img": "img/G_8805.jpg"}], "wtxt": "글자 크기 대비 ↑, 맑음(채도) ↑, 대칭 ↓, 경계 밀도 ↑, 소문자 비율 ↓"}, "axisname": "경계 밀도"}, {"id": "b3", "title": "건축 강연 시리즈 포스터", "rows": {"대상": "건축·디자인 전공 학생", "환경": "학교 게시판·SNS", "판단기준": "정돈되고 차갑게"}, "rules": ["BS-22", "BS-24↓", "BS-32"], "axis": ["K_soft", "규칙 5.3: 말 안의 긴장과 CONFLICT가 없다. 공통 항 상위 12장 사이에서 가장 크게 갈리는 항(K_soft 0.92, U_a와 동률; L1 통과한 K_soft를 고름)"], "spread_top12": {"Y_lower": 0.84, "K_soft": 0.92, "C_e": 0.79, "T_scale": 0.73, "U_a": 0.92, "L_a": 0.81}, "A": {"read": "'차갑게'를 어둡고 단단한 바탕으로 읽는다.", "weights": {"Om": 1, "Y_contrast": -1, "K_warm": -1, "K_clear": -0.5, "K_soft": -1.5}, "refs": [{"key": "G:6799", "score": 1.788, "axis_rank": 0.02, "img": "img/G_6799.jpg"}, {"key": "M:5253", "score": 1.705, "axis_rank": 0.08, "img": "img/M_5253.jpg"}, {"key": "G:6710", "score": 1.542, "axis_rank": 0.08, "img": "img/G_6710.jpg"}, {"key": "G:6351", "score": 1.542, "axis_rank": 0.14, "img": "img/G_6351.jpg"}, {"key": "G:7207", "score": 1.508, "axis_rank": 0.11, "img": "img/G_7207.jpg"}, {"key": "G:5002", "score": 1.496, "axis_rank": 0.04, "img": "img/G_5002.jpg"}], "wtxt": "부드러움(밝음) ↓, 질서 ↑, 획 굵기 변화 ↓, 따뜻함 ↓, 맑음(채도) ↓"}, "B": {"read": "'차갑게'를 밝은 여백과 옅은 무채색으로 읽는다.", "weights": {"Om": 1, "Y_contrast": -1, "K_warm": -1, "K_clear": -0.5, "K_soft": 1.5}, "refs": [{"key": "G:169638", "score": 1.572, "axis_rank": 0.8, "img": "img/G_169638.jpg"}, {"key": "P:03-mb-musica-viva", "score": 1.424, "axis_rank": 0.93, "img": "img/P_03-mb-musica-viva.jpg"}, {"key": "G:6666", "score": 1.405, "axis_rank": 0.74, "img": "img/G_6666.jpg"}, {"key": "P:17-ep-sap2021", "score": 1.261, "axis_rank": 0.57, "img": "img/P_17-ep-sap2021.jpg"}, {"key": "G:6631", "score": 1.242, "axis_rank": 0.99, "img": "img/G_6631.jpg"}, {"key": "G:86503", "score": 1.17, "axis_rank": 0.98, "img": "img/G_86503.jpg"}], "wtxt": "부드러움(밝음) ↑, 질서 ↑, 획 굵기 변화 ↓, 따뜻함 ↓, 맑음(채도) ↓"}, "axisname": "부드러움(밝음)"}];
+const $ = id => document.getElementById(id), ans = {}; let db = null;
+try { Object.assign(ans, JSON.parse(localStorage.getItem('brief-ans') || '{}')); } catch (e) {}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let h = '';
+D.forEach((b, bi) => {
+  h += `<section class="brief"><div class="bh"><span class="n">${bi + 1}</span><h2>${esc(b.title)}</h2></div><dl>`;
+  for (const [k, v] of Object.entries(b.rows)) h += `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+  h += `</dl><p class="meta">적용 규칙: ${b.rules.map(esc).join(', ')} · A/B 차이 축: <b>${esc(b.axisname)}</b> — ${esc(b.axis[1])}</p>`;
+  for (const t of ['A', 'B']) {
+    const k = b.id + t, tr = b[t];
+    h += `<div class="track"><div class="th"><b>${t}</b><span class="read">${esc(tr.read)}</span></div><p class="w">점수에 쓴 항: ${esc(tr.wtxt)}</p><div class="grid">`;
+    for (const r of tr.refs) h += `<img src="${r.img}" alt="레퍼런스" loading="lazy">`;
+    h += `</div><div class="btns" data-k="${k}"><button data-v="yes">납득된다</button><button data-v="unsure">애매</button><button data-v="no">아니다</button></div></div>`;
+  }
+  h += '</section>';
+});
+$('list').innerHTML = h;
+const N = D.length * 2;
+function render() {
+  document.querySelectorAll('.btns').forEach(g => g.querySelectorAll('button').forEach(x => x.classList.toggle('on', ans[g.dataset.k] && ans[g.dataset.k].v === x.dataset.v)));
+  const n = Object.keys(ans).length; $('count').textContent = n + ' / ' + N; $('bar').style.width = (100 * n / N) + '%'; $('done').hidden = n < N;
+}
+async function put(k) {
+  try { localStorage.setItem('brief-ans', JSON.stringify(ans)); } catch (e) {}
+  if (!db) return;
+  try { $('save').textContent = '저장 중'; await db.doc('answers/' + k).set(ans[k]); $('save').textContent = '저장됨'; } catch (e) { $('save').textContent = '저장 실패: 브라우저에만 남음'; }
+}
+document.querySelectorAll('.btns button').forEach(x => x.onclick = () => { const k = x.parentElement.dataset.k; ans[k] = {k, v: x.dataset.v, at: new Date().toISOString()}; put(k); render(); });
+document.querySelectorAll('.grid img').forEach(im => im.onclick = () => { $('zoom').querySelector('img').src = im.src; $('zoom').style.display = 'flex'; });
+$('zoom').onclick = () => $('zoom').style.display = 'none';
+render();
+(async () => {
+  const t = setTimeout(() => { if (!db) $('save').textContent = '브라우저에만 저장됨'; }, 10000);
+  try { db = window.claude && await window.claude.use('db'); clearTimeout(t); if (!db) { $('save').textContent = '브라우저에만 저장됨'; return; }
+    const snap = await db.collection('answers').get(); for (const d of (snap.docs || snap)) { const v = d.data ? d.data() : d; if (v && v.k && !ans[v.k]) ans[v.k] = v; }
+    $('save').textContent = '저장됨'; render();
+  } catch (e) { clearTimeout(t); db = null; $('save').textContent = '브라우저에만 저장됨'; }
+})();
+}
+</script></body></html>
