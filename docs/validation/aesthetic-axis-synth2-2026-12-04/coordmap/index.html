@@ -58,7 +58,7 @@ textarea{width:100%;min-height:90px;padding:8px 10px;resize:vertical}
   <div class="ctl">
     <label>가로축<select id="ax"></select></label>
     <label>세로축<select id="ay"></select></label>
-    <label>배치<select id="mode"><option value="rank">순위(고르게 펼침)</option><option value="raw">원래 값</option></select></label>
+    <label>배치<select id="mode"><option value="raw">원래 값(뭉침이 보임)</option><option value="rank">순위(고르게 펼침)</option></select></label>
     <label>크기<input id="size" type="range" min="40" max="120" value="72"></label>
     <span class="save" id="save">저장소 연결 중</span>
   </div>
@@ -78,8 +78,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const P = D.posters, A = Object.fromEntries(D.axes.map(a => [a.k, a]));
 let db = null, moves = {}, notes = {}, sel = null;
 for (const id of ['ax', 'ay']) $(id).innerHTML = D.axes.map(a => '<option value="' + a.k + '">' + esc(a.name) + '</option>').join('');
-$('ax').value = 'curve'; $('ay').value = 'fill';
-try { const s = JSON.parse(localStorage.getItem('cmap') || '{}'); if (s.ax) { $('ax').value = s.ax; $('ay').value = s.ay; $('mode').value = s.mode || 'rank'; } } catch (e) {}
+$('ax').value = 'pc1'; $('ay').value = 'pc2';
+try { const s = JSON.parse(localStorage.getItem('cmap2') || '{}'); if (s.ax) { $('ax').value = s.ax; $('ay').value = s.ay; $('mode').value = s.mode || 'raw'; } } catch (e) {}
 const pair = () => $('ax').value + '|' + $('ay').value;
 const rank = {};
 for (const a of D.axes) { const s = P.map(p => p.v[a.k]).slice().sort((x, y) => x - y); rank[a.k] = v => { let lo = s.indexOf(v), hi = s.lastIndexOf(v); return ((lo + hi) / 2) / (s.length - 1); }; }
@@ -103,7 +103,7 @@ function layout() {
   }
   $('lines').innerHTML = lines;
   $('pairnote').value = notes[pair()] || '';
-  try { localStorage.setItem('cmap', JSON.stringify({ax: kx, ay: ky, mode: $('mode').value})); } catch (e) {}
+  try { localStorage.setItem('cmap2', JSON.stringify({ax: kx, ay: ky, mode: $('mode').value})); } catch (e) {}
 }
 function detail(id) {
   sel = id; const p = P.find(q => q.id === id), m = (moves[pair()] || {})[id];
