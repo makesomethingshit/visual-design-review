@@ -6,9 +6,9 @@ import numpy as np
 from PIL import Image
 warnings.filterwarnings("ignore")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-ND = os.environ.get("SET") == "newdesigner"
-RAW = "/home/claude/momadata/raw_nd" if ND else "/home/claude/momadata/raw_ho"
-HO = json.load(open("newdesigner_sample.json" if ND else "heldout_sample.json"))
+SETN = os.environ.get("SET", "heldout"); ND = SETN == "newdesigner"
+RAW = {"newdesigner": "/home/claude/momadata/raw_nd", "pool_b1": "/home/claude/momadata/raw_pool"}.get(SETN, "/home/claude/momadata/raw_ho")
+HO = json.load(open({"newdesigner": "newdesigner_sample.json", "pool_b1": "pool_b1_sample.json"}.get(SETN, "heldout_sample.json")))
 
 
 def download():
@@ -64,5 +64,5 @@ if __name__ == "__main__":
     ids = [x["id"] for v in HO.values() for x in v]
     with Pool(2) as p:
         R = dict(p.map(one, ids, chunksize=3))
-    json.dump(R, open("newdesigner_measures.json" if ND else "heldout_measures.json", "w"), indent=0)
+    json.dump(R, open({"newdesigner": "newdesigner_measures.json", "pool_b1": "pool_b1_measures.json"}.get(SETN, "heldout_measures.json"), "w"), indent=0)
     print("measured", len(R))
