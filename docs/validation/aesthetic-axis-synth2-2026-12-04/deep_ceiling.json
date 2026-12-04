@@ -1,0 +1,87 @@
+{
+ "constructivist": {
+  "deep": 0.821,
+  "p_deep": 0.005,
+  "hand": 0.938,
+  "diff_ci": [
+   -0.33,
+   0.021
+  ],
+  "combined": 0.953
+ },
+ "japanese": {
+  "deep": 0.736,
+  "p_deep": 0.025,
+  "hand": 0.552,
+  "diff_ci": [
+   0.036,
+   0.378
+  ],
+  "combined": 0.681
+ },
+ "newwave": {
+  "deep": 0.467,
+  "p_deep": 0.29,
+  "hand": 0.799,
+  "diff_ci": [
+   -0.63,
+   0.049
+  ],
+  "combined": 0.658
+ },
+ "plakatstil_deco": {
+  "deep": 0.694,
+  "p_deep": 0.065,
+  "hand": 0.572,
+  "diff_ci": [
+   -0.19,
+   0.328
+  ],
+  "combined": 0.671
+ },
+ "polish": {
+  "deep": 0.457,
+  "p_deep": 0.45,
+  "hand": 0.453,
+  "diff_ci": [
+   -0.193,
+   0.24
+  ],
+  "combined": 0.428
+ },
+ "psychedelic": {
+  "deep": 0.893,
+  "p_deep": 0.005,
+  "hand": 0.783,
+  "diff_ci": [
+   -0.087,
+   0.274
+  ],
+  "combined": 0.88
+ },
+ "pushpin": {
+  "deep": 0.414,
+  "p_deep": 0.39,
+  "hand": 0.677,
+  "diff_ci": [
+   -0.502,
+   -0.108
+  ],
+  "combined": 0.552
+ },
+ "swiss": {
+  "deep": 0.677,
+  "p_deep": 0.06,
+  "hand": 0.734,
+  "diff_ci": [
+   -0.234,
+   0.12
+  ],
+  "combined": 0.761
+ },
+ "top1": {
+  "deep": 0.239,
+  "p_deep": 0.005,
+  "hand": 0.273
+ }
+}
