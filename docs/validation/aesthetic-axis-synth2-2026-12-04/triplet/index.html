@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이웃 비교</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용한 판정 도구. IDEA: 견본 한 장과 후보 두 장을 놓고 "어느 쪽이 같은 부류인가"를 고르는 대조 카드.
+   PICTURE: 위에 기준 포스터, 아래에 후보 둘. COLOUR and TYPE: 회색 판, 먹색, 신호 빨강. Archivo 숫자 + Noto Sans KR.
+   LAYOUT: 진행 띠, 질문, 기준, 후보 둘, 버튼. 좁으면 그대로 축소. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#141414);--ink:light-dark(#141414,#ececec);--mute:light-dark(#666,#a3a3a3);--plate:light-dark(#d9d9d6,#262626);--line:light-dark(#cfcfcb,#333);--red:#e3241b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,28px) max(4vw,12px) 40px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font:800 18px/1.2 "Archivo","Noto Sans KR",sans-serif;margin:0}
+.meter{flex:1 1 160px;height:8px;background:var(--line)}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.count{font:800 18px/1 "Archivo",sans-serif;font-variant-numeric:tabular-nums}.save{font-size:13px;color:var(--mute)}
+.q{font:700 clamp(20px,2.8vw,30px)/1.25 "Noto Sans KR",sans-serif;margin:16px 0 10px;text-wrap:balance}
+.plate{background:var(--plate);padding:clamp(10px,2vw,20px);display:grid;gap:12px}
+.ref{height:min(34vh,380px);display:flex;justify-content:center}.ref img{height:100%;width:auto;max-width:100%;object-fit:contain;outline:3px solid var(--ink);outline-offset:3px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.side{height:min(36vh,400px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;cursor:pointer;border:3px solid transparent;padding:4px}
+.side:hover{border-color:var(--line)}.side.pick{border-color:var(--red)}
+.side img{width:100%;height:100%;object-fit:contain}.side span{text-align:center;font:800 14px/1 "Archivo",sans-serif}
+.btns{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px}
+button{font:500 16px/1 "Noto Sans KR",sans-serif;min-height:48px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.hide{display:none}.done h2{font:800 clamp(28px,4vw,40px)/1.1 "Archivo","Noto Sans KR",sans-serif}
+@media(max-width:600px){.btns{grid-template-columns:1fr 1fr}.btns .mid{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>이웃 비교</h1><div class="meter"><i id="bar"></i></div><span class="count" id="count"></span><span class="save" id="save">저장소 연결 중</span></div>
+  <div id="task">
+    <p class="q">위 포스터와 같은 부류로 느껴지는 쪽은?</p>
+    <div class="plate">
+      <div class="ref"><img id="Qi" alt="기준 포스터"></div>
+      <div class="pair">
+        <div class="side" id="L" role="button" tabindex="0"><img id="Li" alt="왼쪽 후보"><span>왼쪽</span></div>
+        <div class="side" id="R" role="button" tabindex="0"><img id="Ri" alt="오른쪽 후보"><span>오른쪽</span></div>
+      </div>
+    </div>
+    <div class="btns"><button id="bL">← 왼쪽</button><button id="bS" class="mid">애매 ↓</button><button id="bR">오른쪽 →</button></div>
+    <div class="foot"><button id="back">이전</button><span>첫인상으로 고르세요. 양식 이름·작가는 가렸습니다.</span></div>
+  </div>
+  <div id="end" class="done hide"><h2>끝났습니다</h2><p>대화로 돌아가 알려 주세요.</p><button id="again">처음부터 다시 보기</button></div>
+</div>
+<script>
+{
+const T = [{"n":1,"Q":"img/g_7830.jpg","L":"img/g_280245.jpg","R":"img/g_190198.jpg"},{"n":2,"Q":"img/g_5475.jpg","L":"img/g_220939.jpg","R":"img/g_5409.jpg"},{"n":3,"Q":"img/g_86506.jpg","L":"img/m_8839.jpg","R":"img/m_6937.jpg"},{"n":4,"Q":"img/g_7369.jpg","L":"img/g_7531.jpg","R":"img/g_7307.jpg"},{"n":5,"Q":"img/m_8739.jpg","L":"img/g_5662.jpg","R":"img/m_6937.jpg"},{"n":6,"Q":"img/g_7251.jpg","L":"img/g_220939.jpg","R":"img/p_09-scher-noise.jpg"},{"n":7,"Q":"img/g_8805.jpg","L":"img/m_4853.jpg","R":"img/g_5475.jpg"},{"n":8,"Q":"img/g_156046.jpg","L":"img/g_190198.jpg","R":"img/g_6974.jpg"},{"n":9,"Q":"img/g_8901.jpg","L":"img/m_8839.jpg","R":"img/m_8896.jpg"},{"n":10,"Q":"img/m_451610.jpg","L":"img/p_09-scher-noise.jpg","R":"img/g_217943.jpg"},{"n":11,"Q":"img/p_02-yokoo.jpg","L":"img/g_7776.jpg","R":"img/m_7085.jpg"},{"n":12,"Q":"img/p_12-glaser-dylan.jpg","L":"img/g_7756.jpg","R":"img/g_125426.jpg"},{"n":13,"Q":"img/m_5650.jpg","L":"img/g_6758.jpg","R":"img/g_8805.jpg"},{"n":14,"Q":"img/p_13-sm-mmca2018.jpg","L":"img/g_136002.jpg","R":"img/p_09-scher-noise.jpg"},{"n":15,"Q":"img/g_6014.jpg","L":"img/g_5409.jpg","R":"img/m_5462.jpg"},{"n":16,"Q":"img/m_5323.jpg","L":"img/m_5462.jpg","R":"img/g_6014.jpg"},{"n":17,"Q":"img/p_04-mb-tonhalle.jpg","L":"img/g_6666.jpg","R":"img/g_86504.jpg"},{"n":18,"Q":"img/m_7085.jpg","L":"img/g_8364.jpg","R":"img/p_02-yokoo.jpg"},{"n":19,"Q":"img/g_6946.jpg","L":"img/g_6758.jpg","R":"img/g_7787.jpg"},{"n":20,"Q":"img/p_15-sm-kap2023.jpg","L":"img/m_6239.jpg","R":"img/g_6516.jpg"},{"n":21,"Q":"img/g_8364.jpg","L":"img/g_217704.jpg","R":"img/g_7531.jpg"},{"n":22,"Q":"img/g_8805.jpg","L":"img/m_4853.jpg","R":"img/g_5475.jpg"},{"n":23,"Q":"img/p_09-scher-noise.jpg","L":"img/m_5462.jpg","R":"img/g_7251.jpg"},{"n":24,"Q":"img/g_4999.jpg","L":"img/g_7787.jpg","R":"img/g_7531.jpg"},{"n":25,"Q":"img/p_18-ep-pac-pcmf.jpg","L":"img/g_7776.jpg","R":"img/g_217943.jpg"},{"n":26,"Q":"img/g_7227.jpg","L":"img/m_7177.jpg","R":"img/g_156046.jpg"},{"n":27,"Q":"img/p_04-mb-tonhalle.jpg","L":"img/g_86504.jpg","R":"img/g_6666.jpg"},{"n":28,"Q":"img/g_7251.jpg","L":"img/g_220939.jpg","R":"img/p_09-scher-noise.jpg"},{"n":29,"Q":"img/m_8808.jpg","L":"img/m_8829.jpg","R":"img/g_7776.jpg"},{"n":30,"Q":"img/p_14-sm-ungmang.jpg","L":"img/p_11-kamekura-tokyo.jpg","R":"img/g_197055.jpg"},{"n":31,"Q":"img/g_8170.jpg","L":"img/g_6710.jpg","R":"img/g_5403.jpg"},{"n":32,"Q":"img/g_5475.jpg","L":"img/g_220939.jpg","R":"img/g_5409.jpg"},{"n":33,"Q":"img/g_6807.jpg","L":"img/p_01-tanaka.jpg","R":"img/m_8781.jpg"},{"n":34,"Q":"img/g_5977.jpg","L":"img/g_6485.jpg","R":"img/g_6052.jpg"}];
+const $ = id => document.getElementById(id);
+const ans = {}; let i = 0, db = null, shown = 0;
+try { Object.assign(ans, JSON.parse(localStorage.getItem('trip-ans') || '{}')); } catch (e) {}
+const first = () => { const k = T.findIndex(t => !ans[t.n]); return k < 0 ? T.length : k; };
+function render() {
+  const n = Object.keys(ans).length; $('count').textContent = n + ' / ' + T.length; $('bar').style.width = (100 * n / T.length) + '%';
+  if (i >= T.length) { $('task').classList.add('hide'); $('end').classList.remove('hide'); return; }
+  $('task').classList.remove('hide'); $('end').classList.add('hide');
+  const t = T[i]; $('Qi').src = t.Q; $('Li').src = t.L; $('Ri').src = t.R;
+  const a = ans[t.n]; $('L').classList.toggle('pick', !!a && a.c === 'L'); $('R').classList.toggle('pick', !!a && a.c === 'R');
+  shown = performance.now(); const nx = T[i + 1]; if (nx) for (const s of [nx.Q, nx.L, nx.R]) new Image().src = s;
+}
+async function put(n, v) {
+  try { localStorage.setItem('trip-ans', JSON.stringify(ans)); } catch (e) {}
+  if (!db) return;
+  try { $('save').textContent = '저장 중'; await db.doc('answers/t' + n).set(v); $('save').textContent = '저장됨'; } catch (e) { $('save').textContent = '저장 실패: 브라우저에만 남음'; }
+}
+function choose(c) { if (i >= T.length) return; const t = T[i], v = {n: t.n, c, ms: Math.round(performance.now() - shown), at: new Date().toISOString()}; ans[t.n] = v; put(t.n, v); i++; while (i < T.length && ans[T[i].n]) i++; render(); }
+$('bL').onclick = () => choose('L'); $('bR').onclick = () => choose('R'); $('bS').onclick = () => choose('S');
+$('L').onclick = () => choose('L'); $('R').onclick = () => choose('R');
+$('back').onclick = () => { if (i > 0) { i--; render(); } }; $('again').onclick = () => { i = 0; render(); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') choose('L'); else if (e.key === 'ArrowRight') choose('R'); else if (e.key === 'ArrowDown') { e.preventDefault(); choose('S'); } });
+i = first(); render();
+(async () => {
+  const t = setTimeout(() => { if (!db) $('save').textContent = '브라우저에만 저장됨'; }, 10000);
+  try { db = window.claude && await window.claude.use('db'); clearTimeout(t); if (!db) { $('save').textContent = '브라우저에만 저장됨'; return; }
+    const snap = await db.collection('answers').get(); for (const d of (snap.docs || snap)) { const v = d.data ? d.data() : d; if (v && v.n && !ans[v.n]) ans[v.n] = v; }
+    $('save').textContent = '저장됨'; i = first(); render();
+  } catch (e) { clearTimeout(t); db = null; $('save').textContent = '브라우저에만 저장됨'; }
+})();
+}
+</script>
+</body>
+</html>

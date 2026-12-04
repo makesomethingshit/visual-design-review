@@ -1,0 +1,70 @@
+{
+ "chance": 0.098,
+ "base6": 0.132,
+ "+X_alpha": {
+  "base": 0.132,
+  "with_added": 0.134,
+  "shuffled_mean": 0.123,
+  "p_vs_shuffled": 0.23,
+  "diff": 0.002,
+  "diff_ci95": [
+   -0.034,
+   0.036
+  ]
+ },
+ "+X_flat": {
+  "base": 0.132,
+  "with_added": 0.134,
+  "shuffled_mean": 0.123,
+  "p_vs_shuffled": 0.22,
+  "diff": 0.002,
+  "diff_ci95": [
+   -0.02,
+   0.025
+  ]
+ },
+ "+X_alpha+X_flat": {
+  "base": 0.132,
+  "with_added": 0.157,
+  "shuffled_mean": 0.12,
+  "p_vs_shuffled": 0.031,
+  "diff": 0.025,
+  "diff_ci95": [
+   -0.011,
+   0.061
+  ]
+ },
+ "+text6": {
+  "base": 0.132,
+  "with_added": 0.164,
+  "shuffled_mean": 0.109,
+  "p_vs_shuffled": 0.003,
+  "diff": 0.032,
+  "diff_ci95": [
+   -0.016,
+   0.075
+  ]
+ },
+ "+text4(H>13.7)": {
+  "base": 0.132,
+  "with_added": 0.18,
+  "shuffled_mean": 0.113,
+  "p_vs_shuffled": 0.0,
+  "diff": 0.048,
+  "diff_ci95": [
+   0.002,
+   0.093
+  ]
+ },
+ "+X2+text4": {
+  "base": 0.132,
+  "with_added": 0.195,
+  "shuffled_mean": 0.109,
+  "p_vs_shuffled": 0.0,
+  "diff": 0.064,
+  "diff_ci95": [
+   0.016,
+   0.114
+  ]
+ }
+}

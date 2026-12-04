@@ -1,0 +1,146 @@
+[
+ {
+  "q": "M:6423",
+  "nn": "G:7192",
+  "rand": "G:7531",
+  "kind": "main",
+  "n": 1,
+  "nn_left": true
+ },
+ {
+  "q": "G:156046",
+  "nn": "G:7787",
+  "rand": "G:451608",
+  "kind": "main",
+  "n": 2,
+  "nn_left": true
+ },
+ {
+  "q": "G:6515",
+  "nn": "P:07-crouwel-vormgevers",
+  "rand": "P:12-glaser-dylan",
+  "kind": "main",
+  "n": 3,
+  "nn_left": false
+ },
+ {
+  "q": "M:7177",
+  "nn": "G:220939",
+  "rand": "G:5409",
+  "kind": "repeat",
+  "n": 4,
+  "nn_left": false
+ },
+ {
+  "q": "G:5977",
+  "nn": "G:6485",
+  "rand": "G:6619",
+  "kind": "main",
+  "n": 5,
+  "nn_left": true
+ },
+ {
+  "q": "M:6937",
+  "nn": "G:86506",
+  "rand": "P:06-hofmann-plakate",
+  "kind": "main",
+  "n": 6,
+  "nn_left": false
+ },
+ {
+  "q": "M:7177",
+  "nn": "G:220939",
+  "rand": "G:5409",
+  "kind": "main",
+  "n": 7,
+  "nn_left": true
+ },
+ {
+  "q": "G:5475",
+  "nn": "G:8805",
+  "rand": "G:6946",
+  "kind": "main",
+  "n": 8,
+  "nn_left": true
+ },
+ {
+  "q": "G:172729",
+  "nn": "P:16-ep-kkotgil",
+  "rand": "G:5591",
+  "kind": "main",
+  "n": 9,
+  "nn_left": false
+ },
+ {
+  "q": "M:6937",
+  "nn": "G:86506",
+  "rand": "P:06-hofmann-plakate",
+  "kind": "repeat",
+  "n": 10,
+  "nn_left": true
+ },
+ {
+  "q": "M:8858",
+  "nn": "P:01-tanaka",
+  "rand": "G:7756",
+  "kind": "main",
+  "n": 11,
+  "nn_left": true
+ },
+ {
+  "q": "G:5002",
+  "nn": "M:8781",
+  "rand": "M:5462",
+  "kind": "main",
+  "n": 12,
+  "nn_left": false
+ },
+ {
+  "q": "G:136002",
+  "nn": "G:218730",
+  "rand": "P:02-yokoo",
+  "kind": "main",
+  "n": 13,
+  "nn_left": true
+ },
+ {
+  "q": "M:8604",
+  "nn": "G:4963",
+  "rand": "G:5598",
+  "kind": "main",
+  "n": 14,
+  "nn_left": true
+ },
+ {
+  "q": "G:7251",
+  "nn": "P:09-scher-noise",
+  "rand": "G:218730",
+  "kind": "main",
+  "n": 15,
+  "nn_left": true
+ },
+ {
+  "q": "G:169638",
+  "nn": "G:8168",
+  "rand": "P:11-kamekura-tokyo",
+  "kind": "main",
+  "n": 16,
+  "nn_left": false
+ },
+ {
+  "q": "M:8829",
+  "nn": "M:6313",
+  "rand": "G:4963",
+  "kind": "main",
+  "n": 17,
+  "nn_left": true
+ },
+ {
+  "q": "G:8814",
+  "nn": "G:6052",
+  "rand": "G:217704",
+  "kind": "main",
+  "n": 18,
+  "nn_left": false
+ }
+]

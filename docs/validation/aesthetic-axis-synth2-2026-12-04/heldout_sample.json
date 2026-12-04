@@ -1,0 +1,639 @@
+{
+ "constructivist": [
+  {
+   "id": "6529",
+   "artist": "Gustav Klutsis, Sergei Senkin",
+   "title": "First of May - Day of the International Proletarian Solidari",
+   "date": "1930",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxNjk4NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=bb404e6aafb8dc9e",
+   "url": "https://www.moma.org/collection/works/6529",
+   "new_designer": false
+  },
+  {
+   "id": "4825",
+   "artist": "Yakov Ruklevsky, Georgii Stenberg, Vladimir Stenberg",
+   "title": "Parizhanka",
+   "date": "1927",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzYyMSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=481b0b8a63b22f1a",
+   "url": "https://www.moma.org/collection/works/4825",
+   "new_designer": false
+  },
+  {
+   "id": "6503",
+   "artist": "Gustav Klutsis",
+   "title": "Under the Banner of Lenin - Socialist Construction",
+   "date": "1930",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxNjk4MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=326021d998f17788",
+   "url": "https://www.moma.org/collection/works/6503",
+   "new_designer": false
+  },
+  {
+   "id": "118978",
+   "artist": "Frederick Kiesler, El Lissitzky, Hans Richter, Werner Graeff, Ludwig Mies van der Rohe",
+   "title": "G: Material zur elementaren Gestaltung (Material for Element",
+   "date": "1923",
+   "img": "https://www.moma.org/media/W1siZiIsIjE4MjIxMCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=3ecc25156c9905ba",
+   "url": "https://www.moma.org/collection/works/118978",
+   "new_designer": false
+  },
+  {
+   "id": "220950",
+   "artist": "Nikolai Prusakov",
+   "title": "Poster for the film Five Minutes (Piat’ minut) directed by A",
+   "date": "1929",
+   "img": "https://www.moma.org/media/W1siZiIsIjQ0ODM3OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=e3492e0eb5c778ed",
+   "url": "https://www.moma.org/collection/works/220950",
+   "new_designer": false
+  },
+  {
+   "id": "6487",
+   "artist": "Gustav Klutsis",
+   "title": "Let's Fulfill the Plan of Great Works",
+   "date": "1930",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTE1NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=2ff61a3690d3c08e",
+   "url": "https://www.moma.org/collection/works/6487",
+   "new_designer": false
+  },
+  {
+   "id": "7311",
+   "artist": "Vladimir Stenberg, Georgii Stenberg",
+   "title": "The Three Million Case",
+   "date": "1927",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzE4NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=e71dd605dc672a5a",
+   "url": "https://www.moma.org/collection/works/7311",
+   "new_designer": false
+  },
+  {
+   "id": "6458",
+   "artist": "El Lissitzky",
+   "title": "USSR Russische Ausstellung",
+   "date": "1929",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTE0NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=9eb48d53918af07e",
+   "url": "https://www.moma.org/collection/works/6458",
+   "new_designer": false
+  },
+  {
+   "id": "220985",
+   "artist": "Aleksandr Rodchenko",
+   "title": "1905—October: Soviets of the Workers’ Deputies (1905—Oktiabr",
+   "date": "c.1926",
+   "img": "https://www.moma.org/media/W1siZiIsIjQ2NzMzOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=3ce95480741fb165",
+   "url": "https://www.moma.org/collection/works/220985",
+   "new_designer": false
+  },
+  {
+   "id": "6495",
+   "artist": "Sergei Senkin, Gustav Klutsis",
+   "title": "May Day. We Fight For: The Five-Year Plan. For the Bolshevik",
+   "date": "1931",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxNjk4MSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=c3068ae151a0237b",
+   "url": "https://www.moma.org/collection/works/6495",
+   "new_designer": false
+  },
+  {
+   "id": "7051",
+   "artist": "Georgii Stenberg, Vladimir Stenberg",
+   "title": "Scandal",
+   "date": "1928",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzY5OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=79668231c6dcee20",
+   "url": "https://www.moma.org/collection/works/7051",
+   "new_designer": false
+  },
+  {
+   "id": "6007",
+   "artist": "Vladimir Stenberg, Georgii Stenberg",
+   "title": "Pounded Cutlet (Poster for 1921 film At The Ringside, direct",
+   "date": "1927",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNjczNiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=5e4a7168e264d9f7",
+   "url": "https://www.moma.org/collection/works/6007",
+   "new_designer": false
+  }
+ ],
+ "swiss": [
+  {
+   "id": "6986",
+   "artist": "Armin Hofmann",
+   "title": "BN, Kunsthalle Basel, Willi Baumester, Ernst Wilhelm Nay",
+   "date": "1963",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxOTI5NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=148a9972f407ba4e",
+   "url": "https://www.moma.org/collection/works/6986",
+   "new_designer": false
+  },
+  {
+   "id": "5923",
+   "artist": "Josef Müller-Brockmann",
+   "title": "Überholem..? Im Zweifel nie! (Overtaking? When in doubt, nev",
+   "date": "1957",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzQ5OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=7a588661ca6119bb",
+   "url": "https://www.moma.org/collection/works/5923",
+   "new_designer": false
+  },
+  {
+   "id": "8777",
+   "artist": "Armin Hofmann",
+   "title": "Aus den Sammlungen des Gewerbe-Museums Basel",
+   "date": "1964",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDMyMiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=cb388bc4f50eb660",
+   "url": "https://www.moma.org/collection/works/8777",
+   "new_designer": false
+  },
+  {
+   "id": "8807",
+   "artist": "Josef Müller-Brockmann",
+   "title": "Konzerte der Tonhalle Gesellschaft Internationale Juni Festw",
+   "date": "1972",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDM1NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=73dc78f3948a6160",
+   "url": "https://www.moma.org/collection/works/8807",
+   "new_designer": false
+  },
+  {
+   "id": "6249",
+   "artist": "Josef Müller-Brockmann",
+   "title": "Concert (Rosbaud, Gieseking)",
+   "date": "1953",
+   "img": "https://www.moma.org/media/W1siZiIsIjU3ODk4MSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=c8e1be91ed85ea82",
+   "url": "https://www.moma.org/collection/works/6249",
+   "new_designer": false
+  },
+  {
+   "id": "7730",
+   "artist": "Armin Hofmann",
+   "title": "La Suisse a L'Epoque Romaine, Exposition, Les tresors des mu",
+   "date": "1957",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMTM5MCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b37c2eeeea7d2fbc",
+   "url": "https://www.moma.org/collection/works/7730",
+   "new_designer": false
+  },
+  {
+   "id": "7417",
+   "artist": "Karl Gerstner",
+   "title": "Ins Gesicht Geschrieben: Braun SM3",
+   "date": "1960",
+   "img": "https://www.moma.org/media/W1siZiIsIjU3OTAxNyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=70da02d7ddeb9a9e",
+   "url": "https://www.moma.org/collection/works/7417",
+   "new_designer": false
+  }
+ ],
+ "plakatstil_deco": [
+  {
+   "id": "7541",
+   "artist": "Ludwig Hohlwein",
+   "title": "Max Zechbauer. K. Hofl",
+   "date": "1909",
+   "img": "https://www.moma.org/media/W1siZiIsIjIwOTA4NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=031c8318faa0949c",
+   "url": "https://www.moma.org/collection/works/7541",
+   "new_designer": false
+  },
+  {
+   "id": "6124",
+   "artist": "Jean Carlu",
+   "title": "Fly to Europe, Pan American",
+   "date": "1949",
+   "img": "https://www.moma.org/media/W1siZiIsIjU2ODk2MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=2ad61f67833e4c38",
+   "url": "https://www.moma.org/collection/works/6124",
+   "new_designer": true
+  },
+  {
+   "id": "6691",
+   "artist": "Ludwig Hohlwein",
+   "title": "Wolff & Co",
+   "date": "1912",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNDExNyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=957ce3d0abb05cff",
+   "url": "https://www.moma.org/collection/works/6691",
+   "new_designer": false
+  },
+  {
+   "id": "6667",
+   "artist": "Ludwig Hohlwein",
+   "title": "Marco-Polo-Tee",
+   "date": "1910",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTMwMCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=22d98e4016b19725",
+   "url": "https://www.moma.org/collection/works/6667",
+   "new_designer": false
+  },
+  {
+   "id": "6050",
+   "artist": "A. M. Cassandre",
+   "title": "Wagons Lits Cook",
+   "date": "1933",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMDk2NyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=29c20461cf563953",
+   "url": "https://www.moma.org/collection/works/6050",
+   "new_designer": false
+  },
+  {
+   "id": "6326",
+   "artist": "A. M. Cassandre",
+   "title": "Italia-Cosulich, Lloyd Triestino-Adria",
+   "date": "c.1935",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxNzUxMiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a9e9f7bc5151c86d",
+   "url": "https://www.moma.org/collection/works/6326",
+   "new_designer": false
+  },
+  {
+   "id": "5030",
+   "artist": "Jean Carlu",
+   "title": "America's Answer - Production",
+   "date": "1942",
+   "img": "https://www.moma.org/media/W1siZiIsIjU4OTE3OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=57ee0f9381b8c3d4",
+   "url": "https://www.moma.org/collection/works/5030",
+   "new_designer": true
+  },
+  {
+   "id": "5133",
+   "artist": "Jean Carlu",
+   "title": "America's Answer! Production",
+   "date": "1942",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxOTU0OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=e3f9c257a5b95407",
+   "url": "https://www.moma.org/collection/works/5133",
+   "new_designer": true
+  },
+  {
+   "id": "7152",
+   "artist": "A. M. Cassandre",
+   "title": "NEderlandsche NYverheidsten TOonstelling",
+   "date": "1928",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTQ3OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=76cc7be3c1f4f1e6",
+   "url": "https://www.moma.org/collection/works/7152",
+   "new_designer": false
+  },
+  {
+   "id": "4995",
+   "artist": "Paul Colin",
+   "title": "Tabarin",
+   "date": "1928",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxNzU5MCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=03150593c4827ccd",
+   "url": "https://www.moma.org/collection/works/4995",
+   "new_designer": false
+  },
+  {
+   "id": "7507",
+   "artist": "Lucian Bernhard",
+   "title": "Das ist der Weg zum Frieden—die Feinde wollen es so! Darum z",
+   "date": "c. 1917",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTYzOSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=e47f6e9bbf8052f7",
+   "url": "https://www.moma.org/collection/works/7507",
+   "new_designer": false
+  },
+  {
+   "id": "7634",
+   "artist": "Lucian Bernhard",
+   "title": "Das neue Reich, Die neue Reichsleitung",
+   "date": "1919-23",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMTQ3NyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=7c8e4186176bda31",
+   "url": "https://www.moma.org/collection/works/7634",
+   "new_designer": false
+  }
+ ],
+ "japanese": [
+  {
+   "id": "7301",
+   "artist": "Koichi Sato",
+   "title": "Sakurahime Azuma Bunsho",
+   "date": "1976",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMDM4NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=8ab864b5b724faac",
+   "url": "https://www.moma.org/collection/works/7301",
+   "new_designer": false
+  },
+  {
+   "id": "7788",
+   "artist": "Ikko Tanaka",
+   "title": "Morisawa & Co",
+   "date": "1986",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzIyNCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=492a01203210b1ef",
+   "url": "https://www.moma.org/collection/works/7788",
+   "new_designer": false
+  },
+  {
+   "id": "190253",
+   "artist": "Koichi Sato",
+   "title": "Jen Genet/ Le Balcon",
+   "date": "1982",
+   "img": "https://www.moma.org/media/W1siZiIsIjU3Njg2NyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=543b5ff765e542ef",
+   "url": "https://www.moma.org/collection/works/190253",
+   "new_designer": false
+  },
+  {
+   "id": "5364",
+   "artist": "Yusaku Kamekura",
+   "title": "Hiroshima Appeals",
+   "date": "1983",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMDQ5OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a332054f0050121c",
+   "url": "https://www.moma.org/collection/works/5364",
+   "new_designer": false
+  },
+  {
+   "id": "8811",
+   "artist": "Kazumasa Nagai",
+   "title": "The Cell",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDM1OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a833f953ac63f12c",
+   "url": "https://www.moma.org/collection/works/8811",
+   "new_designer": false
+  },
+  {
+   "id": "8816",
+   "artist": "Kazumasa Nagai",
+   "title": "Kazumasa Nagai Exhibition at Imabashi Gallery",
+   "date": "1969",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDM2MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=2e083c26a0d34491",
+   "url": "https://www.moma.org/collection/works/8816",
+   "new_designer": false
+  },
+  {
+   "id": "7170",
+   "artist": "Shigeo Fukuda",
+   "title": "No More",
+   "date": "1968",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzE1OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=0d90604a6ae2b779",
+   "url": "https://www.moma.org/collection/works/7170",
+   "new_designer": false
+  },
+  {
+   "id": "5510",
+   "artist": "Koichi Sato",
+   "title": "Urban Design Seminar, Twenty-first Century Urban Design",
+   "date": "1992",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzQ1NiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=875916ac895359c1",
+   "url": "https://www.moma.org/collection/works/5510",
+   "new_designer": false
+  },
+  {
+   "id": "6066",
+   "artist": "Ikko Tanaka",
+   "title": "Poster Nippon 1955-'72, Japanese Posters by Screen Process",
+   "date": "1972",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMDkwMyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=81f2025538863572",
+   "url": "https://www.moma.org/collection/works/6066",
+   "new_designer": false
+  },
+  {
+   "id": "8214",
+   "artist": "Ikko Tanaka",
+   "title": "Hanae Mori",
+   "date": "1977",
+   "img": "https://www.moma.org/media/W1siZiIsIjU3Njg1MCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=f39028e3e45c5da3",
+   "url": "https://www.moma.org/collection/works/8214",
+   "new_designer": false
+  },
+  {
+   "id": "8812",
+   "artist": "Kazumasa Nagai",
+   "title": "Kazumasa Nagai One-Man Show at Imabashi Gallery",
+   "date": "1968",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDM1OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=2eeda159a64d8e3c",
+   "url": "https://www.moma.org/collection/works/8812",
+   "new_designer": false
+  },
+  {
+   "id": "7779",
+   "artist": "Takenobu Igarashi",
+   "title": "Noh",
+   "date": "1981",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMTM5MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=47228e0b8e45b898",
+   "url": "https://www.moma.org/collection/works/7779",
+   "new_designer": false
+  }
+ ],
+ "newwave": [
+  {
+   "id": "86507",
+   "artist": "Wolfgang Weingart",
+   "title": "Typographic Process, Nr 5. Typography as (Painting)",
+   "date": "1971-1974",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDU5OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b29bb0fc9510ffbe",
+   "url": "https://www.moma.org/collection/works/86507",
+   "new_designer": false
+  },
+  {
+   "id": "86505",
+   "artist": "Wolfgang Weingart",
+   "title": "Typographic Process, Nr 3. Calender Text Structures",
+   "date": "1971-1972",
+   "img": "https://www.moma.org/media/W1siZiIsIjEyODczOSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=139813ce1ecf935a",
+   "url": "https://www.moma.org/collection/works/86505",
+   "new_designer": false
+  },
+  {
+   "id": "4981",
+   "artist": "April Greiman",
+   "title": "The Modern Poster, The Museum of Modern Art, New York",
+   "date": "1988",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMDIwMCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=3ecebec9305a1e1f",
+   "url": "https://www.moma.org/collection/works/4981",
+   "new_designer": false
+  }
+ ],
+ "psychedelic": [
+  {
+   "id": "8790",
+   "artist": "Bonnie Maclean",
+   "title": "Eric Burdon and the Animals, Mother Earth, Hour Glass",
+   "date": "1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjMzOTQ0NiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a5c33671e2133551",
+   "url": "https://www.moma.org/collection/works/8790",
+   "new_designer": false
+  },
+  {
+   "id": "5671",
+   "artist": "Victor Moscoso",
+   "title": "Rest in Levi's",
+   "date": "c.1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjU4MjA5OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b6a0058fa6171222",
+   "url": "https://www.moma.org/collection/works/5671",
+   "new_designer": false
+  },
+  {
+   "id": "5647",
+   "artist": "Victor Moscoso",
+   "title": "The Stockville Light Express Present: Death and Transfigurat",
+   "date": "1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjMzOTQ1NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b8977c0563452603",
+   "url": "https://www.moma.org/collection/works/5647",
+   "new_designer": false
+  },
+  {
+   "id": "8738",
+   "artist": "Victor Moscoso",
+   "title": "The Wildflower",
+   "date": "1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjMzOTQ0NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=98ea72055af4901e",
+   "url": "https://www.moma.org/collection/works/8738",
+   "new_designer": false
+  },
+  {
+   "id": "5583",
+   "artist": "Wes Wilson",
+   "title": "Grateful Dead, Junior Wells, Chicago Blues Band, and The Doo",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxOTYxOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=dd8b6df62a14dc27",
+   "url": "https://www.moma.org/collection/works/5583",
+   "new_designer": false
+  },
+  {
+   "id": "8898",
+   "artist": "Wes Wilson",
+   "title": "New Year Bash, 1966-67",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDQzNyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=8abdbf619b04ae8d",
+   "url": "https://www.moma.org/collection/works/8898",
+   "new_designer": false
+  },
+  {
+   "id": "8899",
+   "artist": "Wes Wilson",
+   "title": "Bill Graham Presents The New Generation and The Jaywalkers w",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDQzOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ba43a9048bf526bd",
+   "url": "https://www.moma.org/collection/works/8899",
+   "new_designer": false
+  }
+ ],
+ "polish": [
+  {
+   "id": "125425",
+   "artist": "Henryk Tomaszewski",
+   "title": "Juliusz Cezar (Poster for a Warsaw performance of the Shakes",
+   "date": "1971",
+   "img": "https://www.moma.org/media/W1siZiIsIjI5OTU4NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=5556bd9143b1edf0",
+   "url": "https://www.moma.org/collection/works/125425",
+   "new_designer": false
+  },
+  {
+   "id": "6953",
+   "artist": "Franciszek Starowieyski",
+   "title": "Upior z Morrisville (The Phantom of Morrisville) (Poster for",
+   "date": "1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNDEzNSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=dffae55bc462d434",
+   "url": "https://www.moma.org/collection/works/6953",
+   "new_designer": false
+  },
+  {
+   "id": "8855",
+   "artist": "Henryk Tomaszewski",
+   "title": "Varsovie 1975, Théâter des Nations, Entrée",
+   "date": "1975",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDQxMCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=4b70745b361ad2f1",
+   "url": "https://www.moma.org/collection/works/8855",
+   "new_designer": false
+  },
+  {
+   "id": "7056",
+   "artist": "Franciszek Starowieyski",
+   "title": "Mickiewicz Dziady",
+   "date": "1984",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNjc3MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=77edcfe36fba50c3",
+   "url": "https://www.moma.org/collection/works/7056",
+   "new_designer": false
+  },
+  {
+   "id": "125419",
+   "artist": "Jan Lenica",
+   "title": "Repulsion (Poster for British thriller directed by Roman Pol",
+   "date": "1965",
+   "img": "https://www.moma.org/media/W1siZiIsIjI5OTU4MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=be6edc1e11586f6e",
+   "url": "https://www.moma.org/collection/works/125419",
+   "new_designer": false
+  },
+  {
+   "id": "6464",
+   "artist": "Franciszek Starowieyski",
+   "title": "Lulu (Poster for production of Alban Berg's opera in Bonn, G",
+   "date": "1980",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNDA2MSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=f7709ba6d322c200",
+   "url": "https://www.moma.org/collection/works/6464",
+   "new_designer": false
+  },
+  {
+   "id": "7203",
+   "artist": "Jan Lenica",
+   "title": "Wozzeck (Poster for Warsaw production of the 1914-22 opera b",
+   "date": "1964",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzE3MCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=9f53e159fa526b5f",
+   "url": "https://www.moma.org/collection/works/7203",
+   "new_designer": false
+  },
+  {
+   "id": "125420",
+   "artist": "Jan Lenica",
+   "title": "Cul-de-sac (Poster for British comedy thriller directed by R",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjMwMTcwMSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=552c4e0a8893b6dc",
+   "url": "https://www.moma.org/collection/works/125420",
+   "new_designer": false
+  },
+  {
+   "id": "5959",
+   "artist": "Henryk Tomaszewski",
+   "title": "Jan August Kisielewski Karykatury",
+   "date": "1978",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzk4NiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=f5c61d4f6a6cae85",
+   "url": "https://www.moma.org/collection/works/5959",
+   "new_designer": false
+  },
+  {
+   "id": "8804",
+   "artist": "Jan Młodożeniec",
+   "title": "Czekajac na zycie (Poor Cow) (Poster for the 1967 British fi",
+   "date": "1969",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDM1MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=abe77aec0a9f94f3",
+   "url": "https://www.moma.org/collection/works/8804",
+   "new_designer": false
+  },
+  {
+   "id": "5918",
+   "artist": "Jan Młodożeniec",
+   "title": "Kopciuszek",
+   "date": "Unknown",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyNzk4MCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=058ac2dcf92b6069",
+   "url": "https://www.moma.org/collection/works/5918",
+   "new_designer": false
+  },
+  {
+   "id": "8873",
+   "artist": "Jerzy Flisak",
+   "title": "Jak Rozpetalem Druga Wojne Swiatowa, Czesc I: Ucieczka (How ",
+   "date": "1969",
+   "img": "https://www.moma.org/media/W1siZiIsIjUzMDQyNCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=2dd36ccd2d0115b8",
+   "url": "https://www.moma.org/collection/works/8873",
+   "new_designer": true
+  }
+ ],
+ "pushpin": [
+  {
+   "id": "6462",
+   "artist": "Milton Glaser",
+   "title": "Mahalia Jackson (Poster for an Easter Sunday concert at Linc",
+   "date": "1967",
+   "img": "https://www.moma.org/media/W1siZiIsIjUxOTQzOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=671fd921ad3032cd",
+   "url": "https://www.moma.org/collection/works/6462",
+   "new_designer": false
+  },
+  {
+   "id": "5970",
+   "artist": "Milton Glaser",
+   "title": "Newport Jazz Festival New York, 1954-1978 25 Summers of Jazz",
+   "date": "1978",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMDg5NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=89312417f7ee2038",
+   "url": "https://www.moma.org/collection/works/5970",
+   "new_designer": false
+  },
+  {
+   "id": "7973",
+   "artist": "Milton Glaser",
+   "title": "The Sound is WOR-FM 98.7",
+   "date": "1966",
+   "img": "https://www.moma.org/media/W1siZiIsIjIxMTg0MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a543d88226434996",
+   "url": "https://www.moma.org/collection/works/7973",
+   "new_designer": false
+  },
+  {
+   "id": "6624",
+   "artist": "Seymour Chwast",
+   "title": "With a Song in my Art: The Musical Image",
+   "date": "1976",
+   "img": "https://www.moma.org/media/W1siZiIsIjUyMTQ1MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=7f404ecfd2d308df",
+   "url": "https://www.moma.org/collection/works/6624",
+   "new_designer": false
+  }
+ ]
+}

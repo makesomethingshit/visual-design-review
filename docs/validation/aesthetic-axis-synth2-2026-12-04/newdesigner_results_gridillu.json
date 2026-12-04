@@ -1,0 +1,456 @@
+{
+ "constructivist": {
+  "n_pos": 10,
+  "auc": 0.916
+ },
+ "japanese": {
+  "n_pos": 12,
+  "auc": 0.707
+ },
+ "newwave": {
+  "n_pos": 1,
+  "auc": 0.932
+ },
+ "plakatstil_deco": {
+  "n_pos": 12,
+  "auc": 0.566
+ },
+ "polish": {
+  "n_pos": 12,
+  "auc": 0.517
+ },
+ "psychedelic": {
+  "n_pos": 1,
+  "auc": 0.966
+ },
+ "pushpin": {
+  "n_pos": 0,
+  "auc": null
+ },
+ "swiss": {
+  "n_pos": 12,
+  "auc": 0.814
+ },
+ "top1": 0.4,
+ "top1_perm_p": 0.0,
+ "n": 60,
+ "confusion": {
+  "constructivist->constructivist": 6,
+  "constructivist->polish": 3,
+  "constructivist->pushpin": 1,
+  "japanese->japanese": 1,
+  "japanese->newwave": 3,
+  "japanese->polish": 2,
+  "japanese->psychedelic": 1,
+  "japanese->pushpin": 3,
+  "japanese->swiss": 2,
+  "newwave->newwave": 1,
+  "plakatstil_deco->constructivist": 1,
+  "plakatstil_deco->newwave": 1,
+  "plakatstil_deco->plakatstil_deco": 2,
+  "plakatstil_deco->polish": 2,
+  "plakatstil_deco->pushpin": 5,
+  "plakatstil_deco->swiss": 1,
+  "polish->japanese": 4,
+  "polish->polish": 4,
+  "polish->psychedelic": 1,
+  "polish->pushpin": 2,
+  "polish->swiss": 1,
+  "psychedelic->psychedelic": 1,
+  "swiss->constructivist": 1,
+  "swiss->plakatstil_deco": 1,
+  "swiss->pushpin": 1,
+  "swiss->swiss": 9
+ },
+ "top1_seen_designer": NaN,
+ "n_seen": 0,
+ "new_designer": [
+  {
+   "id": "220943",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "7321",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "217708",
+   "true": "constructivist",
+   "pred": "pushpin",
+   "rank_true": 3
+  },
+  {
+   "id": "280243",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "220946",
+   "true": "constructivist",
+   "pred": "polish",
+   "rank_true": 2
+  },
+  {
+   "id": "6209",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "218646",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "217739",
+   "true": "constructivist",
+   "pred": "polish",
+   "rank_true": 5
+  },
+  {
+   "id": "217694",
+   "true": "constructivist",
+   "pred": "polish",
+   "rank_true": 2
+  },
+  {
+   "id": "218645",
+   "true": "constructivist",
+   "pred": "constructivist",
+   "rank_true": 1
+  },
+  {
+   "id": "5121",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "7197",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "218734",
+   "true": "swiss",
+   "pred": "pushpin",
+   "rank_true": 7
+  },
+  {
+   "id": "6284",
+   "true": "swiss",
+   "pred": "plakatstil_deco",
+   "rank_true": 7
+  },
+  {
+   "id": "6343",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "6861",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "8829",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "6428",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "8809",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "7916",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "6093",
+   "true": "swiss",
+   "pred": "swiss",
+   "rank_true": 1
+  },
+  {
+   "id": "6716",
+   "true": "swiss",
+   "pred": "constructivist",
+   "rank_true": 7
+  },
+  {
+   "id": "7886",
+   "true": "plakatstil_deco",
+   "pred": "constructivist",
+   "rank_true": 6
+  },
+  {
+   "id": "6872",
+   "true": "plakatstil_deco",
+   "pred": "plakatstil_deco",
+   "rank_true": 1
+  },
+  {
+   "id": "5660",
+   "true": "plakatstil_deco",
+   "pred": "pushpin",
+   "rank_true": 3
+  },
+  {
+   "id": "5661",
+   "true": "plakatstil_deco",
+   "pred": "pushpin",
+   "rank_true": 5
+  },
+  {
+   "id": "167007",
+   "true": "plakatstil_deco",
+   "pred": "polish",
+   "rank_true": 3
+  },
+  {
+   "id": "421858",
+   "true": "plakatstil_deco",
+   "pred": "swiss",
+   "rank_true": 6
+  },
+  {
+   "id": "8288",
+   "true": "plakatstil_deco",
+   "pred": "newwave",
+   "rank_true": 2
+  },
+  {
+   "id": "6297",
+   "true": "plakatstil_deco",
+   "pred": "polish",
+   "rank_true": 2
+  },
+  {
+   "id": "7112",
+   "true": "plakatstil_deco",
+   "pred": "pushpin",
+   "rank_true": 5
+  },
+  {
+   "id": "6622",
+   "true": "plakatstil_deco",
+   "pred": "pushpin",
+   "rank_true": 2
+  },
+  {
+   "id": "6618",
+   "true": "plakatstil_deco",
+   "pred": "pushpin",
+   "rank_true": 5
+  },
+  {
+   "id": "6311",
+   "true": "plakatstil_deco",
+   "pred": "plakatstil_deco",
+   "rank_true": 1
+  },
+  {
+   "id": "190168",
+   "true": "japanese",
+   "pred": "polish",
+   "rank_true": 5
+  },
+  {
+   "id": "7230",
+   "true": "japanese",
+   "pred": "pushpin",
+   "rank_true": 2
+  },
+  {
+   "id": "5013",
+   "true": "japanese",
+   "pred": "newwave",
+   "rank_true": 3
+  },
+  {
+   "id": "8302",
+   "true": "japanese",
+   "pred": "pushpin",
+   "rank_true": 3
+  },
+  {
+   "id": "192363",
+   "true": "japanese",
+   "pred": "swiss",
+   "rank_true": 5
+  },
+  {
+   "id": "192361",
+   "true": "japanese",
+   "pred": "swiss",
+   "rank_true": 4
+  },
+  {
+   "id": "69989",
+   "true": "japanese",
+   "pred": "japanese",
+   "rank_true": 1
+  },
+  {
+   "id": "5008",
+   "true": "japanese",
+   "pred": "newwave",
+   "rank_true": 2
+  },
+  {
+   "id": "8819",
+   "true": "japanese",
+   "pred": "pushpin",
+   "rank_true": 3
+  },
+  {
+   "id": "7858",
+   "true": "japanese",
+   "pred": "polish",
+   "rank_true": 8
+  },
+  {
+   "id": "7317",
+   "true": "japanese",
+   "pred": "psychedelic",
+   "rank_true": 5
+  },
+  {
+   "id": "8384",
+   "true": "japanese",
+   "pred": "newwave",
+   "rank_true": 5
+  },
+  {
+   "id": "5993",
+   "true": "newwave",
+   "pred": "newwave",
+   "rank_true": 1
+  },
+  {
+   "id": "7832",
+   "true": "polish",
+   "pred": "pushpin",
+   "rank_true": 7
+  },
+  {
+   "id": "6715",
+   "true": "polish",
+   "pred": "psychedelic",
+   "rank_true": 3
+  },
+  {
+   "id": "5191",
+   "true": "polish",
+   "pred": "japanese",
+   "rank_true": 5
+  },
+  {
+   "id": "6215",
+   "true": "polish",
+   "pred": "polish",
+   "rank_true": 1
+  },
+  {
+   "id": "5931",
+   "true": "polish",
+   "pred": "japanese",
+   "rank_true": 3
+  },
+  {
+   "id": "8731",
+   "true": "polish",
+   "pred": "japanese",
+   "rank_true": 2
+  },
+  {
+   "id": "139592",
+   "true": "polish",
+   "pred": "japanese",
+   "rank_true": 4
+  },
+  {
+   "id": "7340",
+   "true": "polish",
+   "pred": "polish",
+   "rank_true": 1
+  },
+  {
+   "id": "122664",
+   "true": "polish",
+   "pred": "polish",
+   "rank_true": 1
+  },
+  {
+   "id": "8360",
+   "true": "polish",
+   "pred": "swiss",
+   "rank_true": 4
+  },
+  {
+   "id": "8340",
+   "true": "polish",
+   "pred": "polish",
+   "rank_true": 1
+  },
+  {
+   "id": "139593",
+   "true": "polish",
+   "pred": "pushpin",
+   "rank_true": 7
+  },
+  {
+   "id": "7289",
+   "true": "psychedelic",
+   "pred": "psychedelic",
+   "rank_true": 1
+  }
+ ],
+ "perm_designer": {
+  "constructivist": {
+   "n_pos": 10,
+   "auc": 0.916,
+   "p": 0.0
+  },
+  "japanese": {
+   "n_pos": 12,
+   "auc": 0.707,
+   "p": 0.029
+  },
+  "plakatstil_deco": {
+   "n_pos": 12,
+   "auc": 0.566,
+   "p": 0.251
+  },
+  "polish": {
+   "n_pos": 12,
+   "auc": 0.517,
+   "p": 0.4515
+  },
+  "swiss": {
+   "n_pos": 12,
+   "auc": 0.814,
+   "p": 0.002
+  }
+ }
+}

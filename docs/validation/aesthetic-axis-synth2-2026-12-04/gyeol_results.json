@@ -1,0 +1,53 @@
+{
+ "saleh_knn": 0.175,
+ "colorhist_only_knn": 0.173,
+ "hog_only_knn": 0.114,
+ "K_warm": {
+  "H": 19.7,
+  "p": 0.006162539154614511,
+  "means": {
+   "constructivist": 0.9,
+   "japanese": 0.41,
+   "newwave": 0.58,
+   "plakatstil_deco": 0.65,
+   "polish": 0.47,
+   "psychedelic": 0.45,
+   "pushpin": 0.54,
+   "swiss": 0.48
+  }
+ },
+ "K_soft": {
+  "H": 24.7,
+  "p": 0.0008601819249147944,
+  "means": {
+   "constructivist": 0.42,
+   "japanese": 0.45,
+   "newwave": 0.76,
+   "plakatstil_deco": 0.51,
+   "polish": 0.48,
+   "psychedelic": 0.53,
+   "pushpin": 0.7,
+   "swiss": 0.44
+  }
+ },
+ "K_clear": {
+  "H": 17.9,
+  "p": 0.012225055353049482,
+  "means": {
+   "constructivist": 0.4,
+   "japanese": 0.36,
+   "newwave": 0.18,
+   "plakatstil_deco": 0.32,
+   "polish": 0.44,
+   "psychedelic": 0.53,
+   "pushpin": 0.23,
+   "swiss": 0.24
+  }
+ },
+ "kobayashi3_knn": 0.214,
+ "judge_saleh": 14,
+ "judge_colorhist": 15,
+ "judge_hog": 15,
+ "judge_kobayashi3": 12,
+ "judge_cases": 19
+}

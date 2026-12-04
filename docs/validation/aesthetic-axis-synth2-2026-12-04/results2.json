@@ -1,0 +1,133 @@
+{
+ "curve": {
+  "C_e": {
+   "n": 400,
+   "rho": 0.938,
+   "beta_target": 0.934,
+   "beta": {
+    "rot": 0.035,
+    "tone": -0.032,
+    "sat": 0.016,
+    "text": -0.09
+   },
+   "passed": true
+  },
+  "C_e0": {
+   "n": 400,
+   "rho": 0.946,
+   "beta_target": 0.944,
+   "beta": {
+    "rot": 0.029,
+    "tone": 0.036,
+    "sat": -0.054,
+    "text": -0.055
+   },
+   "passed": true
+  },
+  "C_f": {
+   "n": 400,
+   "rho": 0.58,
+   "beta_target": 0.596,
+   "beta": {
+    "rot": 0.062,
+    "tone": -1.018,
+    "sat": 0.427,
+    "text": -0.062
+   },
+   "passed": false
+  },
+  "C_g": {
+   "n": 400,
+   "rho": 0.584,
+   "beta_target": 0.595,
+   "beta": {
+    "rot": 0.06,
+    "tone": -1.028,
+    "sat": 0.415,
+    "text": -0.054
+   },
+   "passed": false
+  },
+  "C_b": {
+   "n": 400,
+   "rho": 0.745,
+   "beta_target": 0.688,
+   "beta": {
+    "rot": 0.771,
+    "tone": 0.329,
+    "sat": -0.209,
+    "text": 0.019
+   },
+   "passed": false
+  },
+  "P_a": {
+   "n": 400,
+   "rho": -0.081,
+   "beta_target": -0.023,
+   "beta": {
+    "rot": 0.061,
+    "tone": 1.881,
+    "sat": 0.289,
+    "text": 0.026
+   },
+   "passed": false
+  }
+ },
+ "module": {
+  "M_e": {
+   "n": 400,
+   "rho": -0.843,
+   "beta_target": -0.828,
+   "beta": {
+    "sizevar": -0.147,
+    "text": -0.489,
+    "sat": 0.05
+   },
+   "passed": false
+  },
+  "M_g": {
+   "n": 400,
+   "rho": -0.838,
+   "beta_target": -0.824,
+   "beta": {
+    "sizevar": -0.266,
+    "text": -0.403,
+    "sat": 0.263
+   },
+   "passed": false
+  },
+  "M_h": {
+   "n": 400,
+   "rho": -0.857,
+   "beta_target": -0.824,
+   "beta": {
+    "sizevar": -0.277,
+    "text": -0.464,
+    "sat": 0.104
+   },
+   "passed": false
+  },
+  "M_i": {
+   "n": 400,
+   "rho": -0.843,
+   "beta_target": -0.827,
+   "beta": {
+    "sizevar": -0.129,
+    "text": -0.474,
+    "sat": 0.057
+   },
+   "passed": false
+  },
+  "u5_box": {
+   "n": 400,
+   "rho": -0.167,
+   "beta_target": -0.09,
+   "beta": {
+    "sizevar": -1.116,
+    "text": 1.317,
+    "sat": 0.096
+   },
+   "passed": false
+  }
+ }
+}
