@@ -39,7 +39,7 @@ def one(pid):
     v.update({k: x for k, x in relation.measure(ENG, im, text_run.measure).items() if k.startswith("R_")})
     import deep_run
     z, emb = deep_run.one(im)
-    if SETN == "posters2026": v["_emb"] = [round(float(e), 5) for e in emb]
+    if SETN in ("posters2026", "posters2026b"): v["_emb"] = [round(float(e), 5) for e in emb]
     v.update(Z_person=z["Z_person"], Z_obj=z["Z_obj"], Z_photo=z["Z_photo"])
     _, _, kk = gyeol_run.feats(im); v.update(kk)
     # typeface: boxes at 1400px from the same OCR pass
