@@ -1,0 +1,74 @@
+{
+ "grain": {
+  "auc": 1.0,
+  "thr": 2.2472,
+  "worst_fpr": [
+   "none",
+   0.0
+  ],
+  "passed": true
+ },
+ "grad": {
+  "auc": 0.967,
+  "thr": 0.0158,
+  "worst_fpr": [
+   "none",
+   0.0
+  ],
+  "passed": true
+ },
+ "dot": {
+  "auc": 1.0,
+  "thr": 23.1914,
+  "worst_fpr": [
+   "none",
+   0.0
+  ],
+  "passed": true
+ },
+ "chrome": {
+  "auc": 1.0,
+  "thr": 0.0113,
+  "worst_fpr": [
+   "duo",
+   0.03
+  ],
+  "passed": true
+ },
+ "pixel": {
+  "auc": 1.0,
+  "thr": 4.7867,
+  "worst_fpr": [
+   "none",
+   0.0
+  ],
+  "passed": true
+ },
+ "duo": {
+  "auc": 1.0,
+  "thr": 0.2632,
+  "worst_fpr": [
+   "grain",
+   0.1
+  ],
+  "passed": true
+ },
+ "ink": {
+  "auc": 0.988,
+  "thr": 3.712,
+  "worst_fpr": [
+   "duo",
+   0.1
+  ],
+  "passed": true
+ },
+ "stretch": {
+  "auc": 0.989,
+  "thr": 0.6837,
+  "worst_fpr": [
+   "none",
+   0.0
+  ],
+  "passed": true
+ }
+}
