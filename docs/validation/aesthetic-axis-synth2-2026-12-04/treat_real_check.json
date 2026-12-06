@@ -1,0 +1,125 @@
+{
+ "grain": {
+  "top_prec": 0.42,
+  "rand_rate": 0.08,
+  "p": 0.0087,
+  "passed": false,
+  "labels_yes": [
+   2,
+   4,
+   12,
+   24,
+   25,
+   29,
+   30,
+   33,
+   36,
+   38,
+   45,
+   47
+  ]
+ },
+ "grad": {
+  "top_prec": 0.79,
+  "rand_rate": 0.0,
+  "p": 0.0,
+  "passed": true,
+  "labels_yes": [
+   1,
+   6,
+   7,
+   8,
+   9,
+   10,
+   14,
+   15,
+   17,
+   24,
+   26,
+   28,
+   32,
+   33,
+   34,
+   36,
+   38,
+   42,
+   45
+  ]
+ },
+ "dot": {
+  "top_prec": 0.17,
+  "rand_rate": 0.04,
+  "p": 0.1738,
+  "passed": false,
+  "labels_yes": [
+   7,
+   9,
+   11,
+   15,
+   30
+  ]
+ },
+ "chrome": {
+  "top_prec": 0.08,
+  "rand_rate": 0.0,
+  "p": 0.2447,
+  "passed": false,
+  "labels_yes": [
+   10,
+   36
+  ]
+ },
+ "pixel": {
+  "top_prec": 0.12,
+  "rand_rate": 0.04,
+  "p": 0.3043,
+  "passed": false,
+  "labels_yes": [
+   24,
+   29,
+   33,
+   37
+  ]
+ },
+ "duo": {
+  "top_prec": 0.21,
+  "rand_rate": 0.12,
+  "p": 0.3504,
+  "passed": false,
+  "labels_yes": [
+   0,
+   14,
+   24,
+   26,
+   27,
+   35,
+   42,
+   47
+  ]
+ },
+ "ink": {
+  "top_prec": 0.08,
+  "rand_rate": 0.08,
+  "p": 0.6957,
+  "passed": false,
+  "labels_yes": [
+   1,
+   5,
+   7,
+   43
+  ]
+ },
+ "stretch": {
+  "top_prec": 0.04,
+  "rand_rate": 0.17,
+  "p": 0.9752,
+  "passed": false,
+  "labels_yes": [
+   1,
+   21,
+   29,
+   35,
+   39
+  ]
+ }
+}
