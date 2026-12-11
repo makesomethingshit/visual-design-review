@@ -1,0 +1,622 @@
+{
+ "k1": {
+  "n": 39,
+  "makers": 24,
+  "top_maker": [
+   "기관:sac.or.kr",
+   6
+  ],
+  "top_share": 0.15,
+  "lomo_auc": 0.876,
+  "p": 0.005,
+  "verdict": "유행 후보",
+  "signature": [
+   [
+    "K_soft",
+    1.27,
+    0.99
+   ],
+   [
+    "D_b",
+    1.22,
+    1.0
+   ],
+   [
+    "U_a",
+    1.01,
+    1.0
+   ],
+   [
+    "C_e",
+    0.82,
+    0.99
+   ],
+   [
+    "T_scale",
+    0.52,
+    0.98
+   ],
+   [
+    "S_a",
+    -0.4,
+    0.94
+   ]
+  ],
+  "signature_all": [
+   [
+    "K_soft",
+    1.27,
+    0.99
+   ],
+   [
+    "D_b",
+    1.22,
+    1.0
+   ],
+   [
+    "U_a",
+    1.01,
+    1.0
+   ],
+   [
+    "C_e",
+    0.82,
+    0.99
+   ],
+   [
+    "T_scale",
+    0.52,
+    0.98
+   ],
+   [
+    "S_a",
+    -0.4,
+    0.94
+   ]
+  ],
+  "tags": [
+   [
+    "posters",
+    3
+   ],
+   [
+    "illustration",
+    3
+   ],
+   [
+    "t-shirts",
+    3
+   ],
+   [
+    "all caps",
+    3
+   ],
+   [
+    "french (language)",
+    3
+   ],
+   [
+    "programs",
+    2
+   ],
+   [
+    "music festivals",
+    2
+   ],
+   [
+    "identities",
+    2
+   ]
+  ]
+ },
+ "k2": {
+  "n": 16,
+  "makers": 16,
+  "top_maker": [
+   "Pioneer Works",
+   1
+  ],
+  "top_share": 0.06,
+  "lomo_auc": 0.986,
+  "p": 0.005,
+  "verdict": "유행 후보",
+  "signature": [
+   [
+    "T_area",
+    2.34,
+    1.0
+   ],
+   [
+    "Z_photo",
+    -1.42,
+    1.0
+   ],
+   [
+    "I_rough",
+    -1.24,
+    0.99
+   ],
+   [
+    "K_soft",
+    1.16,
+    0.99
+   ],
+   [
+    "O_a",
+    1.07,
+    1.0
+   ],
+   [
+    "C_e",
+    0.84,
+    0.94
+   ]
+  ],
+  "signature_all": [
+   [
+    "T_area",
+    2.34,
+    1.0
+   ],
+   [
+    "Z_photo",
+    -1.42,
+    1.0
+   ],
+   [
+    "I_rough",
+    -1.24,
+    0.99
+   ],
+   [
+    "K_soft",
+    1.16,
+    0.99
+   ],
+   [
+    "O_a",
+    1.07,
+    1.0
+   ],
+   [
+    "C_e",
+    0.84,
+    0.94
+   ]
+  ],
+  "tags": [
+   [
+    "poster series",
+    3
+   ],
+   [
+    "all caps",
+    3
+   ],
+   [
+    "multilingual",
+    2
+   ],
+   [
+    "english (language)",
+    2
+   ],
+   [
+    "typeface combinations",
+    2
+   ],
+   [
+    "posters",
+    2
+   ],
+   [
+    "center-aligned text",
+    2
+   ],
+   [
+    "german (language)",
+    2
+   ]
+  ]
+ },
+ "k3": {
+  "n": 5,
+  "makers": 3,
+  "top_maker": [
+   "기관:sac.or.kr",
+   3
+  ],
+  "top_share": 0.6,
+  "lomo_auc": 0.941,
+  "p": 0.01,
+  "verdict": "템플릿·관습",
+  "signature": [
+   [
+    "I_rough",
+    1.74,
+    0.81
+   ],
+   [
+    "K_soft",
+    1.39,
+    0.86
+   ],
+   [
+    "K_warm",
+    1.24,
+    0.86
+   ],
+   [
+    "D_a",
+    -0.96,
+    0.82
+   ]
+  ],
+  "signature_all": [
+   [
+    "I_rough",
+    1.74,
+    0.81
+   ],
+   [
+    "K_soft",
+    1.39,
+    0.86
+   ],
+   [
+    "K_warm",
+    1.24,
+    0.86
+   ],
+   [
+    "D_a",
+    -0.96,
+    0.82
+   ],
+   [
+    "T_area",
+    -0.46,
+    0.69
+   ],
+   [
+    "X_alpha",
+    0.45,
+    0.74
+   ]
+  ],
+  "tags": [
+   [
+    "sonospheres",
+    1
+   ],
+   [
+    "sound art",
+    1
+   ],
+   [
+    "summer camp space",
+    1
+   ],
+   [
+    "rote fabrik",
+    1
+   ],
+   [
+    "flyers",
+    1
+   ],
+   [
+    "black and white",
+    1
+   ],
+   [
+    "monospaced",
+    1
+   ],
+   [
+    "stacked glyphs",
+    1
+   ]
+  ]
+ },
+ "k4": {
+  "n": 9,
+  "makers": 5,
+  "top_maker": [
+   "기관:archive.ntck.or.kr",
+   5
+  ],
+  "top_share": 0.56,
+  "lomo_auc": 0.881,
+  "p": 0.005,
+  "verdict": "템플릿·관습",
+  "signature": [
+   [
+    "L_a",
+    1.86,
+    0.91
+   ],
+   [
+    "X_alpha",
+    0.88,
+    0.88
+   ],
+   [
+    "K_soft",
+    -0.83,
+    0.94
+   ],
+   [
+    "O_a",
+    0.77,
+    0.84
+   ]
+  ],
+  "signature_all": [
+   [
+    "L_a",
+    1.86,
+    0.91
+   ],
+   [
+    "Z_person",
+    -0.95,
+    0.78
+   ],
+   [
+    "X_alpha",
+    0.88,
+    0.88
+   ],
+   [
+    "Y_contrast",
+    0.84,
+    0.77
+   ],
+   [
+    "K_soft",
+    -0.83,
+    0.94
+   ],
+   [
+    "O_a",
+    0.77,
+    0.84
+   ]
+  ],
+  "tags": [
+   [
+    "punk",
+    1
+   ],
+   [
+    "hardcore punk",
+    1
+   ],
+   [
+    "concert & gig posters",
+    1
+   ],
+   [
+    "diy",
+    1
+   ],
+   [
+    "colored paper",
+    1
+   ],
+   [
+    "yellow and black",
+    1
+   ],
+   [
+    "all caps",
+    1
+   ],
+   [
+    "camellia sinensis",
+    1
+   ]
+  ]
+ },
+ "k5": {
+  "n": 21,
+  "makers": 6,
+  "top_maker": [
+   "기관:sac.or.kr",
+   16
+  ],
+  "top_share": 0.76,
+  "lomo_auc": 0.901,
+  "p": 0.005,
+  "verdict": "템플릿·관습",
+  "signature": [
+   [
+    "Z_person",
+    1.92,
+    0.96
+   ],
+   [
+    "X_alpha",
+    -1.08,
+    0.94
+   ],
+   [
+    "Y_terminal",
+    0.92,
+    0.81
+   ],
+   [
+    "K_clear",
+    -0.77,
+    0.83
+   ]
+  ],
+  "signature_all": [
+   [
+    "Z_person",
+    1.92,
+    0.96
+   ],
+   [
+    "X_alpha",
+    -1.08,
+    0.94
+   ],
+   [
+    "Y_terminal",
+    0.92,
+    0.81
+   ],
+   [
+    "D_a",
+    -0.84,
+    0.75
+   ],
+   [
+    "bleed",
+    0.8,
+    0.78
+   ],
+   [
+    "K_clear",
+    -0.77,
+    0.83
+   ]
+  ],
+  "tags": [
+   [
+    "poster series",
+    2
+   ],
+   [
+    "ballet",
+    1
+   ],
+   [
+    "ballett am rhein",
+    1
+   ],
+   [
+    "flat depth",
+    1
+   ],
+   [
+    "type integrated with image",
+    1
+   ],
+   [
+    "ragged right and left text",
+    1
+   ],
+   [
+    "one typeface",
+    1
+   ],
+   [
+    "contrasting sizes",
+    1
+   ]
+  ]
+ },
+ "k6": {
+  "n": 17,
+  "makers": 6,
+  "top_maker": [
+   "기관:sac.or.kr",
+   12
+  ],
+  "top_share": 0.71,
+  "lomo_auc": 0.865,
+  "p": 0.005,
+  "verdict": "템플릿·관습",
+  "signature": [
+   [
+    "Z_person",
+    1.34,
+    0.98
+   ],
+   [
+    "B_a",
+    1.24,
+    0.98
+   ],
+   [
+    "G_align",
+    -1.12,
+    0.88
+   ],
+   [
+    "T_scale",
+    1.11,
+    0.86
+   ]
+  ],
+  "signature_all": [
+   [
+    "Z_person",
+    1.34,
+    0.98
+   ],
+   [
+    "B_a",
+    1.24,
+    0.98
+   ],
+   [
+    "G_align",
+    -1.12,
+    0.88
+   ],
+   [
+    "T_scale",
+    1.11,
+    0.86
+   ],
+   [
+    "Y_weight",
+    -0.75,
+    0.72
+   ],
+   [
+    "U_a",
+    0.62,
+    0.7
+   ]
+  ],
+  "tags": [
+   [
+    "collage",
+    2
+   ],
+   [
+    "movie logos",
+    1
+   ],
+   [
+    "movie posters",
+    1
+   ],
+   [
+    "kids",
+    1
+   ],
+   [
+    "type on a curve",
+    1
+   ],
+   [
+    "croatian (language)",
+    1
+   ],
+   [
+    "websites",
+    1
+   ],
+   [
+    "mixed case",
+    1
+   ]
+  ]
+ }
+}

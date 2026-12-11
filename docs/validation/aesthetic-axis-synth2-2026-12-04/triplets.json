@@ -1,0 +1,278 @@
+{
+ "n_changed": 133,
+ "n_total": 133,
+ "trials": [
+  {
+   "q": "G:7830",
+   "new": "G:190198",
+   "old": "G:280245",
+   "kind": "main",
+   "n": 1,
+   "new_left": false
+  },
+  {
+   "q": "G:5475",
+   "new": "G:220939",
+   "old": "G:5409",
+   "kind": "main",
+   "n": 2,
+   "new_left": true
+  },
+  {
+   "q": "G:86506",
+   "new": "M:8839",
+   "old": "M:6937",
+   "kind": "main",
+   "n": 3,
+   "new_left": true
+  },
+  {
+   "q": "G:7369",
+   "new": "G:7531",
+   "old": "G:7307",
+   "kind": "main",
+   "n": 4,
+   "new_left": true
+  },
+  {
+   "q": "M:8739",
+   "new": "G:5662",
+   "old": "M:6937",
+   "kind": "main",
+   "n": 5,
+   "new_left": true
+  },
+  {
+   "q": "G:7251",
+   "new": "P:09-scher-noise",
+   "old": "G:220939",
+   "kind": "repeat",
+   "n": 6,
+   "new_left": false
+  },
+  {
+   "q": "G:8805",
+   "new": "G:5475",
+   "old": "M:4853",
+   "kind": "main",
+   "n": 7,
+   "new_left": false
+  },
+  {
+   "q": "G:156046",
+   "new": "G:190198",
+   "old": "G:6974",
+   "kind": "main",
+   "n": 8,
+   "new_left": true
+  },
+  {
+   "q": "G:8901",
+   "new": "M:8896",
+   "old": "M:8839",
+   "kind": "main",
+   "n": 9,
+   "new_left": false
+  },
+  {
+   "q": "M:451610",
+   "new": "G:217943",
+   "old": "P:09-scher-noise",
+   "kind": "main",
+   "n": 10,
+   "new_left": false
+  },
+  {
+   "q": "P:02-yokoo",
+   "new": "M:7085",
+   "old": "G:7776",
+   "kind": "main",
+   "n": 11,
+   "new_left": false
+  },
+  {
+   "q": "P:12-glaser-dylan",
+   "new": "G:7756",
+   "old": "G:125426",
+   "kind": "main",
+   "n": 12,
+   "new_left": true
+  },
+  {
+   "q": "M:5650",
+   "new": "G:8805",
+   "old": "G:6758",
+   "kind": "main",
+   "n": 13,
+   "new_left": false
+  },
+  {
+   "q": "P:13-sm-mmca2018",
+   "new": "P:09-scher-noise",
+   "old": "G:136002",
+   "kind": "main",
+   "n": 14,
+   "new_left": false
+  },
+  {
+   "q": "G:6014",
+   "new": "G:5409",
+   "old": "M:5462",
+   "kind": "main",
+   "n": 15,
+   "new_left": true
+  },
+  {
+   "q": "M:5323",
+   "new": "M:5462",
+   "old": "G:6014",
+   "kind": "main",
+   "n": 16,
+   "new_left": true
+  },
+  {
+   "q": "P:04-mb-tonhalle",
+   "new": "G:86504",
+   "old": "G:6666",
+   "kind": "main",
+   "n": 17,
+   "new_left": false
+  },
+  {
+   "q": "M:7085",
+   "new": "P:02-yokoo",
+   "old": "G:8364",
+   "kind": "main",
+   "n": 18,
+   "new_left": false
+  },
+  {
+   "q": "G:6946",
+   "new": "G:7787",
+   "old": "G:6758",
+   "kind": "main",
+   "n": 19,
+   "new_left": false
+  },
+  {
+   "q": "P:15-sm-kap2023",
+   "new": "M:6239",
+   "old": "G:6516",
+   "kind": "main",
+   "n": 20,
+   "new_left": true
+  },
+  {
+   "q": "G:8364",
+   "new": "G:7531",
+   "old": "G:217704",
+   "kind": "main",
+   "n": 21,
+   "new_left": false
+  },
+  {
+   "q": "G:8805",
+   "new": "G:5475",
+   "old": "M:4853",
+   "kind": "repeat",
+   "n": 22,
+   "new_left": false
+  },
+  {
+   "q": "P:09-scher-noise",
+   "new": "G:7251",
+   "old": "M:5462",
+   "kind": "main",
+   "n": 23,
+   "new_left": false
+  },
+  {
+   "q": "G:4999",
+   "new": "G:7787",
+   "old": "G:7531",
+   "kind": "main",
+   "n": 24,
+   "new_left": true
+  },
+  {
+   "q": "P:18-ep-pac-pcmf",
+   "new": "G:7776",
+   "old": "G:217943",
+   "kind": "main",
+   "n": 25,
+   "new_left": true
+  },
+  {
+   "q": "G:7227",
+   "new": "M:7177",
+   "old": "G:156046",
+   "kind": "main",
+   "n": 26,
+   "new_left": true
+  },
+  {
+   "q": "P:04-mb-tonhalle",
+   "new": "G:86504",
+   "old": "G:6666",
+   "kind": "repeat",
+   "n": 27,
+   "new_left": true
+  },
+  {
+   "q": "G:7251",
+   "new": "P:09-scher-noise",
+   "old": "G:220939",
+   "kind": "main",
+   "n": 28,
+   "new_left": false
+  },
+  {
+   "q": "M:8808",
+   "new": "G:7776",
+   "old": "M:8829",
+   "kind": "main",
+   "n": 29,
+   "new_left": false
+  },
+  {
+   "q": "P:14-sm-ungmang",
+   "new": "P:11-kamekura-tokyo",
+   "old": "G:197055",
+   "kind": "main",
+   "n": 30,
+   "new_left": true
+  },
+  {
+   "q": "G:8170",
+   "new": "G:5403",
+   "old": "G:6710",
+   "kind": "main",
+   "n": 31,
+   "new_left": false
+  },
+  {
+   "q": "G:5475",
+   "new": "G:220939",
+   "old": "G:5409",
+   "kind": "repeat",
+   "n": 32,
+   "new_left": true
+  },
+  {
+   "q": "G:6807",
+   "new": "M:8781",
+   "old": "P:01-tanaka",
+   "kind": "main",
+   "n": 33,
+   "new_left": false
+  },
+  {
+   "q": "G:5977",
+   "new": "G:6485",
+   "old": "G:6052",
+   "kind": "main",
+   "n": 34,
+   "new_left": true
+  }
+ ]
+}

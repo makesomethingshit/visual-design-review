@@ -1,0 +1,177 @@
+{
+ "curve": {
+  "C_e": {
+   "n": 400,
+   "rho": 0.839,
+   "beta_target": 0.777,
+   "beta": {
+    "rot": 0.113,
+    "photo": -0.79,
+    "sat": 0.029,
+    "text": -0.02
+   },
+   "passed": false
+  },
+  "C_e0": {
+   "n": 400,
+   "rho": 0.848,
+   "beta_target": 0.798,
+   "beta": {
+    "rot": 0.141,
+    "photo": -0.72,
+    "sat": -0.049,
+    "text": 0.028
+   },
+   "passed": false
+  },
+  "C_f": {
+   "n": 400,
+   "rho": 0.813,
+   "beta_target": 0.718,
+   "beta": {
+    "rot": 0.11,
+    "photo": -0.858,
+    "sat": 0.173,
+    "text": 0.019
+   },
+   "passed": false
+  },
+  "C_g": {
+   "n": 400,
+   "rho": 0.804,
+   "beta_target": 0.695,
+   "beta": {
+    "rot": 0.106,
+    "photo": -0.956,
+    "sat": 0.098,
+    "text": 0.016
+   },
+   "passed": false
+  },
+  "C_b": {
+   "n": 400,
+   "rho": 0.654,
+   "beta_target": 0.637,
+   "beta": {
+    "rot": 0.797,
+    "photo": -0.419,
+    "sat": -0.33,
+    "text": 0.157
+   },
+   "passed": false
+  },
+  "O_a": {
+   "n": 400,
+   "rho": -0.311,
+   "beta_target": -0.32,
+   "beta": {
+    "rot": -1.169,
+    "photo": 0.728,
+    "sat": 0.39,
+    "text": -0.175
+   },
+   "passed": false
+  },
+  "P_a": {
+   "n": 400,
+   "rho": -0.128,
+   "beta_target": -0.02,
+   "beta": {
+    "rot": 0.047,
+    "photo": 1.892,
+    "sat": 0.118,
+    "text": -0.006
+   },
+   "passed": false
+  }
+ },
+ "module": {
+  "M_d": {
+   "n": 400,
+   "rho": -0.626,
+   "beta_target": -0.648,
+   "beta": {
+    "sizevar": -0.024,
+    "text": -0.493,
+    "sat": -0.008
+   },
+   "passed": false
+  },
+  "M_e": {
+   "n": 400,
+   "rho": -0.812,
+   "beta_target": -0.78,
+   "beta": {
+    "sizevar": -0.191,
+    "text": -0.534,
+    "sat": 0.024
+   },
+   "passed": false
+  },
+  "M_f": {
+   "n": 400,
+   "rho": -0.639,
+   "beta_target": -0.67,
+   "beta": {
+    "sizevar": -0.096,
+    "text": -0.537,
+    "sat": 0.033
+   },
+   "passed": false
+  },
+  "M_g": {
+   "n": 400,
+   "rho": -0.818,
+   "beta_target": -0.783,
+   "beta": {
+    "sizevar": -0.101,
+    "text": -0.455,
+    "sat": 0.281
+   },
+   "passed": false
+  },
+  "u5_box": {
+   "n": 400,
+   "rho": -0.052,
+   "beta_target": -0.065,
+   "beta": {
+    "sizevar": -1.148,
+    "text": 1.242,
+    "sat": 0.022
+   },
+   "passed": false
+  }
+ },
+ "fill": {
+  "F_b": {
+   "n": 400,
+   "rho": -0.951,
+   "beta_target": -0.908,
+   "beta": {
+    "sat": 0.056,
+    "many": -0.019
+   },
+   "passed": true
+  },
+  "F_c": {
+   "n": 400,
+   "rho": -0.227,
+   "beta_target": -0.135,
+   "beta": {
+    "sat": -0.004,
+    "many": -1.065
+   },
+   "passed": false
+  },
+  "D_a": {
+   "n": 400,
+   "rho": -0.589,
+   "beta_target": -0.648,
+   "beta": {
+    "sat": -0.012,
+    "many": 1.338
+   },
+   "passed": false
+  }
+ }
+}

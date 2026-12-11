@@ -1,0 +1,250 @@
+{
+ "genre": {
+  "n": 834,
+  "counts": {
+   "공연": 472,
+   "디자인쪽": 178,
+   "전시": 184
+  },
+  "bal_acc": {
+   "a_tone": 0.456,
+   "b_hand": 0.482,
+   "c_both": 0.492
+  },
+  "ci": {
+   "a-b": [
+    -0.078,
+    0.024
+   ],
+   "c-b": [
+    -0.03,
+    0.049
+   ]
+  },
+  "ratio_a_over_b": 0.946
+ },
+ "A_white_minimal_type": {
+  "n": 26,
+  "auc": {
+   "a_tone": 0.861,
+   "b_hand": 0.935,
+   "c_both": 0.949
+  },
+  "ci": {
+   "a-b": [
+    -0.168,
+    -0.011
+   ],
+   "c-b": [
+    -0.011,
+    0.041
+   ]
+  },
+  "tone_signature": [
+   [
+    "L_mean",
+    2.21
+   ],
+   [
+    "L_contrast",
+    1.92
+   ],
+   [
+    "hue_cos",
+    1.37
+   ],
+   [
+    "tone_lt",
+    -1.31
+   ],
+   [
+    "tone_ltGy",
+    -1.13
+   ],
+   [
+    "tone_Bk",
+    -0.77
+   ],
+   [
+    "tone_dkg",
+    -0.68
+   ],
+   [
+    "tone_W",
+    -0.67
+   ]
+  ],
+  "profile": {
+   "tone_W": 0.591,
+   "tone_ltGy": 0.033,
+   "tone_mGy": 0.027,
+   "tone_dkGy": 0.015,
+   "tone_Bk": 0.096,
+   "tone_p": 0.027,
+   "tone_ltg": 0.003,
+   "tone_g": 0.001,
+   "tone_dkg": 0.003,
+   "tone_lt": 0.008,
+   "tone_sf": 0.002,
+   "tone_d": 0.014,
+   "tone_dk": 0.031,
+   "tone_b": 0.049,
+   "tone_v": 0.065,
+   "tone_s": 0.014,
+   "tone_dp": 0.02,
+   "L_mean": 76.844,
+   "L_contrast": 78.804,
+   "L_high": 0.71,
+   "L_low": 0.166,
+   "C_mean": 13.427,
+   "C_p90": 24.573,
+   "achromatic": 0.763,
+   "hue_dispersion": 0.092,
+   "hue_count": 1.077,
+   "dh_12": 21.923,
+   "dL_12": 10.101
+  },
+  "baseline": {
+   "tone_W": 0.156,
+   "tone_ltGy": 0.065,
+   "tone_mGy": 0.039,
+   "tone_dkGy": 0.029,
+   "tone_Bk": 0.176,
+   "tone_p": 0.046,
+   "tone_ltg": 0.028,
+   "tone_g": 0.018,
+   "tone_dkg": 0.061,
+   "tone_lt": 0.049,
+   "tone_sf": 0.031,
+   "tone_d": 0.026,
+   "tone_dk": 0.054,
+   "tone_b": 0.055,
+   "tone_v": 0.092,
+   "tone_s": 0.032,
+   "tone_dp": 0.044,
+   "L_mean": 53.431,
+   "L_contrast": 70.637,
+   "L_high": 0.386,
+   "L_low": 0.364,
+   "C_mean": 22.626,
+   "C_p90": 44.573,
+   "achromatic": 0.464,
+   "hue_dispersion": 0.224,
+   "hue_count": 3.207,
+   "dh_12": 55.783,
+   "dL_12": 19.272
+  }
+ },
+ "B_maximal_colour_illustration": {
+  "n": 10,
+  "auc": {
+   "a_tone": 0.8,
+   "b_hand": 0.866,
+   "c_both": 0.823
+  },
+  "ci": {
+   "a-b": [
+    -0.197,
+    0.068
+   ],
+   "c-b": [
+    -0.154,
+    0.047
+   ]
+  },
+  "tone_signature": [
+   [
+    "L_mean",
+    5.69
+   ],
+   [
+    "tone_Bk",
+    3.25
+   ],
+   [
+    "tone_v",
+    2.93
+   ],
+   [
+    "hue_count",
+    1.82
+   ],
+   [
+    "tone_ltg",
+    -1.56
+   ],
+   [
+    "L_high",
+    -1.5
+   ],
+   [
+    "tone_d",
+    1.25
+   ],
+   [
+    "hue_sin",
+    1.12
+   ]
+  ],
+  "profile": {
+   "tone_W": 0.269,
+   "tone_ltGy": 0.032,
+   "tone_mGy": 0.019,
+   "tone_dkGy": 0.018,
+   "tone_Bk": 0.07,
+   "tone_p": 0.107,
+   "tone_ltg": 0.014,
+   "tone_g": 0.017,
+   "tone_dkg": 0.021,
+   "tone_lt": 0.102,
+   "tone_sf": 0.03,
+   "tone_d": 0.026,
+   "tone_dk": 0.025,
+   "tone_b": 0.036,
+   "tone_v": 0.115,
+   "tone_s": 0.087,
+   "tone_dp": 0.011,
+   "L_mean": 69.716,
+   "L_contrast": 78.754,
+   "L_high": 0.555,
+   "L_low": 0.146,
+   "C_mean": 23.321,
+   "C_p90": 57.242,
+   "achromatic": 0.407,
+   "hue_dispersion": 0.466,
+   "hue_count": 5.8,
+   "dh_12": 75.0,
+   "dL_12": 18.879
+  },
+  "baseline": {
+   "tone_W": 0.156,
+   "tone_ltGy": 0.065,
+   "tone_mGy": 0.039,
+   "tone_dkGy": 0.029,
+   "tone_Bk": 0.176,
+   "tone_p": 0.046,
+   "tone_ltg": 0.028,
+   "tone_g": 0.018,
+   "tone_dkg": 0.061,
+   "tone_lt": 0.049,
+   "tone_sf": 0.031,
+   "tone_d": 0.026,
+   "tone_dk": 0.054,
+   "tone_b": 0.055,
+   "tone_v": 0.092,
+   "tone_s": 0.032,
+   "tone_dp": 0.044,
+   "L_mean": 53.431,
+   "L_contrast": 70.637,
+   "L_high": 0.386,
+   "L_low": 0.364,
+   "C_mean": 22.626,
+   "C_p90": 44.573,
+   "achromatic": 0.464,
+   "hue_dispersion": 0.224,
+   "hue_count": 3.207,
+   "dh_12": 55.783,
+   "dL_12": 19.272
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "S1_lower": {
+  "n": 40,
+  "manip_ok": 1.0,
+  "manip_none": 0,
+  "styles": {
+   "constructivist": {
+    "median_delta": 0.179,
+    "up": 0.6,
+    "p_sign": 0.26818725105476915,
+    "target": 0
+   },
+   "japanese": {
+    "median_delta": 0.349,
+    "up": 0.875,
+    "p_sign": 1.382612026645802e-06,
+    "target": 0
+   },
+   "newwave": {
+    "median_delta": 0.899,
+    "up": 0.975,
+    "p_sign": 7.457856554538012e-11,
+    "target": 0
+   },
+   "plakatstil_deco": {
+    "median_delta": -1.028,
+    "up": 0.025,
+    "p_sign": 7.457856554538012e-11,
+    "target": 0
+   },
+   "polish": {
+    "median_delta": -0.32,
+    "up": 0.15,
+    "p_sign": 8.364584573428147e-06,
+    "target": 0
+   },
+   "psychedelic": {
+    "median_delta": -2.304,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": -1,
+    "passed": true
+   },
+   "pushpin": {
+    "median_delta": -1.774,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "swiss": {
+    "median_delta": 4.14,
+    "up": 1.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 1,
+    "passed": true
+   }
+  }
+ },
+ "S2_warm": {
+  "n": 40,
+  "manip_ok": 1.0,
+  "manip_none": 0,
+  "styles": {
+   "constructivist": {
+    "median_delta": 3.802,
+    "up": 1.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 1,
+    "passed": true
+   },
+   "japanese": {
+    "median_delta": -0.744,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "newwave": {
+    "median_delta": 0.033,
+    "up": 0.575,
+    "p_sign": 0.42959050784338615,
+    "target": 0
+   },
+   "plakatstil_deco": {
+    "median_delta": 0.467,
+    "up": 0.975,
+    "p_sign": 7.457856554538012e-11,
+    "target": 0
+   },
+   "polish": {
+    "median_delta": 0.195,
+    "up": 0.85,
+    "p_sign": 8.364584573428147e-06,
+    "target": 0
+   },
+   "psychedelic": {
+    "median_delta": -1.735,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "pushpin": {
+    "median_delta": -1.0,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "swiss": {
+    "median_delta": -0.012,
+    "up": 0.475,
+    "p_sign": 0.8746293123804207,
+    "target": 0
+   }
+  }
+ },
+ "S3_soft": {
+  "n": 40,
+  "manip_ok": 1.0,
+  "manip_none": 0,
+  "styles": {
+   "constructivist": {
+    "median_delta": -0.016,
+    "up": 0.475,
+    "p_sign": 0.8746293123804207,
+    "target": 0
+   },
+   "japanese": {
+    "median_delta": -0.891,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "newwave": {
+    "median_delta": 3.475,
+    "up": 1.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 1,
+    "passed": true
+   },
+   "plakatstil_deco": {
+    "median_delta": 0.084,
+    "up": 0.55,
+    "p_sign": 0.6358280026288412,
+    "target": 0
+   },
+   "polish": {
+    "median_delta": -0.554,
+    "up": 0.125,
+    "p_sign": 1.382612026645802e-06,
+    "target": 0
+   },
+   "psychedelic": {
+    "median_delta": -0.252,
+    "up": 0.175,
+    "p_sign": 4.2277022657799534e-05,
+    "target": 0
+   },
+   "pushpin": {
+    "median_delta": 2.808,
+    "up": 1.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   },
+   "swiss": {
+    "median_delta": -1.109,
+    "up": 0.175,
+    "p_sign": 4.2277022657799534e-05,
+    "target": 0
+   }
+  }
+ },
+ "S4_edges": {
+  "n": 40,
+  "manip_ok": 1.0,
+  "manip_none": 0,
+  "styles": {
+   "constructivist": {
+    "median_delta": 0.408,
+    "up": 0.775,
+    "p_sign": 0.0006795482549932785,
+    "target": 0
+   },
+   "japanese": {
+    "median_delta": -0.391,
+    "up": 0.375,
+    "p_sign": 0.1538599441628321,
+    "target": 0
+   },
+   "newwave": {
+    "median_delta": -0.214,
+    "up": 0.4,
+    "p_sign": 0.26818725105476915,
+    "target": 0
+   },
+   "plakatstil_deco": {
+    "median_delta": -0.104,
+    "up": 0.4,
+    "p_sign": 0.26818725105476915,
+    "target": 0
+   },
+   "polish": {
+    "median_delta": -0.617,
+    "up": 0.15,
+    "p_sign": 8.364584573428147e-06,
+    "target": 0
+   },
+   "psychedelic": {
+    "median_delta": 0.838,
+    "up": 0.975,
+    "p_sign": 7.457856554538012e-11,
+    "target": 1,
+    "passed": true
+   },
+   "pushpin": {
+    "median_delta": -0.297,
+    "up": 0.15,
+    "p_sign": 8.364584573428147e-06,
+    "target": 0
+   },
+   "swiss": {
+    "median_delta": -1.416,
+    "up": 0.0,
+    "p_sign": 1.8189894035458565e-12,
+    "target": 0
+   }
+  }
+ },
+ "top1_share": {
+  "S1_lower/swiss": {
+   "top1_lo": 0.0,
+   "top1_hi": 0.6
+  },
+  "S1_lower/psychedelic": {
+   "top1_lo": 0.0,
+   "top1_hi": 0.0
+  },
+  "S2_warm/constructivist": {
+   "top1_lo": 0.0,
+   "top1_hi": 0.0
+  },
+  "S3_soft/newwave": {
+   "top1_lo": 0.0,
+   "top1_hi": 0.12
+  },
+  "S4_edges/psychedelic": {
+   "top1_lo": 0.0,
+   "top1_hi": 0.0
+  }
+ },
+ "base_top_style_S4lo": {
+  "pushpin": 18,
+  "newwave": 10,
+  "plakatstil_deco": 12
+ }
+}
